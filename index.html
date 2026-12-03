@@ -2,8 +2,15 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f2228">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="mobile/icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="mobile/icons/icon-192.png">
 <title>Tischbuch – Lürzer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -450,11 +457,15 @@ tr.rowlink td{padding-top:10px;padding-bottom:10px}
 .printhead{display:none}
 @media print{
   body:not(.guest){display:block;background:#fff}
-  .top,.kpis,nav.tabs,.foot,.chips,#toast,#tip,dialog{display:none!important}
+  .top,.kpis,nav.tabs,.foot,.chips,#toast,#tip,dialog,#staff-bottom,#staff-drawer,#drawer-backdrop,#pwa-install,.floor-chrome,.floor-timestrip,.floor-zoombar,.floor-wait,.dropzones{display:none!important}
   main{padding:0}section{border:0;box-shadow:none;padding:0}
   section:not(#v-list){display:none!important}
   body.pcards main{display:none!important}
   body.pcards #cards{display:grid!important;grid-template-columns:1fr 1fr;gap:6mm}
+  body.printfloor section{display:none!important}
+  body.printfloor #v-floor{display:block!important;background:#fff;color:#000}
+  body.printfloor #v-floor .floors.tx{background:#fff}
+  body.printfloor #v-floor .floor-vp{max-height:none;overflow:visible}
   .tcard{border:1px solid #999;height:62mm;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2mm;text-align:center;break-inside:avoid;padding:4mm}
   .tcard em{font-style:normal;letter-spacing:.3em;text-transform:uppercase;font-size:9pt}
   .tcard b{font-family:var(--serif);font-size:22pt;line-height:1.1}
@@ -868,6 +879,105 @@ body:not(.guest):not(.hub) section h3,body:not(.guest):not(.hub) aside h3{
 }
 body:not(.guest):not(.hub) #staff-drawer{background:#1a1a1a}
 body:not(.guest):not(.hub) #staff-drawer .dw-nav button.on{background:#303030;box-shadow:inset 3px 0 0 var(--accent)}
+
+/* ===== Safe areas / native shell ===== */
+html{height:100%;}
+body{min-height:100%;min-height:100dvh;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) 0 env(safe-area-inset-left,0)}
+body.native,body.standalone{overscroll-behavior-y:none}
+body:not(.guest):not(.hub) .top{padding-top:max(10px,env(safe-area-inset-top,0px))}
+#staff-drawer{padding-top:env(safe-area-inset-top,0px)}
+#hub{padding-top:max(28px, env(safe-area-inset-top,0px))}
+#login{padding-top:env(safe-area-inset-top,0px)}
+.dropzones{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+
+/* ===== Tischplan modes / time strip / chrome ===== */
+.floor-timestrip{display:flex;gap:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;background:#2a2e36;border:1px solid #3a404c;border-radius:8px;padding:6px 8px;margin:0 0 10px;color:#c5c8ce;scrollbar-width:thin}
+.floor-timestrip button{flex:0 0 auto;min-width:36px;min-height:44px;padding:6px 8px;border:0;border-radius:6px;background:transparent;color:#aeb4bc;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-variant-numeric:tabular-nums;line-height:1.05}
+.floor-timestrip button b{font-size:13px;font-weight:700;color:#e8eaed}
+.floor-timestrip button small{font-size:10px;opacity:.75}
+.floor-timestrip button.on{background:#1faa6e;color:#fff}
+.floor-timestrip button.on b,.floor-timestrip button.on small{color:#fff}
+.floor-timestrip button.hour b{font-size:14px}
+.floor-chrome{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 0;padding:10px;background:#1f2228;border:1px solid #2c3036;border-radius:10px;color:#e8eaed}
+@media (max-width:999px){
+  #v-floor .floor-chrome{position:sticky;bottom:calc(56px + env(safe-area-inset-bottom,0px));z-index:6;box-shadow:0 -8px 24px rgba(0,0,0,.35)}
+  #v-floor .floor-timestrip{position:sticky;top:0;z-index:6}
+  #v-floor .floor-vp{max-height:min(48vh,420px)}
+  #v-floor.mode-3d .floor-vp{max-height:min(56vh,520px);padding:28px 12px 48px;display:flex;align-items:flex-start;justify-content:center}
+  #v-floor.mode-3d .floor-scaler{margin:8px auto 0;transform-origin:center top}
+}
+#v-floor.mode-3d .tx-stage{transform-origin:center 20%}
+.floor-chrome .range-wrap{display:flex;align-items:center;gap:10px;flex:1 1 180px;min-width:0}
+.floor-chrome .range-wrap input[type=range]{flex:1;min-width:0;accent-color:#1faa6e;min-height:44px}
+.floor-chrome .range-label{flex:none;min-width:92px;text-align:center;background:#2a2e36;border:1px solid #3a404c;border-radius:8px;padding:8px 10px;font-weight:600;font-variant-numeric:tabular-nums;font-size:13px}
+.floor-modes{display:inline-flex;border:1px solid #3a404c;border-radius:8px;overflow:hidden;background:#2a2e36}
+.floor-modes button{min-height:44px;min-width:72px;border:0;border-radius:0;background:transparent;color:#c5c8ce;padding:8px 12px;font-weight:600}
+.floor-modes button.on{background:#1faa6e;color:#fff}
+.floor-tools-icons{display:flex;gap:6px;flex-wrap:wrap}
+.floor-tools-icons button{min-width:44px;min-height:44px;padding:8px;background:#2a2e36;border-color:#4a5160;color:#e8eaed}
+#v-floor.mode-einfach .floors.tx{background:#1a1c1f}
+#v-floor.mode-einfach .tx-room{filter:saturate(.35) brightness(.85)}
+#v-floor.mode-einfach .ftab.tx{background:#3a3f48!important;color:#fff;border-radius:4px;box-shadow:none;min-width:44px;min-height:44px}
+#v-floor.mode-einfach .ftab.tx .tx-chair,#v-floor.mode-einfach .ftab.tx .puck{display:none!important}
+#v-floor.mode-einfach .ftab.tx .ftxt span{display:none}
+#v-floor.mode-einfach .ftab.tx .ftxt b{font-size:13px;letter-spacing:.02em}
+#v-floor.mode-einfach .ftab.tx.occ{outline:2px solid rgba(31,170,110,.85);outline-offset:1px}
+#v-floor.mode-einfach .ftab.tx.occ .ftxt span{display:block;font-size:10px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#v-floor.mode-einfach .ftab.tx.selected,#v-floor .ftab.selected{box-shadow:0 0 0 3px #1faa6e,0 0 16px rgba(31,170,110,.45);z-index:6}
+#v-floor.mode-3d .floor-vp{perspective:900px;perspective-origin:50% 30%}
+#v-floor.mode-3d .floor-scaler{transform-style:preserve-3d}
+#v-floor.mode-3d .tx-stage{transform:rotateX(52deg) rotateZ(-16deg) scale(var(--floor-z,1));transform-origin:50% 40%;filter:drop-shadow(0 18px 18px rgba(0,0,0,.45))}
+#v-floor.mode-3d .ftab.tx{box-shadow:0 10px 0 rgba(0,0,0,.35),0 14px 18px rgba(0,0,0,.25)}
+#v-floor.mode-3d .tx-room{box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+#v-floor .ftab.tx,#v-floor .ftab{touch-action:manipulation}
+#v-floor .ftab.drop-target{outline:3px solid #1faa6e;outline-offset:3px;background:#1faa6e!important}
+.floor-wait .mq{min-height:52px;min-width:140px}
+@media (min-width:768px) and (max-width:1199px){
+  /* iPad / tablet staff: roomier targets + taller floor */
+  #v-floor .floor-vp{max-height:min(68vh,760px)}
+  .floor-modes button{min-width:88px;min-height:48px;font-size:15px}
+  #v-floor .ftab.tx{min-width:48px;min-height:48px}
+  #staff-bottom button{min-height:58px;font-size:11px}
+  body:not(.guest):not(.hub).tablet-split main.staff-main{display:grid;grid-template-columns:minmax(280px,34%) minmax(0,1fr);gap:12px;align-items:start}
+  body.tablet-split #v-list{display:block!important}
+  body.tablet-split #v-floor{display:block!important}
+}
+@media (min-width:1000px){
+  #v-floor .floor-vp{max-height:min(72vh,820px)}
+}
+
+/* Table tap card */
+body:not(.guest):not(.hub) #tabledlg,
+#tabledlg{border:0;padding:0;width:min(420px,calc(100vw - 24px));max-width:100%;border-radius:14px;background:#2a2e36;color:#e8eaed;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+#tabledlg::backdrop{background:rgba(0,0,0,.55)}
+body:not(.guest):not(.hub) #tabledlg .dh,
+#tabledlg .dh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:16px 16px 10px;border-bottom:1px solid #3a404c;background:#1f2228;color:#fff;border-radius:14px 14px 0 0}
+body:not(.guest):not(.hub) #tabledlg .dh h2,
+#tabledlg .dh h2{margin:0;font-size:18px;font-weight:700;color:#fff!important;font-family:var(--sans);text-transform:none;letter-spacing:0}
+body:not(.guest):not(.hub) #tabledlg .dh .link,
+#tabledlg .dh .link{color:#fff!important}
+#tabledlg .dh small{display:block;margin-top:4px;color:#aeb4bc;font-size:13px}
+#tabledlg .db{padding:12px 16px 8px;background:#2a2e36}
+body:not(.guest):not(.hub) #tabledlg .df,
+#tabledlg .df{display:flex;flex-direction:column;gap:10px;padding:8px 16px 16px;background:#2a2e36;border-top:1px solid #3a404c;position:static}
+#tabledlg .status-line{margin:0 0 12px;color:#c5c8ce;font-size:14px;line-height:1.4}
+#tabledlg .walk-label{margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#aeb4bc;font-weight:600}
+#tabledlg .walk-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:4px}
+#tabledlg .walk-grid button{min-height:48px;border-radius:8px;border:1px solid #4a5160;background:#1f2228;color:#5b9cff;font-size:18px;font-weight:700}
+#tabledlg .walk-grid button:hover,#tabledlg .walk-grid button:focus-visible{border-color:#1faa6e;color:#fff}
+#tabledlg .primary{background:#1faa6e;border-color:#1faa6e;color:#fff;min-height:48px;font-weight:700;width:100%}
+#tabledlg .print-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#tabledlg .print-row button{min-height:44px;background:#1f2228;border-color:#4a5160;color:#e8eaed}
+#tabledlg .res-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+#tabledlg .res-actions button{min-height:44px}
+#printdlg{border:0;padding:0;width:min(400px,calc(100vw - 24px));border-radius:14px;background:var(--panel);color:var(--ink)}
+#printdlg .dh{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+#printdlg .db{padding:12px 16px 18px;display:grid;gap:8px}
+#printdlg .db button{min-height:48px;text-align:left;padding:12px 14px}
+#pwa-install{display:none;position:fixed;left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:95;background:#1f2228;color:#fff;border:1px solid #3a404c;border-radius:12px;padding:12px 14px;box-shadow:0 10px 28px rgba(0,0,0,.35);gap:10px;align-items:center}
+#pwa-install.on{display:flex}
+#pwa-install button{min-height:44px}
+#pwa-install .primary{background:#1faa6e;border-color:#1faa6e;color:#fff}
 /* ===== Tablex-Menü / Dashboard / Design ===== */
 .top .brand{position:relative}
 #b-menu{flex:none;min-width:44px;min-height:44px;padding:8px 10px;margin-right:2px;font-size:18px;line-height:1;letter-spacing:0;text-transform:none}
@@ -1383,6 +1493,39 @@ body:not(.guest):not(.hub) .kpis{gap:8px}
     </div>
   </form>
 </dialog>
+
+<dialog id="tabledlg" aria-label="Tisch">
+  <div class="dh"><div><h2 id="tb-title">Tisch</h2><small id="tb-sub"></small></div><button type="button" class="link" data-act="close" aria-label="Schließen" style="color:#fff">✕</button></div>
+  <div class="db">
+    <p class="status-line" id="tb-status"></p>
+    <div id="tb-res-actions" class="res-actions" hidden></div>
+    <div id="tb-walk-wrap">
+      <p class="walk-label">Walk-in</p>
+      <div class="walk-grid" id="tb-walk"></div>
+    </div>
+  </div>
+  <div class="df">
+    <button type="button" class="primary" id="tb-new" data-act="tablenew">neue Reservierung</button>
+    <div class="print-row">
+      <button type="button" data-act="tableprintcard">Tischkarte</button>
+      <button type="button" data-act="printmenu">Drucken…</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="printdlg" aria-label="Druckfunktionen">
+  <div class="dh"><h2 style="margin:0;font-size:18px">Druckfunktionen</h2><button type="button" class="link" data-act="close" aria-label="Schließen">✕</button></div>
+  <div class="db">
+    <button type="button" data-act="print">🖨 Tagesliste drucken</button>
+    <button type="button" data-act="cards">▤ Tischkarten (Tag)</button>
+    <button type="button" data-act="printfloor">▦ Tischplan-Ansicht</button>
+    <button type="button" data-act="close">Schließen</button>
+  </div>
+</dialog>
+<div id="pwa-install" role="dialog" aria-live="polite">
+  <div style="flex:1;min-width:0"><b>Tischbuch installieren</b><div style="font-size:13px;opacity:.85">Als App auf dem Homescreen</div></div>
+  <button type="button" class="primary" data-act="pwainstall">Installieren</button>
+  <button type="button" data-act="pwadismiss">Später</button>
+</div>
 <div id="dropzones" class="dropzones" aria-hidden="true">
   <div class="dz" data-drop="checkin">Check-in</div>
   <div class="dz" data-drop="checkout">Check-out</div>
@@ -1405,7 +1548,7 @@ const today=()=>iso(new Date());
 const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
-let S, ui={view:'plan',date:today(),filter:'all',planFilter:'all',floorRoom:'',firstScroll:true,statDays:30,floorTime:null,floorEdit:false,floorZoom:null,floorPan:{x:0,y:0},menuOpen:false,payQ:'',tabliniMat:'holz',helpQ:'',helpArt:null,notesTab:'day',mailTab:'mail',setupCat:'restaurant',setupQ:'',resTab:'belegung',listSort:'time',resDlgTab:'res',msgChan:'mail',sperreFrom:'',sperreTo:'',tplEdit:'',_hashNav:false};
+let S, ui={view:'plan',date:today(),filter:'all',planFilter:'all',floorRoom:'',firstScroll:true,statDays:30,floorTime:null,floorTimeEnd:null,floorMode:'einfach',floorEdit:false,floorZoom:null,floorPan:{x:0,y:0},floorFs:false,menuOpen:false,payQ:'',tabliniMat:'holz',helpQ:'',helpArt:null,notesTab:'day',mailTab:'mail',setupCat:'restaurant',setupQ:'',resTab:'belegung',listSort:'time',resDlgTab:'res',msgChan:'mail',sperreFrom:'',sperreTo:'',tplEdit:'',selTable:'',_hashNav:false}; let deferredPrompt=null; let tableCardCtx=null;
 /* Hash routes so drawer destinations are real pages (not ephemeral UI state). */
 const VIEW_TO_HASH={dash:'dashboard',plan:'reservierungen',list:'liste',floor:'tischplan',cal:'kalender',guests:'kontakte',notes:'notizen',payment:'payment',tablini:'tablini',mails:'nachrichten',setup:'einstellungen',online:'online',help:'hilfe',stats:'statistik'};
 const HASH_TO_VIEW={dashboard:'dash',dash:'dash',reservierungen:'plan',reservations:'plan',plan:'plan',belegungsplan:'plan',liste:'list',list:'list',tischplan:'floor',floor:'floor',grundriss:'floor',kalender:'cal',cal:'cal',kontakte:'guests',guests:'guests',contacts:'guests',notizen:'notes',notes:'notes',payment:'payment',zahlungen:'payment',tablini:'tablini',aufsteller:'tablini',nachrichten:'mails',mails:'mails',emails:'mails',einstellungen:'setup',setup:'setup',settings:'setup',online:'online',hilfe:'help',help:'help',statistik:'stats',stats:'stats',keine:'plan'};
@@ -2199,24 +2342,84 @@ function quickStatus(id,s){
   else if(s==='waitlist'){ r.table_ids=[]; r.type='waiting_list'; r.status_guest='not_started'; }
   save(); render(); toast(`${r.guest_name}: ${s==='waitlist'?'Warteliste':LABEL[s]||s}.`);
 }
-function assignResToTable(rid,tableId){
+async function assignResToTable(rid,tableId,{combineAsk=true}={}){
   const r=resById(rid), t=tableById(tableId); if(!r||!t) return false;
   const s=t2m(r.start_time), e=t2m(r.end_time);
   if(busy(tableId,r.date,s,e,r.id)){ toast('Tisch in dieser Zeit belegt.'); return false; }
-  r.table_ids=[tableId]; r.type='reservation';
+  let mode='replace';
+  if(combineAsk&&r.table_ids.length&&!r.table_ids.includes(tableId)){
+    const ok=await ask(`Tisch ${t.name} als zusätzlichen Tisch zu ${r.guest_name} hinzufügen? („Nein“ = verschieben/ersetzen)`, 'Hinzufügen');
+    mode=ok?'add':'replace';
+  }
+  if(mode==='add'){
+    if(!r.table_ids.includes(tableId)) r.table_ids=[...r.table_ids,tableId];
+  }else{
+    r.table_ids=[tableId];
+  }
+  r.type='reservation';
   if(r.status_guest==='not_started'&&r.date===today()&&s<=nowMin()&&e>nowMin()) r.status_guest='arrived';
-  save(); render(); toast(`${r.guest_name} → ${t.name}`); return true;
+  save(); render(); toast(mode==='add'?`${r.guest_name} + ${t.name}`:`${r.guest_name} → ${t.name}`); return true;
 }
 let dragResId=null;
 function showDropzones(on){ const z=$('#dropzones'); if(!z) return; z.classList.toggle('on',!!on); z.setAttribute('aria-hidden',on?'false':'true'); }
 function bindResDrag(el,id){
-  if(!el||!id) return;
+  if(!el||!id||el.dataset.dragBound) return;
+  el.dataset.dragBound='1';
   el.setAttribute('draggable','true');
   el.addEventListener('dragstart',ev=>{
     dragResId=id; ev.dataTransfer.setData('text/plain',id); ev.dataTransfer.effectAllowed='move';
     el.classList.add('dragging'); showDropzones(true);
   });
   el.addEventListener('dragend',()=>{ el.classList.remove('dragging'); dragResId=null; showDropzones(false); document.querySelectorAll('.ftab.drop-target').forEach(n=>n.classList.remove('drop-target')); });
+  /* Touch: long-press then drop on table / dropzone */
+  let holdT=null, ghost=null, moved=false;
+  const clearHold=()=>{ if(holdT){clearTimeout(holdT); holdT=null;} };
+  const endTouch=async (ev)=>{
+    clearHold();
+    if(!dragResId||dragResId!==id){ el.classList.remove('dragging'); if(ghost){ghost.remove(); ghost=null;} return; }
+    const t=ev.changedTouches&&ev.changedTouches[0];
+    const target=t?document.elementFromPoint(t.clientX,t.clientY):null;
+    const dz=target?.closest?.('[data-drop]');
+    const tab=target?.closest?.('.ftab[data-table], .ftab[data-act=ftab]');
+    document.querySelectorAll('.dz.over,.ftab.drop-target').forEach(n=>n.classList.remove('over','drop-target'));
+    if(dz){
+      const act=dz.dataset.drop;
+      if(act==='checkin') quickStatus(id,'arrived');
+      else if(act==='checkout') quickStatus(id,'done');
+      else if(act==='waitlist') quickStatus(id,'waitlist');
+    }else if(tab&&!ui.floorEdit){
+      const freeId=tab.dataset.table;
+      if(freeId) await assignResToTable(id, freeId);
+      else if(tab.dataset.id&&tab.dataset.id!==id){
+        const occ=resById(tab.dataset.id);
+        if(occ&&occ.table_ids[0]) await assignResToTable(id, occ.table_ids[0]);
+      }
+    }
+    el.classList.remove('dragging'); if(ghost){ghost.remove(); ghost=null;}
+    showDropzones(false); dragResId=null; moved=false;
+  };
+  el.addEventListener('touchstart',ev=>{
+    if(ui.floorEdit||ev.touches.length!==1) return;
+    moved=false;
+    const t0=ev.touches[0];
+    holdT=setTimeout(()=>{
+      dragResId=id; el.classList.add('dragging'); showDropzones(true);
+      ghost=el.cloneNode(true); ghost.style.cssText='position:fixed;z-index:120;pointer-events:none;opacity:.9;transform:scale(1.05);left:'+t0.clientX+'px;top:'+t0.clientY+'px;width:'+el.offsetWidth+'px';
+      document.body.appendChild(ghost);
+    },380);
+  },{passive:true});
+  el.addEventListener('touchmove',ev=>{
+    if(!dragResId||dragResId!==id){ if(moved||(ev.touches[0]&&holdT)) clearHold(); return; }
+    const t=ev.touches[0]; if(!t) return;
+    moved=true;
+    if(ghost){ ghost.style.left=(t.clientX-40)+'px'; ghost.style.top=(t.clientY-20)+'px'; }
+    const target=document.elementFromPoint(t.clientX,t.clientY);
+    document.querySelectorAll('.dz.over,.ftab.drop-target').forEach(n=>n.classList.remove('over','drop-target'));
+    target?.closest?.('[data-drop]')?.classList.add('over');
+    target?.closest?.('.ftab[data-act=ftab], .ftab[data-table]')?.classList.add('drop-target');
+  },{passive:true});
+  el.addEventListener('touchend',endTouch,{passive:true});
+  el.addEventListener('touchcancel',()=>{ clearHold(); el.classList.remove('dragging'); if(ghost){ghost.remove(); ghost=null;} showDropzones(false); dragResId=null; },{passive:true});
 }
 function openOnlineInbox(){
   const {pending,cancels}=onlineInboxLists();
@@ -2891,13 +3094,121 @@ function renderCal(){
     <div class="legend"><span>Balken = Auslastung gemessen an ${seats} Plätzen</span><span>„online zu“ = kein Buchungsfenster oder ganztägige Sperre</span><span>Klick auf einen Tag öffnet den Tagesplan.</span></div>`;
 }
 /* Tischkarten für den gewählten Tag (zum Ausdrucken) */
-function printCards(){
-  const rs=dayRes().filter(r=>r.type==='reservation'&&!r.is_walkin).sort((a,b)=>a.start_time.localeCompare(b.start_time));
+function printCards(filterFn){
+  let rs=dayRes().filter(r=>r.type==='reservation'&&!r.is_walkin).sort((a,b)=>a.start_time.localeCompare(b.start_time));
+  if(typeof filterFn==='function') rs=rs.filter(filterFn);
   if(!rs.length){toast('An diesem Tag gibt es keine Reservierungen für Tischkarten.'); return;}
   $('#cards').innerHTML=rs.map(r=>`<div class="tcard"><small>${esc(S.online.name)}</small><em>Reserviert</em><b>${esc(r.guest_name)}</b><span>${r.start_time} Uhr · ${r.num_people} ${r.num_people===1?'Person':'Personen'}</span><small>${esc(tableNames(r))} · ${esc(shortDate(r.date))}</small></div>`).join('');
   document.body.classList.add('pcards'); window.print();
 }
-window.addEventListener('afterprint',()=>document.body.classList.remove('pcards'));
+function printFloorView(){
+  document.body.classList.add('printfloor');
+  window.print();
+}
+window.addEventListener('afterprint',()=>{ document.body.classList.remove('pcards','printfloor'); });
+function openPrintMenu(){ $('#printdlg')?.showModal(); }
+function floorMode(){ return ui.floorMode==='2d'||ui.floorMode==='3d'||ui.floorMode==='einfach'?ui.floorMode:'einfach'; }
+function floorRangeEnd(){
+  const start=floorMin();
+  const end=ui.floorTimeEnd==null?Math.min(LAST_END, start+120):clamp(ui.floorTimeEnd, start+15, LAST_END);
+  return end;
+}
+function renderFloorTimeStrip(){
+  const start=FROM(), end=LAST_END-15, cur=floorMin();
+  let html='';
+  for(let m=start;m<=end;m+=15){
+    const hour=m%60===0;
+    const label=hour?`<b>${pad(Math.floor(m/60))}</b>`:`<b>${pad(Math.floor(m/60))}</b><small>${pad(m%60)}</small>`;
+    // show minute-only for non-hours like Tablex (15/30/45)
+    const cell=hour?`<b>${Math.floor(m/60)}</b>`:`<small>${pad(m%60)}</small>`;
+    html+=`<button type="button" data-act="floortime" data-m="${m}" class="${m===cur?'on':''}${hour?' hour':''}" aria-label="${m2t(m)}">${cell}</button>`;
+  }
+  return `<div class="floor-timestrip" id="floor-timestrip" role="toolbar" aria-label="Uhrzeit im Tischplan">${html}</div>`;
+}
+function renderFloorChrome(){
+  const m=floorMin(), e=floorRangeEnd(), mode=floorMode();
+  return `<div class="floor-chrome" role="toolbar" aria-label="Tischplan Steuerung">
+    <div class="range-wrap">
+      <input type="range" id="fl-time" min="${FROM()}" max="${LAST_END-15}" step="15" value="${m}" aria-label="Zeitfenster Start">
+      <input type="range" id="fl-time-end" min="${FROM()+15}" max="${LAST_END}" step="15" value="${e}" aria-label="Zeitfenster Ende">
+      <div class="range-label" id="fl-range-label">${m2t(m)}–${m2t(e)}</div>
+    </div>
+    <div class="floor-modes" role="group" aria-label="Darstellung">
+      <button type="button" data-act="floormode" data-v="einfach" class="${mode==='einfach'?'on':''}">Einfach</button>
+      <button type="button" data-act="floormode" data-v="2d" class="${mode==='2d'?'on':''}">2D</button>
+      <button type="button" data-act="floormode" data-v="3d" class="${mode==='3d'?'on':''}">3D</button>
+    </div>
+    <div class="floor-tools-icons">
+      <button type="button" data-act="floorzoom" data-n="0" title="Passend">◎</button>
+      <button type="button" data-act="flooredit" class="${ui.floorEdit?'primary':''}" title="Tische anordnen">${ui.floorEdit?'🔒':'🔓'}</button>
+      <button type="button" data-act="opendesign" title="Design">🎨</button>
+      <button type="button" data-act="printmenu" title="Druckfunktionen">🖨</button>
+      <button type="button" data-act="floorfs" title="Vollbild">${ui.floorFs?'⛶':'▢'}</button>
+    </div>
+  </div>`;
+}
+function openTableCard(opts={}){
+  const dlg=$('#tabledlg'); if(!dlg) return;
+  const t=opts.tableId?tableById(opts.tableId):(opts.resId?tableById((resById(opts.resId)?.table_ids||[])[0]):null);
+  const tableId=t?.id||opts.tableId||'';
+  const m=floorMin();
+  let cur=null, next=null;
+  if(opts.resId) cur=resById(opts.resId);
+  if(t){
+    const mine=dayRes().filter(r=>r.type==='reservation'&&r.table_ids.includes(t.id));
+    cur=cur||mine.find(r=>t2m(r.start_time)<=m&&t2m(r.end_time)>m)||null;
+    next=mine.filter(r=>t2m(r.start_time)>m).sort((a,b)=>a.start_time.localeCompare(b.start_time))[0]||null;
+  }
+  tableCardCtx={tableId, resId:cur?.id||'', start:m2t(m)};
+  ui.selTable=tableId;
+  document.querySelectorAll('#v-floor .ftab.selected').forEach(n=>n.classList.remove('selected'));
+  const sel=tableId?document.querySelector(`#v-floor .ftab[data-table="${tableId}"], #v-floor .ftab[data-id="${cur?.id||''}"]`):null;
+  if(sel) sel.classList.add('selected');
+  const room=t?roomOf(t.id):null;
+  const seats=t?`${t.max_capacity} Pl.`:'';
+  $('#tb-title').textContent=t?`${t.name}`:'Tisch';
+  $('#tb-sub').textContent=[seats, room?.name].filter(Boolean).join(' · ');
+  const walkWrap=$('#tb-walk-wrap'), resAct=$('#tb-res-actions'), status=$('#tb-status'), neu=$('#tb-new');
+  if(cur){
+    status.textContent=`${cur.guest_name} · ${cur.num_people} Pers. · ${cur.start_time}–${cur.end_time} · ${LABEL[stateOf(cur)]||''}`;
+    walkWrap.hidden=true;
+    resAct.hidden=false;
+    resAct.innerHTML=`<button type="button" class="primary" data-act="open" data-id="${cur.id}">Öffnen</button>
+      <button type="button" data-act="quickst" data-id="${cur.id}" data-s="arrived">Check-in</button>
+      <button type="button" data-act="quickst" data-id="${cur.id}" data-s="done">Check-out</button>
+      <button type="button" data-act="tablemove">Verschieben</button>`;
+    neu.textContent=`Reservierung bearbeiten`;
+    neu.dataset.act='open'; neu.dataset.id=cur.id;
+  }else{
+    status.textContent=next?`keine Reservierung auf diesem Tisch. Nächste: ${next.guest_name} ab ${next.start_time}.`:'keine Reservierung auf diesem Tisch.';
+    walkWrap.hidden=false; resAct.hidden=true; resAct.innerHTML='';
+    const max=t?clamp(t.max_capacity,1,12):8;
+    $('#tb-walk').innerHTML=Array.from({length:max},(_,i)=>i+1).map(n=>`<button type="button" data-act="tablewalk" data-n="${n}">${n}</button>`).join('');
+    neu.textContent=`neue Reservierung ab ${m2t(m)}`;
+    neu.dataset.act='tablenew'; delete neu.dataset.id;
+  }
+  dlg.showModal();
+}
+function walkInAtTable(tableId, people){
+  const t=tableById(tableId); if(!t) return;
+  const p=clamp(people|0,1,Math.max(1,t.max_capacity||12));
+  const s=floorMin(), dur=DUR(), e=Math.min(s+dur, LAST_END);
+  const d=ui.date||today();
+  if(busy(tableId,d,s,e)){ toast('Tisch in dieser Zeit belegt.'); return; }
+  let table_ids=[tableId];
+  if(p>t.max_capacity){
+    const combo=(S.combos||[]).find(c=>c.table_ids.includes(tableId)&&p>=c.min_capacity&&p<=c.max_capacity&&c.table_ids.every(id=>!busy(id,d,s,e)));
+    if(combo) table_ids=[...combo.table_ids];
+    else{
+      const more=autoAssign(d,s,e,p);
+      if(more.length) table_ids=more.includes(tableId)?more:[tableId,...more.filter(x=>x!==tableId)];
+    }
+  }
+  S.reservations.push({id:uid(),type:'reservation',guest_name:'Walk-in',phone:'',email:'',num_people:p,num_children:0,date:d,start_time:m2t(s),end_time:m2t(e),
+    note:'',status_guest:'arrived',flags:[],table_ids,is_walkin:true,cancel_reason:'',created_at:new Date().toISOString()});
+  save(); $('#tabledlg')?.close(); ui.selTable=''; render();
+  toast(`Walk-in · ${p} Pers. an ${table_ids.map(id=>tableById(id)?.name).filter(Boolean).join(' + ')}`);
+}
 /* Gäste als CSV (Semikolon, für Excel) */
 function exportCsv(){
   const q=v=>'"'+String(v??'').replace(/"/g,'""').replace(/^([=+\-@])/,"'$1")+'"';
@@ -3037,16 +3348,22 @@ function floorZoomVal(){
   return clamp(ui.floorZoom, FLOOR_ZMIN, FLOOR_ZMAX);
 }
 function applyFloorTransform(){
-  const stage=$('#tx-stage'), vp=$('#floor-vp'), z=floorZoomVal();
+  const stage=$('#tx-stage'), vp=$('#floor-vp'), z=floorZoomVal(), mode=floorMode();
   if(!stage||!vp) return;
   const H=+stage.dataset.h||stage.offsetHeight||400;
-  stage.style.transform=`scale(${z})`;
   stage.style.width=FW+'px';
   stage.style.height=H+'px';
+  stage.style.setProperty('--floor-z', String(z));
+  if(mode==='3d'){
+    stage.style.transform=`rotateX(52deg) rotateZ(-16deg) scale(${z})`;
+  }else{
+    stage.style.transform=`scale(${z})`;
+  }
   const wrap=stage.parentElement;
   if(wrap&&wrap.classList.contains('floor-scaler')){
-    wrap.style.width=Math.round(FW*z)+'px';
-    wrap.style.height=Math.round(H*z)+'px';
+    const boost=mode==='3d'?1.15:1;
+    wrap.style.width=Math.round(FW*z*boost)+'px';
+    wrap.style.height=Math.round(H*z*(mode==='3d'?1.35:1))+'px';
   }
   const zl=$('#fl-zoom-label'); if(zl) zl.textContent=Math.round(z*100)+' %';
 }
@@ -3066,24 +3383,24 @@ function renderFloor(){
   if(!allTables().length){$('#v-floor').innerHTML='<div class="empty">Noch keine Tische angelegt. Unter „Räume &amp; Tische“ kannst du welche hinzufügen.</div>';return;}
   ensurePos();
   floorDesign=loadFloorDesign();
-  const m=floorMin(), E=ui.floorEdit;
+  if(!ui.floorMode) ui.floorMode=(matchMedia('(max-width:999px)').matches?'einfach':'2d');
+  const m=floorMin(), E=ui.floorEdit, mode=floorMode();
   if(ui.floorRoom&&!S.rooms.some(r=>r.id===ui.floorRoom)) ui.floorRoom='';
   const roomChips=S.rooms.length>1
     ? `<div class="chips" style="margin:0 0 8px" role="toolbar" aria-label="Raum filtern"><button type="button" data-act="floorroom" data-v="" class="${!ui.floorRoom?'on':''}">Alle Räume</button>${S.rooms.map(r=>`<button type="button" data-act="floorroom" data-v="${r.id}" class="${ui.floorRoom===r.id?'on':''}">${esc(r.name)}</button>`).join('')}</div>`
     : '';
-  $('#v-floor').classList.toggle('low-end',!!floorDesign.lowEnd);
-  $('#v-floor').innerHTML=`${roomChips}<div class="floor-tools">
-    <button type="button" data-act="opendesign" class="design-btn" title="Design">🎨 Design</button>
-    <span class="hint" style="margin:0">Anzeige &amp; Stühle</span>
-  </div>
-  <div class="floorbar">${E?'<span class="hint">Tische mit der Maus oder dem Finger an die richtige Stelle ziehen.</span>'
-    :`<label for="fl-time">Uhrzeit</label><input type="range" id="fl-time" min="${FROM()}" max="${LAST_END-15}" step="15" value="${m}"><output id="fl-out">${m2t(m)}</output>
-     <button data-act="floornow">Jetzt</button>`}
-    <button data-act="flooredit" class="${E?'primary':''}" style="margin-left:auto">${E?'Fertig':'Tische anordnen'}</button></div>
+  const vf=$('#v-floor');
+  vf.classList.toggle('low-end',!!floorDesign.lowEnd);
+  vf.classList.remove('mode-einfach','mode-2d','mode-3d');
+  vf.classList.add('mode-'+mode);
+  vf.innerHTML=`${E?'':renderFloorTimeStrip()}${roomChips}
+  ${E?`<div class="floorbar"><span class="hint">Tische mit der Maus oder dem Finger an die richtige Stelle ziehen.</span>
+    <button data-act="flooredit" class="primary" style="margin-left:auto">Fertig</button></div>`:''}
   <div class="floors${E?' edit':''}${floorTx()&&!E?' tx':''}" id="floors"></div>
+  ${E?'':renderFloorChrome()}
   ${E?'':`<div class="legend"><span><i class="wood"></i>frei</span><span><i style="background:var(--chair)"></i>freier Platz</span><span><i style="border:2px dashed var(--open)"></i>frei, in der nächsten Stunde reserviert</span>
     <span><i style="background:var(--open)"></i>erwartet</span><span><i style="background:var(--late)"></i>verspätet</span><span><i style="background:var(--here)"></i>angekommen</span>
-    <span><i style="background:var(--done)"></i>gegangen</span><span>Klick auf einen Tisch öffnet oder erstellt die Reservierung. Auf dem Handy: kneifen oder +/− zum Zoomen.</span></div>`}`;
+    <span><i style="background:var(--done)"></i>gegangen</span><span>Tippen öffnet die Tischkarte (Walk-in / neue Reservierung). Verschieben: Reservierung auf Tisch ziehen. Handy/Tablet: kneifen oder +/−.</span></div>`}`;
   renderFloors();
   // Waitlist / unassigned strip for DnD onto tables
   if(!E){
@@ -3091,13 +3408,15 @@ function renderFloor(){
     const strip=document.createElement('div');
     strip.className='floor-wait';
     strip.style.cssText='margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center';
-    strip.innerHTML=`<small style="width:100%">Warteliste / ohne Tisch — auf einen Tisch ziehen:</small>`+(wait.map(r=>{
+    strip.innerHTML=`<small style="width:100%">Warteliste / ohne Tisch — auf einen Tisch ziehen (Touch: kurz halten):</small>`+(wait.map(r=>{
       const warn=resHasMailFail(r)?'⚠ ':'';
       return `<button type="button" class="mq" data-act="open" data-id="${r.id}" data-resid="${r.id}" style="max-width:220px"><span><b>${warn}${esc(r.guest_name)}</b><small>${r.start_time} · ${r.num_people} Pers.</small></span></button>`;
     }).join('')||'<span class="empty">Keine Warteliste.</span>');
     $('#v-floor').appendChild(strip);
   }
   $('#v-floor').querySelectorAll('[data-resid]').forEach(el=>bindResDrag(el, el.dataset.resid));
+  const stripEl=$('#floor-timestrip'), onBtn=stripEl?.querySelector('button.on');
+  if(onBtn) try{ onBtn.scrollIntoView({inline:'center',block:'nearest',behavior:'auto'}); }catch(e){}
 }
 function renderTxTab(t,m,rs,E,shift={x:0,y:0}){
   const [w,h]=fsize(t), L=txLay(t), x=(L?L.x:clamp(t.x,0,FW-w))-shift.x, y=(L?L.y:(t.y||0))-shift.y;
@@ -3118,10 +3437,13 @@ function renderTxTab(t,m,rs,E,shift={x:0,y:0}){
     const st=stateOf(cur);
     const colorCls=floorDesign.statusColor?` occ ${st}`:' occ no-status';
     const warn=resHasMailFail(cur)?'⚠ ':'';
-    return {html:`<div class="${cls}${colorCls}" data-act="ftab" data-id="${cur.id}" data-resid="${cur.id}" style="${pos}" title="${esc(t.name)} · ${esc(cur.guest_name)} · ${cur.num_people} Pers. · ${cur.start_time}–${cur.end_time} · ${LABEL[st]}">${chairs}${extras}<i class="puck" aria-hidden="true"></i><div class="ftxt">${nameInTab}<span>${warn}${esc(cur.guest_name)}</span></div></div>`, free:0};
+    const sel=ui.selTable===t.id?' selected':'';
+    const peopleLine=floorMode()==='einfach'?`<span><b>${cur.num_people}</b> · ${cur.start_time}</span>`:`<span>${warn}${esc(cur.guest_name)}</span>`;
+    return {html:`<div class="${cls}${colorCls}${sel}" data-act="ftab" data-id="${cur.id}" data-resid="${cur.id}" data-table="${t.id}" style="${pos}" title="${esc(t.name)} · ${esc(cur.guest_name)} · ${cur.num_people} Pers. · ${cur.start_time}–${cur.end_time} · ${LABEL[st]}">${chairs}${extras}<i class="puck" aria-hidden="true"></i><div class="ftxt">${nameInTab}${peopleLine}</div></div>`, free:0};
   }
   const soon=next&&t2m(next.start_time)-m<=60;
-  return {html:`<div class="${cls}${soon?' soon':''}" data-act="ftab" data-table="${t.id}" style="${pos}" title="${esc(t.name)} · ${cap} · ${next?'frei bis '+next.start_time+' ('+esc(next.guest_name)+')':'frei'}">${chairs}${extras}<div class="ftxt">${nameInTab||(floorDesign.numberAbove?'':`<b>${esc(t.name)}</b>`)}</div></div>`, free:1};
+  const sel=ui.selTable===t.id?' selected':'';
+  return {html:`<div class="${cls}${soon?' soon':''}${sel}" data-act="ftab" data-table="${t.id}" style="${pos}" title="${esc(t.name)} · ${cap} · ${next?'frei bis '+next.start_time+' ('+esc(next.guest_name)+')':'frei'}">${chairs}${extras}<div class="ftxt">${nameInTab||(floorDesign.numberAbove?'':`<b>${esc(t.name)}</b>`)}</div></div>`, free:1};
 }
 function renderFloors(){
   const m=floorMin(), E=ui.floorEdit;
@@ -3166,7 +3488,7 @@ function renderFloors(){
       <span class="zhint">Kneifen oder +/− · ziehen zum Verschieben</span>
     </div>
     <div class="floor-vp" id="floor-vp"><div class="floor-scaler" style="width:${Math.round(FW*z)}px;height:${Math.round(H*z)}px"><div class="tx-stage" id="tx-stage" data-h="${H}" style="height:${H}px;transform:scale(${z})">${roomsHtml}${tabs}</div></div></div>
-      <p class="hint" style="color:#c5c8ce;margin:10px 2px 0">${free} von ${(roomFilter?roomFilter.tables:allTables()).length} Tischen frei · Ansicht wie Tablex 2D${roomFilter?' · '+esc(roomFilter.name):''}</p>`;
+      <p class="hint" style="color:#c5c8ce;margin:10px 2px 0">${free} von ${(roomFilter?roomFilter.tables:allTables()).length} Tischen frei · Ansicht · ${esc(floorMode().toUpperCase())}${roomFilter?' · '+esc(roomFilter.name):''}</p>`;
     const vp=$('#floor-vp');
     if(vp){
       if(ui.floorZoom==null){ ui.floorZoom=floorFitZoom(); applyFloorTransform(); }
@@ -4142,7 +4464,32 @@ document.addEventListener('click',async ev=>{
   else if(a==='filter'){ui.filter=el.dataset.v; render();}
   else if(a==='planfilter'){ui.planFilter=el.dataset.v; render();}
   else if(a==='floorroom'){ui.floorRoom=el.dataset.v||''; ui.floorZoom=null; ui.floorPan={x:0,y:0}; render();}
-  else if(a==='ftab'){ if(id) openRes(id); else openRes(null,{table:el.dataset.table,start:m2t(floorMin())}); }
+  else if(a==='ftab'){ openTableCard({resId:id||'', tableId:el.dataset.table||''}); }
+  else if(a==='floormode'){ ui.floorMode=el.dataset.v||'einfach'; ui.floorZoom=null; render(); }
+  else if(a==='floortime'){ ui.floorTime=+el.dataset.m; if(ui.floorTimeEnd!=null&&ui.floorTimeEnd<=ui.floorTime) ui.floorTimeEnd=ui.floorTime+15; render(); }
+  else if(a==='tablenew'){ const ctx=tableCardCtx||{}; $('#tabledlg')?.close(); openRes(null,{table:ctx.tableId,start:ctx.start||m2t(floorMin())}); }
+  else if(a==='tablewalk'){ const ctx=tableCardCtx||{}; if(ctx.tableId) walkInAtTable(ctx.tableId, +el.dataset.n); }
+  else if(a==='tableprintcard'){
+    const ctx=tableCardCtx||{}; $('#tabledlg')?.close();
+    if(ctx.resId) printCards(r=>r.id===ctx.resId);
+    else if(ctx.tableId) printCards(r=>r.table_ids.includes(ctx.tableId));
+    else printCards();
+  }
+  else if(a==='tablemove'){ toast('Reservierung aus der Liste oder Karte auf einen Ziel-Tisch ziehen.'); }
+  else if(a==='printmenu'){ $('#tabledlg')?.close(); openPrintMenu(); }
+  else if(a==='printfloor'){ $('#printdlg')?.close(); printFloorView(); }
+  else if(a==='floorfs'){
+    ui.floorFs=!ui.floorFs;
+    const root=$('#v-floor');
+    if(ui.floorFs&&root?.requestFullscreen) root.requestFullscreen().catch(()=>{});
+    else if(document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+    render();
+  }
+  else if(a==='pwainstall'){
+    if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt.userChoice.finally(()=>{ deferredPrompt=null; $('#pwa-install')?.classList.remove('on'); }); }
+    else toast('Im Browser-Menü „Zum Home-Bildschirm“ wählen.');
+  }
+  else if(a==='pwadismiss'){ try{sessionStorage.setItem('tischbuch.pwaDismiss','1')}catch(e){} $('#pwa-install')?.classList.remove('on'); }
   else if(a==='flooredit'){ui.floorEdit=!ui.floorEdit; render();}
   else if(a==='floornow'){ui.date=today(); ui.floorTime=null; render();}
   else if(a==='floorzoom'){
@@ -4362,7 +4709,21 @@ document.addEventListener('click',async ev=>{
   else if(a==='reset'){ if(await ask('Alle Änderungen verwerfen und die Beispieldaten neu laden?','Zurücksetzen')){S=seed(); save(); ui.date=today(); ui.firstScroll=true; render(); toast('Beispieldaten neu geladen.');} }
 });
 $('#date').addEventListener('change',e=>{if(e.target.value){ui.date=e.target.value; render();}});
-$('#v-floor').addEventListener('input',e=>{ if(e.target.id==='fl-time'){ui.floorTime=+e.target.value; $('#fl-out').textContent=m2t(ui.floorTime); renderFloors();} });
+$('#v-floor').addEventListener('input',e=>{
+  if(e.target.id==='fl-time'){
+    ui.floorTime=+e.target.value;
+    if(ui.floorTimeEnd!=null&&ui.floorTimeEnd<=ui.floorTime) ui.floorTimeEnd=Math.min(LAST_END, ui.floorTime+15);
+    const lab=$('#fl-range-label'); if(lab) lab.textContent=m2t(floorMin())+'–'+m2t(floorRangeEnd());
+    const out=$('#fl-out'); if(out) out.textContent=m2t(ui.floorTime);
+    renderFloors();
+    // refresh strip active state without full render when possible
+    document.querySelectorAll('#floor-timestrip button').forEach(b=>b.classList.toggle('on', +b.dataset.m===ui.floorTime));
+  }else if(e.target.id==='fl-time-end'){
+    ui.floorTimeEnd=+e.target.value;
+    if(ui.floorTimeEnd<=floorMin()) ui.floorTimeEnd=floorMin()+15;
+    const lab=$('#fl-range-label'); if(lab) lab.textContent=m2t(floorMin())+'–'+m2t(floorRangeEnd());
+  }
+});
 let drag=null;
 $('#v-floor').addEventListener('pointerdown',e=>{
   const el=e.target.closest('[data-drag]'); if(!el||!ui.floorEdit) return;
@@ -4480,7 +4841,7 @@ document.addEventListener('dragleave',e=>{
   e.target.closest?.('[data-drop]')?.classList.remove('over');
   e.target.closest?.('.ftab.drop-target')?.classList.remove('drop-target');
 });
-document.addEventListener('drop',e=>{
+document.addEventListener('drop',async e=>{
   const dz=e.target.closest('[data-drop]');
   const tab=e.target.closest('.ftab[data-table], .ftab[data-act=ftab]');
   document.querySelectorAll('.dz.over,.ftab.drop-target').forEach(n=>n.classList.remove('over','drop-target'));
@@ -4495,14 +4856,11 @@ document.addEventListener('drop',e=>{
     showDropzones(false); dragResId=null; return;
   }
   if(tab&&!ui.floorEdit){
-    const tableId=tab.dataset.table||(()=>{ const r=resById(tab.dataset.id); return r&&r.table_ids[0]; })();
-    // Prefer free table target
     const freeId=tab.dataset.table;
-    if(freeId) assignResToTable(rid, freeId);
+    if(freeId) await assignResToTable(rid, freeId);
     else if(tab.dataset.id&&tab.dataset.id!==rid){
-      // drop onto occupied: open both / move to that table's first id from current occ
       const occ=resById(tab.dataset.id);
-      if(occ&&occ.table_ids[0]) assignResToTable(rid, occ.table_ids[0]);
+      if(occ&&occ.table_ids[0]) await assignResToTable(rid, occ.table_ids[0]);
     }
     showDropzones(false); dragResId=null;
   }
@@ -4652,6 +5010,29 @@ else {
   if(!GUEST) writeHashRoute(true);
 }
 setInterval(()=>{ if(ONLINE&&!GUEST){ if(shadow) bump(); return; } if(GUEST){ if(g.mode==='book'&&g.time===null&&!g.done) render(); } else if(!document.querySelector('dialog[open]')&&(ui.view==='plan'||ui.view==='list'||(ui.view==='floor'&&!ui.floorEdit))) render(); },60000);
+/* PWA + Capacitor shell */
+(function initShell(){
+  try{
+    const standalone=window.matchMedia('(display-mode:standalone)').matches||window.navigator.standalone;
+    if(standalone) document.body.classList.add('standalone');
+    if(window.Capacitor){ document.body.classList.add('native'); }
+    const tablet=matchMedia('(min-width:768px) and (max-width:1199px)').matches;
+    document.body.classList.toggle('tablet-split', tablet && !GUEST);
+  }catch(e){}
+  if('serviceWorker' in navigator && !window.Capacitor){
+    const base=location.pathname.replace(/index\.html$/,'');
+    const swUrl=(base.endsWith('/')?base:base+'/').replace(/\/\//g,'/') + 'sw.js'.replace(/^\//,'');
+    // derive relative sw path
+    const rel=new URL('sw.js', location.href).pathname;
+    navigator.serviceWorker.register(rel).catch(()=>{});
+  }
+  window.addEventListener('beforeinstallprompt',e=>{
+    e.preventDefault(); deferredPrompt=e;
+    try{ if(sessionStorage.getItem('tischbuch.pwaDismiss')) return; }catch(err){}
+    if(!GUEST) $('#pwa-install')?.classList.add('on');
+  });
+})();
+
 </script>
 </body>
 </html>

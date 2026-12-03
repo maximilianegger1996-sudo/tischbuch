@@ -59,6 +59,15 @@ for (const needle of [
   'Online-Widget',
   'Statusfarbe am Tisch',
   'class="puck"',
+  'floormode',
+  'Einfach',
+  'id="tabledlg"',
+  'id="printdlg"',
+  'openTableCard',
+  'walkInAtTable',
+  'Druckfunktionen',
+  'viewport-fit=cover',
+  'manifest.webmanifest',
 ]) {
   if (!html.includes(needle)) fail(`missing marker: ${needle}`);
   else ok(`marker ${needle}`);
@@ -81,7 +90,18 @@ const styleClose = (html.match(/<\/style>/gi) || []).length;
 if (styleOpen !== styleClose) fail(`style tag imbalance open=${styleOpen} close=${styleClose}`);
 else ok(`style tags ${styleOpen}`);
 
-for (const rel of ['embeds/lue.html', 'embeds/steinbock.html', 'embeds/mundwerk.html', 'mcp/package.json', 'mcp/src/smoke.js']) {
+for (const rel of [
+  'embeds/lue.html',
+  'embeds/steinbock.html',
+  'embeds/mundwerk.html',
+  'mcp/package.json',
+  'mcp/src/smoke.js',
+  'capacitor.config.json',
+  'manifest.webmanifest',
+  'sw.js',
+  'scripts/prepare-www.mjs',
+  'mobile/icons/icon-512.png',
+]) {
   if (!fs.existsSync(path.join(root, rel))) fail(`missing ${rel}`);
   else ok(rel);
 }

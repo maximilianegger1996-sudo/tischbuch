@@ -91,16 +91,42 @@ Einstellungen → **Payment**: Kaution €, Hold, „No-Show belasten“, option
 2. **No-Show belasten** oder Storno-Grund „Gast nicht erschienen“ + Checkbox → Belastung + optional No-Show-Mail.
 3. Zahlungen-Liste + Journal zeigen Holds/Charges. Ohne Keys: reine Demo; mit Keys: weiterhin Stub bis Edge Function + TR-21.
 
+## Staff-App (PWA + Capacitor)
+
+Eine Codebasis: die Pages-SPA (`index.html`) ist installierbar als PWA und wird für Store-Shells mit **Capacitor** nach `www/` gespiegelt.
+
+**Demo (ohne Live-Auth):** `?demo=1&betrieb=lue|steinbock|mundwerk`  
+**Live-Auth-Blocker:** Supabase-Host derzeit NXDOMAIN — siehe Projekt-Doc TR-21. Öffentliche Websites bleiben auf Tablex (kein Cutover).
+
+### Tischplan (Handy / iPad)
+
+- Modi **Einfach · 2D · 3D** (3D = perspektivische Darstellung, kein eigener 3D-Engine)
+- Zeitleiste + Zeitfenster, Tisch-Tap-Karte (Plätze, Walk-in 1–n, neue Reservierung), Druckfunktionen (Liste / Tischkarten / Plan)
+- Pan/Zoom, Drop-Zonen Check-in / Check-out / Warteliste, Kombi-Zuweisung beim Ablegen
+
+### Native bauen
+
+```bash
+npm install
+npm run cap:sync          # prepare:www + npx cap sync
+npx cap open android      # Android Studio
+npx cap open ios          # Xcode (macOS)
+```
+
+Voraussetzungen: JDK + Android Studio (Android), Xcode + CocoaPods (iOS). App-ID `at.luerzer.tischbuch`. Icons/Splash unter `mobile/icons/` (shared Tischbuch + Varianten je Haus). TestFlight / Play Store sind optional und nicht Teil des Standard-PRs.
+
+PWA: `manifest.webmanifest` + `sw.js` — auf unterstützten Browsern „Zum Home-Bildschirm“.
+
 ## CI
 
 GitHub Actions (`.github/workflows/ci.yml`) auf Push/PR zu `main`:
 
-- **SPA syntax:** `node scripts/check-spa.mjs` (HTML-Marker + Script-Syntax)
+- **SPA syntax:** `node scripts/check-spa.mjs` (HTML-Marker + Script-Syntax + Capacitor/PWA-Dateien)
 - **MCP smoke:** `cd mcp && npm ci && npm run smoke` (Config + Verfügbarkeit, read-only)
 
 ## Stack
 
-- Frontend: eine `index.html` (kein Build)
+- Frontend: eine `index.html` (kein Build) + optional Capacitor (`android/` / `ios/`)
 - Backend: Supabase (Venues, Tische, Reservierungen, öffentliche RPCs `public_*`)
 - Branding und Buchungsregeln liegen pro Venue in der Datenbank
 

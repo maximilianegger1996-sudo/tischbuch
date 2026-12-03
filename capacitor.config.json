@@ -1,0 +1,19 @@
+{
+  "appId": "at.luerzer.tischbuch",
+  "appName": "Tischbuch",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 900,
+      "backgroundColor": "#2a2e2c",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#1f2228"
+    }
+  }
+}
