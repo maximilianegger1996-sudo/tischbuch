@@ -230,6 +230,22 @@ body.hub>#drawer-backdrop,body.hub>#staff-drawer,body.hub>#staff-bottom{display:
 .gsum{background:var(--soft);border-radius:10px;padding:12px 14px;margin:14px 0;line-height:1.6}
 .mailbody{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);border-radius:8px;padding:12px;font-size:13px;line-height:1.5;max-height:50vh;overflow:auto}
 .mailcfg{display:grid;gap:8px;max-width:560px;margin-bottom:16px}
+.smtpcfg,.paycfg-grid{display:grid;gap:10px;max-width:640px}
+.smtpcfg .f,.paycfg-grid .f{margin:0}
+.tpl-edit{display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--soft);margin:8px 0}
+.tpl-edit textarea{min-height:88px;font-family:var(--sans);font-size:13px}
+.pay-status{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.02em}
+.pay-status.held{background:#e8f1ff;color:#1a4a8a}
+.pay-status.charged{background:#fde8e8;color:#8a1a1a}
+.pay-status.released{background:#e8f6ee;color:#1a5c38}
+.pay-status.failed{background:#fff6e8;color:#7a4e08}
+.pay-status.none,.pay-status.pending{background:var(--soft);color:var(--muted)}
+.btn-touch{min-height:44px;min-width:44px;padding:10px 14px}
+#b-noshow,#b-hold{min-height:40px}
+@media (max-width:720px){
+  .df button,.ptool button,.modechip,.online-row,.listrow .quick{min-height:44px}
+  #b-msg{min-width:44px;min-height:44px}
+}
 a.btn{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:7px 12px;color:inherit;text-decoration:none;background:var(--panel)}
 a.btn:hover{border-color:var(--muted)}
 .consent{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--muted)}
@@ -907,11 +923,11 @@ body:not(.guest):not(.hub) #staff-drawer .dw-nav button.on{background:#303030;bo
 #v-payment .txbanner,#v-tablini .txbanner,#v-help .txbanner,#v-notes .txbanner,#v-mails .txbanner,#v-setup .txbanner{background:#e8f6ee;border:1px solid #b7e0c6;color:#1a5c38;border-radius:8px;padding:10px 12px;font-size:13px;margin:0 0 14px;line-height:1.45}
 #v-setup{padding:0;overflow:hidden;display:flex;flex-direction:column}
 #v-setup .setup-shell{display:grid;grid-template-columns:minmax(180px,220px) minmax(0,1fr);min-height:50vh;flex:1}
-#v-setup .setup-nav{background:#2f4f3e;color:#e8eee9;padding:12px 0 18px;overflow:auto}
-#v-setup .setup-nav .sn-search{margin:0 10px 10px;padding:8px 10px;border-radius:6px;border:0;width:calc(100% - 20px);font:inherit;background:#1f3529;color:#fff}
-#v-setup .setup-nav button{display:flex;align-items:center;gap:10px;width:100%;border:0;border-radius:0;background:transparent;color:#d7e2db;text-align:left;padding:11px 14px;font-family:var(--sans);font-size:14px;font-weight:500;text-transform:none;letter-spacing:0;cursor:pointer}
-#v-setup .setup-nav button:hover{background:rgba(255,255,255,.08)}
-#v-setup .setup-nav button.on{background:#1faa6e;color:#fff}
+#v-setup .setup-nav{background:#1a1c1d;color:#e3e5e7;padding:12px 0 18px;overflow:auto}
+#v-setup .setup-nav .sn-search{margin:0 10px 10px;padding:8px 10px;border-radius:6px;border:0;width:calc(100% - 20px);font:inherit;background:#2c2e2f;color:#fff}
+#v-setup .setup-nav button{display:flex;align-items:center;gap:10px;width:100%;border:0;border-radius:0;background:transparent;color:#e3e5e7;text-align:left;padding:11px 14px;font-family:var(--sans);font-size:14px;font-weight:500;text-transform:none;letter-spacing:0;cursor:pointer}
+#v-setup .setup-nav button:hover{background:rgba(255,255,255,.06)}
+#v-setup .setup-nav button.on{background:var(--accent,#2c6ecb);color:var(--accent-ink,#fff)}
 #v-setup .setup-nav .ico{width:1.2em;opacity:.9;text-align:center}
 #v-setup .setup-main{padding:16px 18px 28px;overflow:auto;background:var(--panel)}
 #v-setup .setup-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
@@ -985,10 +1001,10 @@ body:not(.guest):not(.hub) #staff-drawer .dw-nav button.on{background:#303030;bo
 #designdlg .seg{display:flex;gap:0;border:1px solid #4a5160;border-radius:6px;overflow:hidden}
 #designdlg .seg button{border:0;border-radius:0;background:#2a2e36;color:#c5c8ce;padding:8px 12px;min-height:36px;text-transform:none;letter-spacing:0;font-size:13px;font-weight:500}
 #designdlg .seg button.on{background:#3a404c;color:#fff}
-.toggle{position:relative;width:46px;height:28px;flex:none;border-radius:99px;border:0;background:#555b66;padding:0;cursor:pointer}
-.toggle.on{background:#1faa6e}
-.toggle i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s;pointer-events:none}
-.toggle.on i{left:21px}
+button.toggle{position:relative;width:46px;height:28px;flex:none;border-radius:99px;border:1px solid #6d7175!important;background:#6d7175!important;padding:0!important;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);text-transform:none;letter-spacing:0}
+button.toggle.on{background:var(--accent,#2c6ecb)!important;border-color:var(--accent,#2c6ecb)!important}
+button.toggle i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s;pointer-events:none;display:block}
+button.toggle.on i{left:21px}
 #v-floor .floor-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
 #v-floor .floor-tools button.design-btn.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 #v-floor.low-end .ftab.tx,#v-floor.low-end .tx-room-label{box-shadow:none!important;filter:none!important}
@@ -1187,11 +1203,19 @@ body:not(.guest):not(.hub) .kpis{gap:8px}
         <div class="hint" id="f-hint"></div>
       </div>
       <label class="f">Bemerkung<textarea id="f-note" rows="2"></textarea></label>
-      <label class="consent" style="margin:8px 0"><input type="checkbox" id="f-card"> Kreditkartendaten anfordern (Kartengarantie — lokal erfasst, kein Zahlungsanbieter)</label>
+      <label class="consent" style="margin:8px 0"><input type="checkbox" id="f-card"> Kreditkarte als Sicherheit / Kaution (No-Show belasten möglich)</label>
+      <div class="hint" id="f-payhint" style="margin-top:-4px"></div>
+      <div class="statebox" id="d-pay" hidden style="margin:8px 0;gap:8px;flex-wrap:wrap">
+        <span id="f-paystatus"></span>
+        <button type="button" id="b-hold" data-act="payhold" class="btn-touch">Karte halten (Stub)</button>
+        <button type="button" id="b-noshow" data-act="paynoshow" class="danger btn-touch">No-Show belasten</button>
+        <button type="button" id="b-payrelease" data-act="payrelease">Hold freigeben</button>
+      </div>
       <div class="statebox" id="d-cancel" hidden>
         <select id="f-reason" style="width:auto"><option value="other_reason">Anderer Grund</option><option value="guest_did_not_arrive">Gast nicht erschienen</option></select>
         <label id="l-allseries" style="font-size:13px"><input type="checkbox" id="f-allseries"> <span></span></label>
-        <button type="button" class="danger" data-act="cancelok">Storno bestätigen</button>
+        <label style="font-size:13px" id="l-charge-noshow" hidden><input type="checkbox" id="f-charge-noshow"> No-Show sofort belasten</label>
+        <button type="button" class="danger btn-touch" data-act="cancelok">Storno bestätigen</button>
       </div>
       </div>
       <div id="tab-kontakt" hidden>
@@ -1381,7 +1405,7 @@ const today=()=>iso(new Date());
 const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
-let S, ui={view:'plan',date:today(),filter:'all',planFilter:'all',floorRoom:'',firstScroll:true,statDays:30,floorTime:null,floorEdit:false,floorZoom:null,floorPan:{x:0,y:0},menuOpen:false,payQ:'',tabliniMat:'holz',helpQ:'',helpArt:null,notesTab:'day',mailTab:'mail',setupCat:'restaurant',setupQ:'',resTab:'belegung',listSort:'time',resDlgTab:'res',msgChan:'mail',sperreFrom:'',sperreTo:'',_hashNav:false};
+let S, ui={view:'plan',date:today(),filter:'all',planFilter:'all',floorRoom:'',firstScroll:true,statDays:30,floorTime:null,floorEdit:false,floorZoom:null,floorPan:{x:0,y:0},menuOpen:false,payQ:'',tabliniMat:'holz',helpQ:'',helpArt:null,notesTab:'day',mailTab:'mail',setupCat:'restaurant',setupQ:'',resTab:'belegung',listSort:'time',resDlgTab:'res',msgChan:'mail',sperreFrom:'',sperreTo:'',tplEdit:'',_hashNav:false};
 /* Hash routes so drawer destinations are real pages (not ephemeral UI state). */
 const VIEW_TO_HASH={dash:'dashboard',plan:'reservierungen',list:'liste',floor:'tischplan',cal:'kalender',guests:'kontakte',notes:'notizen',payment:'payment',tablini:'tablini',mails:'nachrichten',setup:'einstellungen',online:'online',help:'hilfe',stats:'statistik'};
 const HASH_TO_VIEW={dashboard:'dash',dash:'dash',reservierungen:'plan',reservations:'plan',plan:'plan',belegungsplan:'plan',liste:'list',list:'list',tischplan:'floor',floor:'floor',grundriss:'floor',kalender:'cal',cal:'cal',kontakte:'guests',guests:'guests',contacts:'guests',notizen:'notes',notes:'notes',payment:'payment',zahlungen:'payment',tablini:'tablini',aufsteller:'tablini',nachrichten:'mails',mails:'mails',emails:'mails',einstellungen:'setup',setup:'setup',settings:'setup',online:'online',hilfe:'help',help:'help',statistik:'stats',stats:'stats',keine:'plan'};
@@ -1762,19 +1786,42 @@ async function ensureVenueBodyFonts(){
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{ if(curBrand) applyBrand(curBrand.b,curBrand.name,curBrand.slug); });
 const onlineDefaults=()=>({name:VENUE_META.name,public_url:'',max_pax:8,lead_minutes:60,slot_step:30,days_ahead:60,cancel_hours:2,
   limit_per_hour:0,open_from:'',times:[{id:'zt1',name:'Mittag',from:'11:30',to:'14:00',days:[1,2,3,4,5,6,7]},{id:'zt2',name:'Abend',from:'17:30',to:'21:00',days:[1,2,3,4,5,6,7]}]});
-/* ---------- E-Mails (werden nur erzeugt und im Postausgang abgelegt, nicht verschickt) ---------- */
+/* ---------- E-Mails: Textvorlagen → Postausgang → SMTP/Resend-Stub ---------- */
 const mailDefaults=()=>({confirm:true,cancel:true,signature:'Herzliche Grüße\nIhr Team'});
-const MAILKIND={confirm:'Bestätigung',cancel:'Stornierung'};
+const smtpDefaults=()=>({provider:'stub',from_email:'reservierung@example.com',from_name:'',resend_key:'',smtp_host:'',smtp_port:'587',smtp_user:'',note:'Demo: Versand wird lokal als gesendet markiert. Live braucht RESEND_API_KEY oder SMTP + erreichbares Supabase.'});
+const MAILKIND={confirm:'Bestätigung',cancel:'Stornierung',message:'Nachricht',sms:'SMS',noshow:'No-Show'};
 const validMail=m=>/^\S+@\S+\.\S+$/.test(m||'');
-function queueMail(kind,r,list=[r]){
-  if(ONLINE&&!GUEST){ if(!S.mailcfg[kind]||!validMail(r.email)||!list.length) return false; pendingMails.push({p_res:r.id,p_kind:kind}); return true; }
-  const o=S.online, c=S.mailcfg; if(!c[kind]||!validMail(r.email)||!list.length) return false;
+function smtpCfg(){
+  S.smtpcfg??={...smtpDefaults()};
+  const c=S.smtpcfg;
+  c.provider=c.provider||'stub';
+  c.from_email=c.from_email||'reservierung@example.com';
+  return c;
+}
+function findMailTemplate(kind,chan='mail'){
+  const tpls=(S.templates&&S.templates.length?S.templates:ensureWfDefaults().templates)||[];
+  const want=kind==='confirm'?'bestätigung':kind==='cancel'?'storn':'noshow';
+  const pool=tpls.filter(t=>(t.chan||t.kind||'mail')===chan);
+  return pool.find(t=>want==='bestätigung'?/bestät|confirm/i.test(t.label||''):want==='storn'?/storn|cancel/i.test(t.label||''):/no.?show|nicht erschienen/i.test(t.label||''))
+    ||pool.find(t=>(t.kind||'')===kind)
+    ||null;
+}
+function composeMailFromTemplate(kind,r,list=[r]){
+  const o=S.online, c=S.mailcfg, tpl=findMailTemplate(kind,'mail');
   const ld=d=>new Date(d+'T12:00:00').toLocaleDateString('de-AT',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   const many=list.length>1, pers=`${r.num_people} ${r.num_people===1?'Person':'Personen'}`;
   const when=many?`Termine (${list.length}):\n${list.map(x=>'  • '+ld(x.date)+', '+x.start_time+' Uhr').join('\n')}\nPersonen: ${pers}`
     :`Datum: ${ld(r.date)}\nUhrzeit: ${r.start_time} Uhr\nPersonen: ${pers}`;
   let subject, body;
-  if(kind==='confirm'){
+  if(tpl){
+    const primary=list[0]||r;
+    subject=tplFill(tpl.subject||`Ihre Reservierung bei ${o.name}`,primary);
+    body=tplFill(tpl.body||'',primary);
+    if(many) body+=`\n\nWeitere Termine:\n${list.slice(1).map(x=>'  • '+ld(x.date)+', '+x.start_time+' Uhr').join('\n')}`;
+    if(kind==='confirm'&&r.code&&!body.includes(r.code)){
+      body+=`\n\nBuchungscode: ${r.code}\nStorno-Link: ${location.origin+location.pathname}?gast=1&code=${r.code}`;
+    }
+  }else if(kind==='confirm'){
     subject=`Ihre Reservierung bei ${o.name}`+(many?'':` am ${shortDate(r.date)}`);
     body=`Guten Tag ${r.guest_name},\n\nvielen Dank für Ihre Reservierung bei ${o.name}. Wir haben für Sie eingetragen:\n\n${when}`
       +(r.note?`\nIhre Nachricht: ${r.note}`:'')
@@ -1785,11 +1832,53 @@ function queueMail(kind,r,list=[r]){
     subject=`Stornierung Ihrer Reservierung bei ${o.name}`+(many?'':` am ${shortDate(r.date)}`);
     body=`Guten Tag ${r.guest_name},\n\n${many?'folgende Reservierungen wurden':'folgende Reservierung wurde'} storniert:\n\n${when}\n\nVielleicht dürfen wir Sie ein anderes Mal begrüßen.`;
   }
-  body+=`\n\n${c.signature}\n${o.name}`;
-  const delivery=/fail@/i.test(r.email)?'failed':'sent';
-  S.mails.unshift({id:uid(),kind,channel:'mail',to:r.email.trim(),subject,body,res_id:r.id,created_at:new Date().toISOString(),delivery,error:delivery==='failed'?'SMTP stub: Zustellung fehlgeschlagen':''});
+  if(!tpl||!/herzliche|grüße|team/i.test(body)) body+=`\n\n${c.signature}\n${o.name}`;
+  return {subject,body};
+}
+function deliverMailRecord(mail){
+  const cfg=smtpCfg();
+  const envKey=(typeof window!=='undefined'&&(window.RESEND_API_KEY||window.STRIPE_SECRET_KEY))||'';
+  const hasResend=!!(cfg.resend_key||envKey||(cfg.provider==='resend'&&cfg.resend_key));
+  if(/fail@/i.test(mail.to||'')){
+    mail.delivery='failed';
+    mail.error='SMTP stub: Zustellung fehlgeschlagen (fail@…)';
+    return mail;
+  }
+  if(cfg.provider==='resend'&&!cfg.resend_key&&!envKey){
+    mail.delivery='queued';
+    mail.error='Needs Resend API key (RESEND_API_KEY) oder Schlüssel in Einstellungen → Texte';
+    return mail;
+  }
+  if(cfg.provider==='smtp'&&!(cfg.smtp_host&&cfg.smtp_user)){
+    mail.delivery='queued';
+    mail.error='Needs SMTP host/user (live Supabase Edge Function / Worker)';
+    return mail;
+  }
+  /* Demo / stub / configured-but-no-server: success path for staff smoke */
+  mail.delivery='sent';
+  mail.error='';
+  mail.provider=cfg.provider||'stub';
+  mail.sent_at=new Date().toISOString();
+  if(cfg.provider==='stub'||(!hasResend&&cfg.provider!=='smtp')){
+    mail.meta='Demo-Versand (Postausgang). Echter SMTP/Resend sobald Keys + DNS (TR-21) stehen.';
+  }
+  return mail;
+}
+function queueMail(kind,r,list=[r]){
+  if(ONLINE&&!GUEST){ if(!S.mailcfg[kind]||!validMail(r.email)||!list.length) return false; pendingMails.push({p_res:r.id,p_kind:kind}); return true; }
+  const c=S.mailcfg; if(!c[kind]||!validMail(r.email)||!list.length) return false;
+  const {subject,body}=composeMailFromTemplate(kind,r,list);
+  const mail={id:uid(),kind,channel:'mail',to:r.email.trim(),subject,body,res_id:r.id,created_at:new Date().toISOString(),delivery:'queued',error:'',from:(smtpCfg().from_email||'')};
+  deliverMailRecord(mail);
+  S.mails.unshift(mail);
   if(S.mails.length>200) S.mails.length=200;
   return true;
+}
+function retryMail(id){
+  const m=(S.mails||[]).find(x=>x.id===id); if(!m) return;
+  m.delivery='queued'; m.error='';
+  deliverMailRecord(m); save(); render();
+  toast(m.delivery==='sent'?'Erneut als gesendet markiert (Demo/SMTP-Stub).':m.delivery==='queued'?'Weiter in Warteschlange — Versand-Config fehlt.':'Weiterhin Fehler.');
 }
 function renderMails(){
   const c=S.mailcfg, tab=ui.mailTab||'mail';
@@ -1808,7 +1897,7 @@ function renderMails(){
     <div class="ptool"><label class="f" style="margin:0;min-width:140px">Reservierungs Id<input type="search" id="mail-q" placeholder="z.B. 2546" value="${esc(ui.mailQ||'')}"></label></div>
     <div class="tablewrap"><table><thead><tr><th>Res Id</th><th>Empfänger</th><th>Nummer</th></tr></thead>
     <tbody><tr><td colspan="3" class="empty">Keine SMS.</td></tr></tbody></table></div>`
-  :`<p class="hint" style="margin-top:0">E-Mails landen im Postausgang; Zustellung ist ein SMTP-Stub (fail@… erzwingt Fehler). SMS ohne Gateway zählen als Nachrichten-Fehler.</p>
+  :`<p class="hint" style="margin-top:0">Bestätigungen kommen aus Textvorlagen (Einstellungen → Texte), landen im Postausgang und werden per SMTP/Resend-Stub zugestellt. <code>fail@…</code> erzwingt Fehler. SMS ohne Gateway = Nachrichten-Fehler.</p>
   <h3>Automatische E-Mails</h3>
   <div class="mailcfg">
     <label><input type="checkbox" data-m="confirm"${c.confirm?' checked':''}> Bestätigung bei neuer Reservierung (online und vom Personal eingetragen)</label>
@@ -1816,9 +1905,9 @@ function renderMails(){
     <label class="f">Grußformel am Ende<textarea rows="2" data-m="signature">${esc(c.signature)}</textarea></label>
   </div>
   <div class="ptool"><label class="f" style="margin:0;flex:1;min-width:160px">Suchen<input type="search" id="mail-q" placeholder="Name, Res-ID, Betreff" value="${esc(ui.mailQ||'')}"></label>
-    ${S.mails.length?'<button data-act="mailclear" class="danger">Postausgang leeren</button>':''}</div>
+    ${S.mails.length?'<button data-act="mailclear" class="danger btn-touch">Postausgang leeren</button>':''}</div>
   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3 style="margin:0">Postausgang (${mails.length})</h3></div>
-  <div class="tablewrap"><table><thead><tr><th>Res Id</th><th>Empfänger</th><th>Nummer / Betreff</th><th>Status</th><th>Erstellt</th></tr></thead><tbody>${mails.map(m=>{const st=m.delivery==='failed'?'Fehler':m.delivery==='sent'?'Gesendet':m.delivery==='queued'?'Warteschlange':(m.delivery||'—'); return `<tr class="rowlink" data-act="mailopen" data-id="${m.id}"><td><code>${esc((m.res_id||m.id).slice(-6).toUpperCase())}</code></td><td>${esc(m.to)}</td><td>${esc(m.subject)}${m.channel==='sms'?' <small>SMS</small>':''}</td><td>${m.delivery==='failed'?`<span class="pill canceled">${esc(st)}</span>`:esc(st)}</td><td>${ts(m.created_at)}</td></tr>`;}).join('')||'<tr><td colspan="5" class="empty">Noch keine E-Mails. Lege eine Reservierung mit E-Mail-Adresse an, dann erscheint hier die Bestätigung.</td></tr>'}</tbody></table></div>`}`;
+  <div class="tablewrap"><table><thead><tr><th>Res Id</th><th>Empfänger</th><th>Nummer / Betreff</th><th>Status</th><th>Erstellt</th><th></th></tr></thead><tbody>${mails.map(m=>{const st=m.delivery==='failed'?'Fehler':m.delivery==='sent'?'Gesendet':m.delivery==='queued'?'Warteschlange':(m.delivery||'—'); return `<tr class="rowlink" data-act="mailopen" data-id="${m.id}"><td><code>${esc(String(m.res_id||m.id).slice(-6).toUpperCase())}</code></td><td>${esc(m.to)}</td><td>${esc(m.subject)}${m.channel==='sms'?' <small>SMS</small>':''}</td><td>${m.delivery==='failed'?`<span class="pill canceled">${esc(st)}</span>`:m.delivery==='queued'?`<span class="pill late">${esc(st)}</span>`:esc(st)}</td><td>${ts(m.created_at)}</td><td>${m.delivery==='failed'||m.delivery==='queued'?`<button type="button" class="link btn-touch" data-act="mailretry" data-id="${m.id}">Erneut</button>`:''}</td></tr>`;}).join('')||'<tr><td colspan="6" class="empty">Noch keine E-Mails. Lege eine Reservierung mit E-Mail-Adresse an, dann erscheint hier die Bestätigung.</td></tr>'}</tbody></table></div>`}`;
   const mq=$('#mail-q');
   if(mq) mq.oninput=()=>{ui.mailQ=mq.value; renderMails();};
 }
@@ -1902,7 +1991,7 @@ function seed(){
   if(sample[1]) add(0,'Gruber',2,'12:30',90,[sample[1]],['f2']);
   if(sample[2]) add(0,'Steiner',4,'18:00',120,[sample[2]],['f1'],'Fensterplatz');
   if(sample[3]) add(0,'Moser',4,'18:30',120,[sample[3]],['f3'],'Glutenfrei');
-  if(sample[4]) add(0,'Pichler',2,'19:00',120,[sample[4]]);
+  if(sample[4]) add(0,'Pichler',2,'19:00',120,[sample[4]],[],'',{card_guarantee:true,deposit_eur:50,payment_status:'none',email:'pichler@example.com'});
   if(sample[5]) add(0,'Berger',2,'19:30',120,[sample[5]],['f2']);
   if(sample[0]&&sample[1]) add(0,'Fuchs',Math.min(10,(allTabs.find(t=>t.name===sample[0])?.max_capacity||4)+(allTabs.find(t=>t.name===sample[1])?.max_capacity||4)),'20:00',150,[sample[0],sample[1]],['f4'],'Firmenessen');
   add(0,'Aigner',6,'19:30',120,[],[],'Ruft zurück, falls nichts frei wird');
@@ -1932,7 +2021,7 @@ function seed(){
   }
   S=keep;
   const online=onlineDefaults(); online.name=(VENUES[VENUE_SLUG]||VENUES.lue).name;
-  const d={v:1,nextId:n,rooms,flags,reservations,defaults:{show_from:'11:00',standard_duration:'02:00'},online,locks:[],notes:[],series_notes:[],combos:[],contacts:[],mails:[],mailcfg:mailDefaults(),paycfg:{min_people:6,enabled:true},tablini:[],events:[{id:'ev1',name:'Geburtstagsmenü'},{id:'ev2',name:'Firmenfeier'}],templates:[]};
+  const d={v:1,nextId:n,rooms,flags,reservations,defaults:{show_from:'11:00',standard_duration:'02:00'},online,locks:[],notes:[],series_notes:[],combos:[],contacts:[],mails:[],mailcfg:mailDefaults(),smtpcfg:smtpDefaults(),paycfg:{min_people:6,enabled:true,deposit_eur:50,charge_on_noshow:true,hold_enabled:true,stripe_pk:'',stripe_mode:'stub'},payments:[],tablini:[],events:[{id:'ev1',name:'Geburtstagsmenü'},{id:'ev2',name:'Firmenfeier'}],templates:[]};
   for(const r of reservations) ensureContact(r,d);
   const note=(nm,t)=>{const c=d.contacts.find(c=>c.last_name===nm); if(c) c.note=t;};
   note('Gruber','Sitzt gern am Fenster'); note('Berger','Trinkt immer den Hauswein'); note('Moser','Glutenunverträglichkeit');
@@ -1940,7 +2029,7 @@ function seed(){
   return d;
 }
 function load(){
-  try{const raw=localStorage.getItem(KEY); if(raw){const d=JSON.parse(raw); if(d&&d.v===1){d.online??=onlineDefaults(); d.online.cancel_hours??=2; d.online.public_url??=''; if(d.online.name==='Restaurant Beispiel') d.online.name='LÜ – Burger & Grill'; d.mails??=[]; d.mailcfg??=mailDefaults(); d.locks??=[]; d.notes??=[]; d.series_notes??=[]; d.combos??=[]; d.paycfg??={min_people:6,enabled:true}; d.tablini??=[]; d.events??=[]; d.templates??=[]; d.online.limit_per_hour??=0; d.online.open_from??=''; d.online.times.forEach((t,i)=>{t.days??=[1,2,3,4,5,6,7]; t.id??='zt'+i;}); addCodes(d); if(!d.contacts){d.contacts=[]; for(const r of d.reservations) ensureContact(r,d);} for(const m of d.mails){m.delivery??= 'queued'; m.channel??='mail';} return d;}}}catch(e){}
+  try{const raw=localStorage.getItem(KEY); if(raw){const d=JSON.parse(raw); if(d&&d.v===1){d.online??=onlineDefaults(); d.online.cancel_hours??=2; d.online.public_url??=''; if(d.online.name==='Restaurant Beispiel') d.online.name='LÜ – Burger & Grill'; d.mails??=[]; d.mailcfg??=mailDefaults(); d.locks??=[]; d.notes??=[]; d.series_notes??=[]; d.combos??=[]; d.paycfg??={min_people:6,enabled:true,deposit_eur:50,charge_on_noshow:true,hold_enabled:true,stripe_pk:'',stripe_mode:'stub'}; d.smtpcfg??={...smtpDefaults()}; d.payments??=[]; d.tablini??=[]; d.events??=[]; d.templates??=[]; d.online.limit_per_hour??=0; d.online.open_from??=''; d.online.times.forEach((t,i)=>{t.days??=[1,2,3,4,5,6,7]; t.id??='zt'+i;}); addCodes(d); if(!d.contacts){d.contacts=[]; for(const r of d.reservations) ensureContact(r,d);} for(const m of d.mails){m.delivery??= 'queued'; m.channel??='mail';} return d;}}}catch(e){}
   return seed();
 }
 function save(){
@@ -2021,8 +2110,9 @@ function ensureWfDefaults(){
   const m=loadWf();
   m.seenOnline??=[]; m.seenCancel??=[]; m.inquiry??={}; m.fixed??={}; m.functions??={}; m.events??=[{id:'ev1',name:'Geburtstagsmenü'},{id:'ev2',name:'Firmenfeier'}];
   m.templates??=[
-    {id:'t1',kind:'mail',chan:'mail',label:'Bestätigung',subject:'Ihre Reservierung bei {{name}}',body:'Guten Tag {{guest}},\n\nvielen Dank für Ihre Reservierung am {{date}} um {{time}} Uhr für {{people}} Personen.\n\nHerzliche Grüße\n{{name}}'},
-    {id:'t2',kind:'mail',chan:'mail',label:'Stornierung',subject:'Stornierung Ihrer Reservierung bei {{name}}',body:'Guten Tag {{guest}},\n\nIhre Reservierung am {{date}} um {{time}} Uhr wurde storniert.\n\nHerzliche Grüße\n{{name}}'},
+    {id:'t1',kind:'confirm',chan:'mail',label:'Bestätigung',subject:'Ihre Reservierung bei {{name}}',body:'Guten Tag {{guest}},\n\nvielen Dank für Ihre Reservierung am {{date}} um {{time}} Uhr für {{people}} Personen.\n\nHerzliche Grüße\n{{name}}'},
+    {id:'t2',kind:'cancel',chan:'mail',label:'Stornierung',subject:'Stornierung Ihrer Reservierung bei {{name}}',body:'Guten Tag {{guest}},\n\nIhre Reservierung am {{date}} um {{time}} Uhr wurde storniert.\n\nHerzliche Grüße\n{{name}}'},
+    {id:'t5',kind:'noshow',chan:'mail',label:'No-Show Hinweis',subject:'Nicht erschienene Reservierung bei {{name}}',body:'Guten Tag {{guest}},\n\nSie sind zu Ihrer Reservierung am {{date}} um {{time}} Uhr nicht erschienen. Gegebenenfalls wird die hinterlegte Kaution belastet.\n\nHerzliche Grüße\n{{name}}'},
     {id:'t3',kind:'sms',chan:'sms',label:'Bestätigung SMS',subject:'',body:'{{name}}: Reservierung {{date}} {{time}} für {{people}} Pers. bestätigt.'},
     {id:'t4',kind:'sms',chan:'sms',label:'Storno SMS',subject:'',body:'{{name}}: Ihre Reservierung {{date}} {{time}} wurde storniert.'}
   ];
@@ -2032,6 +2122,10 @@ function applyWfToState(){
   const m=ensureWfDefaults();
   S.events=m.events||S.events||[];
   S.templates=m.templates||S.templates||[];
+  S.smtpcfg=smtpCfg();
+  S.paycfg=payCfg();
+  S.payments??=[];
+  for(const r of S.reservations||[]) if(r.card_guarantee) ensurePaymentFields(r);
   for(const r of S.reservations||[]){
     if(m.inquiry[r.id]!=null) r.is_inquiry=!!m.inquiry[r.id];
     if(m.fixed[r.id]!=null) r.table_fixed=!!m.fixed[r.id];
@@ -2128,15 +2222,16 @@ function openOnlineInbox(){
   const {pending,cancels}=onlineInboxLists();
   const row=(r,kind)=>{
     const when=`${r.start_time||''}<br><small>${r.end_time||''}</small>`;
-    const st=kind==='cancel'?`Online storniert${r.updated_at||r.created_at?' am '+new Date(r.updated_at||r.created_at).toLocaleString('de-AT',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):''}`:(r.type==='waiting_list'?'Warteliste · unbestätigt':'Unbestätigte Online-Reservierung');
-    return `<div class="online-row" data-act="inboxopen" data-id="${r.id}" data-kind="${kind}"><div class="when">${when}</div><div class="meta"><b>${esc(longDate(r.date))}</b> · ${r.num_people} Pax<br><b>${esc(r.guest_name)}</b>${tableNames(r)?` <span class="pill" style="background:var(--muted)">${esc(tableNames(r))}</span>`:''}<br><small>${esc(st)}</small></div><div>${r.num_people}</div></div>`;
+    const st=kind==='cancel'?`Online storniert${r.updated_at||r.created_at?' am '+new Date(r.updated_at||r.created_at).toLocaleString('de-AT',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):''}`:(r.type==='waiting_list'?'Warteliste · unbestätigt':(r.is_inquiry?'Anfrage':'Unbestätigte Online-Reservierung'));
+    const conf=kind==='pending'?`<button type="button" class="primary btn-touch" data-act="inboxconfirm" data-id="${r.id}" style="margin-top:6px">Bestätigen</button>`:'';
+    return `<div class="online-row"><div class="when">${when}</div><div class="meta" data-act="inboxopen" data-id="${r.id}" data-kind="${kind}" style="cursor:pointer"><b>${esc(longDate(r.date))}</b> · ${r.num_people} Pax<br><b>${esc(r.guest_name)}</b>${tableNames(r)?` <span class="pill" style="background:var(--muted)">${esc(tableNames(r))}</span>`:''}<br><small>${esc(st)}</small>${conf}</div><div>${r.num_people}</div></div>`;
   };
   $('#online-body').innerHTML=`
-    <div class="online-sec"><h3 class="blue">Online Reservierungen (${pending.length})</h3>
+    <div class="online-sec"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3 class="blue" style="margin:0">Online Reservierungen (${pending.length})</h3>
+      ${(pending.length||cancels.length)?`<button type="button" class="btn-touch" data-act="markallseen">✓ Alle als gesehen markieren</button>`:''}</div>
       ${pending.length?pending.map(r=>row(r,'pending')).join(''):'<div class="empty">Keine unbestätigten Online-Reservierungen.</div>'}
     </div>
-    <div class="online-sec"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3 class="orange" style="margin:0">Stornierungen (${cancels.length})</h3>
-      ${cancels.length?`<button type="button" data-act="markallseen">✓ Alle als gesehen markieren</button>`:''}</div>
+    <div class="online-sec"><h3 class="orange">Stornierungen (${cancels.length})</h3>
       ${cancels.length?cancels.map(r=>row(r,'cancel')).join(''):'<div class="empty">Keine ungelesenen Stornierungen.</div>'}
     </div>`;
   $('#onlinedlg').showModal();
@@ -2197,17 +2292,13 @@ function queueGuestMessage(){
   if(!to) return $('#msg-err').textContent=chan==='sms'?'Bitte Telefonnummer eintragen.':'Bitte E-Mail-Adresse eintragen.';
   if(chan==='mail'&&!validMail(to)) return $('#msg-err').textContent='Ungültige E-Mail-Adresse.';
   if(!body) return $('#msg-err').textContent='Bitte einen Text eingeben.';
-  const delivery=chan==='sms'?'failed':'queued'; // SMS ohne Gateway = Fehlerzustand für Pipeline-Demo
-  const mail={id:uid(),kind:chan==='sms'?'sms':'message',channel:chan,to,subject:chan==='sms'?`(SMS) ${r.guest_name}`:subj,body,res_id:r.id,created_at:new Date().toISOString(),delivery,error:chan==='sms'?'SMS-Gateway nicht angebunden':''};
+  const mail={id:uid(),kind:chan==='sms'?'sms':'message',channel:chan,to,subject:chan==='sms'?`(SMS) ${r.guest_name}`:subj,body,res_id:r.id,created_at:new Date().toISOString(),delivery:'queued',error:chan==='sms'?'SMS-Gateway nicht angebunden':'',from:smtpCfg().from_email||''};
+  if(chan==='sms'){ mail.delivery='failed'; }
+  else deliverMailRecord(mail);
   S.mails.unshift(mail);
   if(S.mails.length>200) S.mails.length=200;
-  if(chan==='mail'){
-    /* Stub SMTP: mark as sent unless address looks like fail@ */
-    if(/fail@/i.test(to)){ mail.delivery='failed'; mail.error='SMTP stub: Zustellung fehlgeschlagen'; }
-    else mail.delivery='sent';
-  }
   save(); $('#msgdlg').close(); render();
-  toast(mail.delivery==='failed'?'Nachricht mit Zustellfehler im Postausgang.':'Nachricht im Postausgang abgelegt.');
+  toast(mail.delivery==='failed'?'Nachricht mit Zustellfehler im Postausgang.':mail.delivery==='queued'?'In Warteschlange (Versand-Config fehlt).':'Nachricht gesendet (Demo/SMTP-Stub).');
 }
 
 
@@ -2263,9 +2354,9 @@ const HELP_BODY={
   'online-social':'Fertige Links mit quelle=instagram|facebook|google unter Online-Buchung — Website-Einbau bleibt manuell.',
   'online-embed':'iframe-Snippets pro Haus im README. Kein Cutover der öffentlichen Tablex-Website ohne ausdrückliche Freigabe.',
   'setup-rooms':'Räume & Tische: Kapazitäten, Außen-Flag, feste Kombinationen, Kennzeichen.',
-  'setup-payment':'Payment listet Kartengarantie-Anfragen lokal. Echter Zahlungsanbieter ist nicht angebunden (PCI).',
+  'setup-payment':'Payment: Kartengarantie, Kaution, No-Show-Belastung und Stripe-Stub. Keine Kartennummern in Tischbuch.',
   'setup-flags':'Kennzeichen (Farbe + Label) an Reservierungen vergeben.',
-  'setup-mail':'E-Mail-Bestätigung/Storno in die Warteschlange; SMTP-Versand folgt später. SMS-Gateway fehlt.',
+  'setup-mail':'Bestätigung aus Textvorlagen; Postausgang + SMTP/Resend-Stub. SMS-Gateway fehlt weiterhin.',
   'tablini-order':'Tablini-Aufsteller kommen von tablini.at. In Tischbuch: Material wählen und Bestelllink öffnen. Geräte-Sync fehlt ohne Hardware-Anbindung.',
   'basic-note':'Notizen zum Tag im Menü Notizen oder in der Tagesplan-Sidebar. Seriennotizen: wiederkehrender Text ab Startdatum.',
   'basic-print':'Liste → Drucken / Tischkarten. Browser-Druckdialog.',
@@ -2339,38 +2430,120 @@ function goMenu(id){
   else setStaffView(it.view);
 }
 function payCfg(){
-  S.paycfg??={min_people:6,enabled:true};
-  return S.paycfg;
+  S.paycfg??={min_people:6,enabled:true,deposit_eur:50,charge_on_noshow:true,hold_enabled:true,stripe_pk:'',stripe_mode:'stub'};
+  const c=S.paycfg;
+  if(c.deposit_eur==null) c.deposit_eur=50;
+  if(c.charge_on_noshow==null) c.charge_on_noshow=true;
+  if(c.hold_enabled==null) c.hold_enabled=true;
+  c.stripe_mode=c.stripe_mode||'stub';
+  c.stripe_pk=c.stripe_pk||'';
+  return c;
+}
+function stripeReady(){
+  const c=payCfg();
+  return !!(c.stripe_pk||(typeof window!=='undefined'&&window.STRIPE_PUBLISHABLE_KEY)||(typeof window!=='undefined'&&window.STRIPE_SECRET_KEY));
+}
+function ensurePaymentFields(r){
+  if(!r) return r;
+  r.payment_status=r.payment_status||'none';
+  r.payment_intent_id=r.payment_intent_id||'';
+  r.deposit_eur=r.deposit_eur!=null?r.deposit_eur:payCfg().deposit_eur;
+  return r;
+}
+function recordPaymentEvent(r,kind,detail={}){
+  S.payments??=[];
+  const row={id:uid(),res_id:r.id,kind,amount_eur:detail.amount!=null?detail.amount:(r.deposit_eur||payCfg().deposit_eur||0),
+    status:detail.status||r.payment_status||'none',intent_id:r.payment_intent_id||'',created_at:new Date().toISOString(),note:detail.note||'',guest:r.guest_name||''};
+  S.payments.unshift(row);
+  if(S.payments.length>300) S.payments.length=300;
+  return row;
+}
+function stripeStubIntent(r,mode){
+  /* Stripe-ready stub: creates a local PaymentIntent-shaped record. Real charge needs STRIPE_* + Edge Function when Supabase DNS is back. */
+  const amount=Math.round((r.deposit_eur||payCfg().deposit_eur||0)*100);
+  const id='pi_stub_'+uid().replace(/-/g,'').slice(0,24);
+  r.payment_intent_id=id;
+  if(mode==='hold'){
+    r.payment_status='held';
+    recordPaymentEvent(r,'hold',{status:'held',amount:amount/100,note:stripeReady()?'Stripe key present — stub hold (no live API call yet)':'Demo-Hold ohne Stripe-Keys'});
+  }else if(mode==='charge'){
+    r.payment_status='charged';
+    recordPaymentEvent(r,'noshow_charge',{status:'charged',amount:amount/100,note:stripeReady()?'Stripe key present — stub capture':'Demo-Belastung ohne Stripe-Keys'});
+  }else if(mode==='release'){
+    r.payment_status='released';
+    recordPaymentEvent(r,'release',{status:'released',amount:amount/100,note:'Hold freigegeben (Stub)'});
+  }
+  return r;
+}
+function payHold(r){
+  ensurePaymentFields(r);
+  if(!r.card_guarantee){ toast('Bitte zuerst „Kreditkarte als Sicherheit“ setzen.'); return false; }
+  if(r.payment_status==='held'||r.payment_status==='charged'){ toast('Bereits gehalten oder belastet.'); return false; }
+  stripeStubIntent(r,'hold'); save(); return true;
+}
+function payChargeNoShow(r,{silent=false}={}){
+  ensurePaymentFields(r);
+  if(!r.card_guarantee){ if(!silent) toast('Keine Kartengarantie hinterlegt.'); return false; }
+  if(r.payment_status==='charged'){ if(!silent) toast('Bereits belastet.'); return false; }
+  if(r.payment_status!=='held') stripeStubIntent(r,'hold');
+  stripeStubIntent(r,'charge');
+  /* optional guest notice via template */
+  if(validMail(r.email)){
+    const {subject,body}=composeMailFromTemplate('cancel',r,[r]); // fallback
+    const tpl=findMailTemplate('noshow','mail');
+    const mail={id:uid(),kind:'noshow',channel:'mail',to:r.email.trim(),
+      subject:tpl?tplFill(tpl.subject,r):`No-Show · ${S.online.name}`,
+      body:tpl?tplFill(tpl.body,r):(body||''),
+      res_id:r.id,created_at:new Date().toISOString(),delivery:'queued',error:'',from:smtpCfg().from_email||''};
+    deliverMailRecord(mail); S.mails.unshift(mail);
+  }
+  save(); return true;
+}
+function payRelease(r){
+  ensurePaymentFields(r);
+  if(r.payment_status!=='held'){ toast('Kein aktiver Hold.'); return false; }
+  stripeStubIntent(r,'release'); save(); return true;
 }
 function paymentRows(){
   const q=(ui.payQ||'').trim().toLowerCase();
-  const rows=(S.reservations||[]).filter(r=>r.card_guarantee&&r.type!=='canceled').map(r=>({
-    id:r.id, resId:r.id.slice(-6).toUpperCase(), name:r.guest_name||'—',
-    num:r.phone||r.email||'—', date:r.date, people:r.num_people, status:r.status_guest||'not_started'
-  }));
-  if(!q) return rows.sort((a,b)=>b.date.localeCompare(a.date)||a.name.localeCompare(b.name,'de'));
-  return rows.filter(r=>r.name.toLowerCase().includes(q)||r.resId.toLowerCase().includes(q)||r.num.toLowerCase().includes(q)||r.id.toLowerCase().includes(q))
-    .sort((a,b)=>b.date.localeCompare(a.date));
+  const rows=(S.reservations||[]).filter(r=>r.card_guarantee).map(r=>{
+    ensurePaymentFields(r);
+    return {id:r.id, resId:String(r.id).slice(-6).toUpperCase(), name:r.guest_name||'—',
+      num:r.phone||r.email||'—', date:r.date, people:r.num_people, status:r.status_guest||'not_started',
+      pay:r.payment_status||'none', amount:r.deposit_eur||payCfg().deposit_eur, type:r.type, intent:r.payment_intent_id||''};
+  });
+  const filtered=q?rows.filter(r=>r.name.toLowerCase().includes(q)||r.resId.toLowerCase().includes(q)||r.num.toLowerCase().includes(q)||r.id.toLowerCase().includes(q)||(r.intent||'').toLowerCase().includes(q)):rows;
+  return filtered.sort((a,b)=>b.date.localeCompare(a.date)||a.name.localeCompare(b.name,'de'));
 }
 function renderPayment(){
-  const cfg=payCfg(), rows=paymentRows();
+  const cfg=payCfg(), rows=paymentRows(), ledger=(S.payments||[]).slice(0,40);
   const stLabel=s=>({not_started:'Erwartet',arrived:'Anwesend',done:'Gegangen',late:'Zu spät'}[s]||s);
+  const payLabel=s=>({none:'—',pending:'Offen',held:'Hold',charged:'Belastet',released:'Freigegeben',failed:'Fehler'}[s]||s);
+  const modeNote=stripeReady()
+    ?`Stripe-Keys erkannt (Publishable/Secret). Aktuell Stub-PaymentIntents — Live-Capture braucht Edge Function sobald Supabase DNS (TR-21) steht.`
+    :`Stripe-ready Stub: keine Keys gesetzt. Demo-Holds/Belastungen lokal; optional <code>STRIPE_PUBLISHABLE_KEY</code> / Secret als App-Secret.`;
   $('#v-payment').innerHTML=`<h2>Zahlungen</h2>
-    <p class="txbanner txwarn">Kein Zahlungsanbieter angebunden. Kartengarantien werden nur lokal am Eintrag vermerkt — keine Belastung, Rückerstattung oder PCI-Verarbeitung.</p>
+    <p class="txbanner txwarn">${modeNote}</p>
     <div class="ptool">
       <label class="f" style="margin:0;min-width:140px">Datum<input type="date" id="pay-date" value="${esc(ui.date)}"></label>
       <input type="search" id="pay-q" placeholder="Name, Res-ID, Payment-ID" value="${esc(ui.payQ||'')}" aria-label="Zahlungen suchen">
       <label style="font-size:13px;display:flex;gap:6px;align-items:center;white-space:nowrap"><input type="checkbox" id="pay-en"${cfg.enabled?' checked':''}> Garantie-Hinweis aktiv</label>
       <label class="f" style="margin:0;width:110px">ab Pers.<input type="number" id="pay-min" min="1" max="99" value="${cfg.min_people}"></label>
+      <label class="f" style="margin:0;width:120px">Kaution €<input type="number" id="pay-dep" min="0" step="1" value="${cfg.deposit_eur}"></label>
     </div>
-    <div class="tablewrap"><table><thead><tr><th>Res Id</th><th>Empfänger</th><th>Nummer</th><th>Datum</th><th>Pers.</th><th>Status</th></tr></thead>
-    <tbody>${rows.length?rows.map(r=>`<tr class="rowlink" data-act="open" data-id="${r.id}"><td><code>${esc(r.resId)}</code></td><td>${esc(r.name)}</td><td>${esc(r.num)}</td><td>${esc(shortDate(r.date))}</td><td>${r.people}</td><td>${esc(stLabel(r.status))}</td></tr>`).join('')
-      :`<tr><td colspan="6" class="empty">Keine Kartengarantie-Anfragen. Im Reservierungsdialog „Kreditkartendaten anfordern“ setzen.</td></tr>`}</tbody></table></div>`;
-  const qd=$('#pay-date'), qq=$('#pay-q'), en=$('#pay-en'), mn=$('#pay-min');
+    <div class="tablewrap"><table><thead><tr><th>Res Id</th><th>Gast</th><th>Kontakt</th><th>Datum</th><th>Pers.</th><th>€</th><th>Buchung</th><th>Zahlung</th></tr></thead>
+    <tbody>${rows.length?rows.map(r=>`<tr class="rowlink" data-act="open" data-id="${r.id}"><td><code>${esc(r.resId)}</code></td><td>${esc(r.name)}</td><td>${esc(r.num)}</td><td>${esc(shortDate(r.date))}</td><td>${r.people}</td><td>${r.amount}</td><td>${r.type==='canceled'?'Storno':esc(stLabel(r.status))}</td><td><span class="pay-status ${esc(r.pay)}">${esc(payLabel(r.pay))}</span></td></tr>`).join('')
+      :`<tr><td colspan="8" class="empty">Keine Kartengarantien. Im Dialog „Kreditkarte als Sicherheit“ setzen.</td></tr>`}</tbody></table></div>
+    <h3 style="margin:18px 0 8px;font-family:var(--sans);font-size:16px;text-transform:none;letter-spacing:0">Buchungsjournal (Stub)</h3>
+    <div class="tablewrap"><table><thead><tr><th>Zeit</th><th>Art</th><th>Gast</th><th>€</th><th>Intent</th><th>Status</th></tr></thead>
+    <tbody>${ledger.length?ledger.map(p=>`<tr><td>${new Date(p.created_at).toLocaleString('de-AT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</td><td>${esc(p.kind)}</td><td>${esc(p.guest)}</td><td>${p.amount_eur}</td><td><code>${esc((p.intent_id||'').slice(0,18))}</code></td><td><span class="pay-status ${esc(p.status)}">${esc(payLabel(p.status))}</span></td></tr>`).join('')
+      :`<tr><td colspan="6" class="empty">Noch keine Holds/Belastungen.</td></tr>`}</tbody></table></div>`;
+  const qd=$('#pay-date'), qq=$('#pay-q'), en=$('#pay-en'), mn=$('#pay-min'), dep=$('#pay-dep');
   if(qd) qd.onchange=()=>{ui.date=qd.value||today(); render();};
   if(qq) qq.oninput=()=>{ui.payQ=qq.value; renderPayment();};
   if(en) en.onchange=()=>{payCfg().enabled=en.checked; save();};
   if(mn) mn.onchange=()=>{payCfg().min_people=clamp(+mn.value||6,1,99); save();};
+  if(dep) dep.onchange=()=>{payCfg().deposit_eur=Math.max(0,+dep.value||0); save();};
 }
 function renderTablini(){
   const mats=[['holz','Holz','holz'],['kunststoff','Kunststoff','kunst'],['beton','Beton','beton'],['duo','Duo','duo']];
@@ -3170,27 +3343,59 @@ function setupBody(cat){
   if(cat==='flags') return setupFlagsPanel();
   if(cat==='zeiten') return setupTimesPanel();
   if(cat==='online') return setupOnlinePanel();
-  if(cat==='payment') return `<p class="txbanner" style="background:#fff6e8;border-color:#f0d2a0;color:#7a4e08">Kein Zahlungsanbieter angebunden (PCI). Nur lokale Kartengarantie-Vermerke.</p>
-    <div class="setup-sec"><h3>Kartengarantie</h3>
+  if(cat==='payment'){ const sc=smtpCfg();
+    return `<p class="txbanner" style="background:#fff6e8;border-color:#f0d2a0;color:#7a4e08">Stripe-ready Stub (keine echten Charges ohne Keys + Backend). PCI: keine Kartennummern in Tischbuch speichern.</p>
+    <div class="setup-sec"><h3>Kartengarantie / No-Show</h3>
       <div class="srow"><span class="lab">Hinweis aktiv</span><button type="button" class="toggle${cfg.enabled?' on':''}" data-act="paytoggle" aria-pressed="${cfg.enabled?'true':'false'}"><i></i></button></div>
       <div class="srow"><span class="lab">ab Personen</span><input type="number" min="1" max="99" data-pay="min_people" value="${cfg.min_people}"></div>
-      <div class="srow"><span class="lab">Liste</span><button type="button" data-act="menugo" data-id="payment">Zu Zahlungen</button></div>
-    </div>`;
-  if(cat==='texte'){ const c=S.mailcfg; const m=ensureWfDefaults(); S.templates=m.templates; S.events=m.events;
+      <div class="srow"><span class="lab">Kaution €</span><input type="number" min="0" step="1" data-pay="deposit_eur" value="${cfg.deposit_eur}"></div>
+      <div class="srow"><span class="lab">Hold erlauben</span><button type="button" class="toggle${cfg.hold_enabled?' on':''}" data-act="payholdtoggle" aria-pressed="${cfg.hold_enabled?'true':'false'}"><i></i></button></div>
+      <div class="srow"><span class="lab">No-Show belasten</span><button type="button" class="toggle${cfg.charge_on_noshow?' on':''}" data-act="paynoshowtoggle" aria-pressed="${cfg.charge_on_noshow?'true':'false'}"><i></i></button></div>
+      <div class="srow"><span class="lab">Liste</span><button type="button" class="btn-touch" data-act="menugo" data-id="payment">Zu Zahlungen</button></div>
+    </div>
+    <div class="setup-sec"><h3>Stripe (optional)</h3>
+      <div class="paycfg-grid">
+        <label class="f">Modus<select data-pay="stripe_mode"><option value="stub"${cfg.stripe_mode==='stub'?' selected':''}>Stub / Demo</option><option value="stripe"${cfg.stripe_mode==='stripe'?' selected':''}>Stripe (ready)</option></select></label>
+        <label class="f">Publishable Key<input data-pay="stripe_pk" value="${esc(cfg.stripe_pk||'')}" placeholder="pk_live_… oder pk_test_…" autocomplete="off"></label>
+      </div>
+      <p class="hint">Secret Keys nie im Frontend. App-Secrets <code>STRIPE_PUBLISHABLE_KEY</code> / <code>STRIPE_SECRET_KEY</code> + Supabase Edge Function wenn DNS (TR-21) wieder steht.</p>
+    </div>`; }
+  if(cat==='texte'){ const c=S.mailcfg; const sm=smtpCfg(); const m=ensureWfDefaults(); S.templates=m.templates; S.events=m.events;
+    const editId=ui.tplEdit||'';
     return `<div class="setup-sec"><h3>Automatische E-Mails</h3>
       <div class="srow"><span class="lab">Bestätigung</span><label><input type="checkbox" data-m="confirm"${c.confirm?' checked':''}> bei neuer Reservierung</label></div>
       <div class="srow"><span class="lab">Storno</span><label><input type="checkbox" data-m="cancel"${c.cancel?' checked':''}> bei Stornierung</label></div>
       <div class="srow"><span class="lab">Grußformel</span><textarea rows="3" data-m="signature" style="width:100%">${esc(c.signature)}</textarea></div>
-      <p class="hint">SMTP-Stub: Zustellung als gesendet; fail@… erzeugt Nachrichten-Fehler.</p>
-      <div class="srow"><span class="lab">Nachrichten</span><button type="button" data-act="menugo" data-id="mails">Zu Nachrichten</button></div>
+      <div class="srow"><span class="lab">Nachrichten</span><button type="button" class="btn-touch" data-act="menugo" data-id="mails">Zu Nachrichten</button></div>
+    </div>
+    <div class="setup-sec"><h3>Versand (SMTP / Resend)</h3>
+      <div class="smtpcfg">
+        <label class="f">Provider<select data-smtp="provider"><option value="stub"${sm.provider==='stub'?' selected':''}>Demo-Stub</option><option value="resend"${sm.provider==='resend'?' selected':''}>Resend</option><option value="smtp"${sm.provider==='smtp'?' selected':''}>SMTP</option></select></label>
+        <label class="f">Absender E-Mail<input data-smtp="from_email" value="${esc(sm.from_email||'')}" placeholder="reservierung@betrieb.at"></label>
+        <label class="f">Absender Name<input data-smtp="from_name" value="${esc(sm.from_name||'')}" placeholder="Restaurant"></label>
+        <label class="f">Resend API Key<input data-smtp="resend_key" value="${esc(sm.resend_key||'')}" placeholder="re_… (lokal; besser App-Secret)" autocomplete="off"></label>
+        <label class="f">SMTP Host<input data-smtp="smtp_host" value="${esc(sm.smtp_host||'')}" placeholder="smtp.example.com"></label>
+        <div class="grid2"><label class="f">Port<input data-smtp="smtp_port" value="${esc(sm.smtp_port||'587')}"></label>
+        <label class="f">User<input data-smtp="smtp_user" value="${esc(sm.smtp_user||'')}"></label></div>
+      </div>
+      <p class="hint">Ohne Keys: Demo markiert Versand als gesendet und schreibt in den Postausgang. Live: <code>RESEND_API_KEY</code> oder SMTP-Worker + erreichbares Supabase (siehe TR-21).</p>
     </div>
     <div class="setup-sec"><h3>Textvorlagen</h3>
-      <p class="hint">Platzhalter: {{guest}} {{date}} {{time}} {{people}} {{name}}</p>
-      ${(S.templates||[]).map(t=>`<div class="lock"><span><b>${esc(t.label)}</b> · ${t.chan==='sms'?'SMS':'E-Mail'}</span><button type="button" class="link danger" data-act="deltpl" data-id="${t.id}">✕</button></div>`).join('')||'<div class="empty">Keine Textvorlagen.</div>'}
+      <p class="hint">Platzhalter: {{guest}} {{date}} {{time}} {{people}} {{name}} — Bestätigung/Storno/No-Show werden bei Auto-Mails bevorzugt.</p>
+      ${(S.templates||[]).map(t=>`<div class="lock"><span><b>${esc(t.label)}</b> · ${t.chan==='sms'?'SMS':'E-Mail'}${t.kind?` · ${esc(t.kind)}`:''}</span>
+        <span style="display:flex;gap:6px"><button type="button" class="link btn-touch" data-act="edittpl" data-id="${t.id}">Bearbeiten</button><button type="button" class="link danger" data-act="deltpl" data-id="${t.id}">✕</button></span></div>
+        ${editId===t.id?`<div class="tpl-edit">
+          <label class="f">Bezeichnung<input data-tpl="${t.id}" data-f="label" value="${esc(t.label||'')}"></label>
+          <label class="f">Kanal<select data-tpl="${t.id}" data-f="chan"><option value="mail"${(t.chan||'mail')==='mail'?' selected':''}>E-Mail</option><option value="sms"${t.chan==='sms'?' selected':''}>SMS</option></select></label>
+          <label class="f">Art<select data-tpl="${t.id}" data-f="kind"><option value="confirm"${t.kind==='confirm'?' selected':''}>Bestätigung</option><option value="cancel"${t.kind==='cancel'?' selected':''}>Storno</option><option value="noshow"${t.kind==='noshow'?' selected':''}>No-Show</option><option value="mail"${!t.kind||t.kind==='mail'||t.kind==='sms'?' selected':''}>Allgemein</option></select></label>
+          <label class="f">Betreff<input data-tpl="${t.id}" data-f="subject" value="${esc(t.subject||'')}"></label>
+          <label class="f">Text<textarea data-tpl="${t.id}" data-f="body">${esc(t.body||'')}</textarea></label>
+          <button type="button" class="primary btn-touch" data-act="savetpl" data-id="${t.id}">Vorlage speichern</button>
+        </div>`:''}`).join('')||'<div class="empty">Keine Textvorlagen.</div>'}
       <div class="addlock" style="margin-top:8px">
         <label class="f">Bezeichnung<input id="tpl-label" placeholder="z.B. Bestätigung"></label>
         <label class="f">Kanal<select id="tpl-chan"><option value="mail">E-Mail</option><option value="sms">SMS</option></select></label>
-        <button type="button" data-act="addtpl">+ Vorlage</button>
+        <button type="button" class="btn-touch" data-act="addtpl">+ Vorlage</button>
       </div>
     </div>
     <div class="setup-sec"><h3>Events / Functions</h3>
@@ -3535,7 +3740,7 @@ function renderGuest0(){
     el.innerHTML=`<div class="gcard"><h1>Danke, ${esc(r.guest_name)}!</h1><p class="gsub">Ihr Tisch bei ${esc(o.name)} ist reserviert.</p>
       <div class="gsum"><b>${esc(longDate(r.date))}</b><br>${r.start_time} Uhr · ${r.num_people} ${r.num_people===1?'Person':'Personen'}${r.note?'<br>Ihre Nachricht: '+esc(r.note):''}</div>
       <p>Ihr Buchungscode: <b style="font-size:18px;letter-spacing:1px">${esc(r.code)}</b><br><small>Damit können Sie Ihre Reservierung ${cancelText(o)} selbst stornieren.</small></p>
-      <p><small>${r.mailed?`Eine Bestätigung mit diesem Code ist für ${esc(r.email)} vorgesehen. (Der Versand landet vorerst nur im Personal-Postausgang, bis SMTP angebunden ist.)`:'Bitte notieren Sie den Code, es wird keine Bestätigung per E-Mail verschickt.'}</small></p>
+      <p><small>${r.mailed?`Eine Bestätigung mit diesem Code ist für ${esc(r.email)} vorgesehen. (Demo: Postausgang; echter SMTP/Resend sobald Keys + Supabase DNS stehen.)`:'Bitte notieren Sie den Code, es wird keine Bestätigung per E-Mail verschickt.'}</small></p>
       <button data-act="gnew">Weitere Reservierung</button> <button data-act="gmanage" data-code="${esc(r.code)}">Reservierung verwalten</button></div>`; return;}
   const maxDate=addDays(today(),o.days_ahead); if(g.date<today()||g.date>maxDate) g.date=today();
   let pax=''; for(let i=1;i<=o.max_pax;i++) pax+=`<option value="${i}"${g.pax===i?' selected':''}>${i} ${i===1?'Person':'Personen'}</option>`;
@@ -3620,6 +3825,21 @@ function openRes(id,preset={}){
   const people0=r?r.num_people:2, cfg0=payCfg();
   const cardEl=$('#f-card');
   if(cardEl) cardEl.checked=r?!!r.card_guarantee:!!(cfg0.enabled&&people0>=cfg0.min_people);
+  if(r) ensurePaymentFields(r);
+  const payHint=$('#f-payhint'), payBox=$('#d-pay'), paySt=$('#f-paystatus');
+  if(payHint) payHint.textContent=cfg0.enabled?`Kaution ${cfg0.deposit_eur||0} € · Hold ${cfg0.hold_enabled?'an':'aus'} · No-Show-Belastung ${cfg0.charge_on_noshow?'an':'aus'}${stripeReady()?' · Stripe-Keys erkannt': ' · Stripe-Stub'}`:'Kartengarantie in Payment-Einstellungen deaktiviert.';
+  if(payBox){
+    const show=!!(r&&r.card_guarantee);
+    payBox.hidden=!show;
+    if(show&&paySt){
+      const lab={none:'Keine Zahlung',pending:'Offen',held:'Hold aktiv',charged:'No-Show belastet',released:'Hold freigegeben',failed:'Fehler'}[r.payment_status||'none'];
+      paySt.innerHTML=`<span class="pay-status ${esc(r.payment_status||'none')}">${esc(lab)}</span>${r.payment_intent_id?` <small><code>${esc(r.payment_intent_id.slice(0,22))}</code></small>`:''} · ${r.deposit_eur||cfg0.deposit_eur} €`;
+    }
+    const bh=$('#b-hold'), bn=$('#b-noshow'), br=$('#b-payrelease');
+    if(bh) bh.hidden=!(r&&r.card_guarantee&&(r.payment_status||'none')==='none');
+    if(bn) bn.hidden=!(r&&r.card_guarantee&&r.payment_status!=='charged');
+    if(br) br.hidden=!(r&&r.payment_status==='held');
+  }
   $('#f-flags').innerHTML=S.flags.map(f=>`<label class="tchip"><input type="checkbox" value="${f.id}" ${r&&r.flags.includes(f.id)?'checked':''}> ${esc(f.label)}</label>`).join('');
   if($('#f-inquiry')) $('#f-inquiry').checked=!!(r&&r.is_inquiry);
   if($('#f-tablefix')) $('#f-tablefix').checked=!!(r&&r.table_fixed);
@@ -3708,9 +3928,12 @@ function saveRes(){
   Object.assign(r,{guest_name:name,phone:$('#f-phone').value.trim(),email:$('#f-email').value.trim(),date,start_time:m2t(s),end_time:m2t(e),num_people:p,
     num_children:clamp(parseInt($('#f-children').value,10)||0,0,p),note:$('#f-note').value.trim(),
     card_guarantee:!!$('#f-card')?.checked,
+    deposit_eur:payCfg().deposit_eur,
     is_inquiry:!!$('#f-inquiry')?.checked, table_fixed:!!$('#f-tablefix')?.checked, function_id:$('#f-function')?.value||'',
     flags:[...document.querySelectorAll('#f-flags input:checked')].map(i=>i.value),table_ids:[...pickSel],type:pickSel.length?'reservation':'waiting_list'});
   if(r.type==='waiting_list') r.status_guest='not_started';
+  ensurePaymentFields(r);
+  if(!r.card_guarantee&&(r.payment_status==='none'||!r.payment_status)){ r.payment_intent_id=r.payment_intent_id||''; }
   persistResModes(r);
   const linked=r.contact_id&&S.contacts.find(c=>c.id===r.contact_id);
   if(linked&&cname(linked).toLowerCase()!==name.toLowerCase()) r.contact_id=null; // Name geändert: neu zuordnen
@@ -3737,11 +3960,17 @@ function setStatus(s){
 }
 function cancelRes(){
   const r=resById(curId); if(!r) return;
+  const reason=$('#f-reason').value;
   const all=$('#f-allseries').checked&&r.series_id?seriesOf(r).filter(x=>x.date>=r.date&&x.type!=='canceled'):[r];
   const told=all.filter(x=>x.type==='reservation');
-  for(const x of all){x.type='canceled'; x.cancel_reason=$('#f-reason').value; x.table_ids=[];}
-  if($('#f-reason').value!=='guest_did_not_arrive'&&told.length) queueMail('cancel',r,told);
-  save(); $('#dlg').close(); render(); toast(all.length>1?`${all.length} Termine der Serie ${r.guest_name} storniert.`:`Reservierung ${r.guest_name} storniert.`);
+  for(const x of all){x.type='canceled'; x.cancel_reason=reason; x.table_ids=[];}
+  let charged=false;
+  if(reason==='guest_did_not_arrive'&&r.card_guarantee&&$('#f-charge-noshow')&&!$('#l-charge-noshow')?.hidden&&$('#f-charge-noshow').checked){
+    charged=payChargeNoShow(r,{silent:true});
+  }
+  if(reason!=='guest_did_not_arrive'&&told.length) queueMail('cancel',r,told);
+  save(); $('#dlg').close(); render();
+  toast((all.length>1?`${all.length} Termine der Serie ${r.guest_name} storniert.`:`Reservierung ${r.guest_name} storniert.`)+(charged?' No-Show belastet (Stub).':''));
 }
 
 /* ---------- Walk-in ---------- */
@@ -3831,6 +4060,34 @@ document.addEventListener('click',async ev=>{
   }
   else if(a==='setupcat'){ ui.setupCat=el.dataset.id; ui.setupQ=''; renderSetup(); }
   else if(a==='paytoggle'){ const c=payCfg(); c.enabled=!c.enabled; save(); el.classList.toggle('on',c.enabled); el.setAttribute('aria-pressed',c.enabled?'true':'false'); }
+  else if(a==='payholdtoggle'){ const c=payCfg(); c.hold_enabled=!c.hold_enabled; save(); el.classList.toggle('on',c.hold_enabled); el.setAttribute('aria-pressed',c.hold_enabled?'true':'false'); }
+  else if(a==='paynoshowtoggle'){ const c=payCfg(); c.charge_on_noshow=!c.charge_on_noshow; save(); el.classList.toggle('on',c.charge_on_noshow); el.setAttribute('aria-pressed',c.charge_on_noshow?'true':'false'); }
+  else if(a==='payhold'){ const r=resById(curId); if(r&&payHold(r)){ openRes(r.id); toast('Karten-Hold angelegt (Stripe-Stub).'); } }
+  else if(a==='paynoshow'){ const r=resById(curId); if(!r) return; if(!await ask(`No-Show belasten (${r.deposit_eur||payCfg().deposit_eur} €)?`,'Belasten')) return; if(payChargeNoShow(r)){ if(r.type!=='canceled'){ r.type='canceled'; r.cancel_reason='guest_did_not_arrive'; r.table_ids=[]; } save(); $('#dlg').close(); render(); toast('No-Show belastet (Stub) + Postausgang.'); } }
+  else if(a==='payrelease'){ const r=resById(curId); if(r&&payRelease(r)){ openRes(r.id); toast('Hold freigegeben.'); } }
+  else if(a==='mailretry'){ ev.stopPropagation(); retryMail(id); }
+  else if(a==='edittpl'){ ui.tplEdit=ui.tplEdit===id?'':id; renderSetup(); }
+  else if(a==='savetpl'){
+    const m=ensureWfDefaults();
+    const t=(m.templates||[]).find(x=>x.id===id); if(!t) return;
+    // values already applied via change handlers on data-tpl fields; sync from DOM if present
+    document.querySelectorAll(`[data-tpl="${id}"]`).forEach(inp=>{ if(inp.dataset.f) t[inp.dataset.f]=inp.value; });
+    saveWf(m); S.templates=m.templates; ui.tplEdit=''; save(); render(); toast('Textvorlage gespeichert.');
+  }
+  else if(a==='inboxconfirm'){
+    ev.stopPropagation();
+    const r=resById(id); if(!r) return;
+    r.is_inquiry=false; persistResModes(r);
+    if(r.type==='waiting_list'){
+      const s=t2m(r.start_time), e2=t2m(r.end_time);
+      const ids=autoAssign(r.date,s,e2,r.num_people,r.id);
+      if(ids.length){ r.table_ids=ids; r.type='reservation'; }
+    }
+    const m=ensureWfDefaults(); m.seenOnline=[...new Set([...(m.seenOnline||[]),id])]; saveWf(m);
+    if(validMail(r.email)) queueMail('confirm',r,[r]);
+    save(); openOnlineInbox(); updateOnlineBadge(); render();
+    toast(r.type==='waiting_list'?`${r.guest_name} bestätigt (weiterhin Warteliste).`:`${r.guest_name} bestätigt${tableNames(r)?' · '+tableNames(r):''}.`);
+  }
   else if(a==='menu'){ setMenuOpen(!ui.menuOpen); }
   else if(a==='menuclose'){ setMenuOpen(false); }
   else if(a==='menugo'){ goMenu(el.dataset.id); }
@@ -4013,7 +4270,15 @@ document.addEventListener('click',async ev=>{
     r.table_ids=[]; r.type='waiting_list'; r.status_guest='not_started';
     pickSel=[]; save(); $('#dlg').close(); render(); toast(`${r.guest_name} steht auf der Warteliste.`);
   }
-  else if(a==='cancelask') $('#d-cancel').hidden=!$('#d-cancel').hidden;
+  else if(a==='cancelask'){
+    const box=$('#d-cancel'); box.hidden=!box.hidden;
+    const r=resById(curId), cfg=payCfg();
+    const lc=$('#l-charge-noshow'), fc=$('#f-charge-noshow');
+    if(lc){
+      const show=!!(r&&r.card_guarantee&&cfg.charge_on_noshow&&($('#f-reason')?.value==='guest_did_not_arrive'));
+      lc.hidden=!show; if(fc) fc.checked=!!show;
+    }
+  }
   else if(a==='cancelok') cancelRes();
   else if(a==='addroom'){S.rooms.push({id:uid(),name:'Neuer Raum',is_outside:false,tables:[]}); save(); render();}
   else if(a==='addtable'){const r=S.rooms.find(r=>r.id===id); r.tables.push({id:uid(),name:'Tisch '+(r.tables.length+1),min_capacity:2,max_capacity:4}); save(); render();}
@@ -4275,13 +4540,25 @@ function applyOnlineFieldChange(el){
     return true;
   }
   if(el.dataset.pay){
-    payCfg()[el.dataset.pay]=clamp(parseInt(el.value,10)||6,1,99);
+    const k=el.dataset.pay, c=payCfg();
+    if(k==='stripe_pk'||k==='stripe_mode') c[k]=el.value.trim();
+    else if(k==='deposit_eur') c.deposit_eur=Math.max(0,parseFloat(el.value)||0);
+    else c[k]=clamp(parseInt(el.value,10)||6,1,99);
     return true;
+  }
+  if(el.dataset.smtp){
+    const c=smtpCfg(); c[el.dataset.smtp]=el.value.trim(); return true;
   }
   return false;
 }
 function applySetupChange(el){
   if(el.dataset.m){ S.mailcfg[el.dataset.m]=el.dataset.m==='signature'?el.value.trim():el.checked; return true; }
+  if(el.dataset.tpl&&el.dataset.f){
+    const m=ensureWfDefaults();
+    const t=(m.templates||[]).find(x=>x.id===el.dataset.tpl);
+    if(t){ t[el.dataset.f]=el.value; saveWf(m); S.templates=m.templates; }
+    return true;
+  }
   if(applyOnlineFieldChange(el)) return true;
   const f=el.dataset.f; if(!f) return false;
   if(el.dataset.combo){const c=S.combos.find(x=>x.id===el.dataset.combo);
@@ -4322,6 +4599,20 @@ document.addEventListener('mousemove',e=>{
 $('#kform').addEventListener('submit',e=>{e.preventDefault(); saveContact();});
 $('#c-search').addEventListener('input',renderGuests);
 $('#f-name').addEventListener('change',()=>guestInfo(true));
+$('#f-reason')?.addEventListener('change',()=>{
+  const r=resById(curId), cfg=payCfg();
+  const lc=$('#l-charge-noshow'), fc=$('#f-charge-noshow');
+  if(!lc) return;
+  const show=!!(r&&r.card_guarantee&&cfg.charge_on_noshow&&$('#f-reason').value==='guest_did_not_arrive');
+  lc.hidden=!show; if(fc&&show) fc.checked=true;
+});
+$('#f-card')?.addEventListener('change',()=>{
+  const r=resById(curId); if(!r) return;
+  /* live toggle pay box while editing existing */
+  if(curId){ r.card_guarantee=!!$('#f-card').checked; ensurePaymentFields(r);
+    const payBox=$('#d-pay'); if(payBox) payBox.hidden=!r.card_guarantee;
+  }
+});
 for(const i of ['#f-phone','#f-email']) $(i).addEventListener('change',()=>guestInfo(false));
 $('#guest').addEventListener('change',e=>{
   const i=e.target.id;

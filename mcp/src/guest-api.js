@@ -117,9 +117,9 @@ export async function createReservation(opts, env) {
     ok: true,
     reservation: data,
     hinweis_de:
-      'Reservierung angelegt. Buchungscode und Schlüssel (Telefon oder E-Mail) für Storno aufbewahren. E-Mail-Versand geht aktuell nur in den Personal-Postausgang (kein SMTP).',
+      'Reservierung angelegt. Buchungscode und Schlüssel (Telefon oder E-Mail) für Storno aufbewahren. Bestätigung: Personal-Postausgang + SMTP/Resend-Stub (Live-Keys / TR-21 Supabase DNS nötig für echten Versand).',
     note_en:
-      'Reservation created. Keep the booking code plus phone or email for cancel. Guest email delivery is still queue-only (no SMTP yet).',
+      'Reservation created. Keep the booking code plus phone or email for cancel. Confirmation uses staff outbox + SMTP/Resend stub until live keys and Supabase DNS (TR-21) are available.',
   };
 }
 
