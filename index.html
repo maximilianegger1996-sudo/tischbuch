@@ -1657,7 +1657,7 @@ const today=()=>iso(new Date());
 const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
-let S, ui={view:'plan',date:today(),filter:'all',planFilter:'all',floorRoom:'',firstScroll:true,statDays:30,floorTime:null,floorTimeEnd:null,floorMode:'einfach',floorEdit:false,floorZoom:null,floorPan:{x:0,y:0},floorFs:false,menuOpen:false,payQ:'',tabliniMat:'holz',helpQ:'',helpArt:null,notesTab:'day',mailTab:'mail',setupCat:'restaurant',setupQ:'',resTab:'belegung',listSort:'time',resDlgTab:'res',msgChan:'mail',sperreFrom:'',sperreTo:'',tplEdit:'',selTable:'',printTab:'liste',printProfile:'default',printOrient:'landscape',printFlagsColor:false,printPerTable:false,printAltTables:false,printSel:null,_hashNav:false,dashPrevMode:'tag',dashPrevMetric:'status',dashPrevDate:'',dashRangeFrom:'',dashRangeTo:'',dashZeitraumTab:'herkunft',limitsTab:'regular',limitsAllSlots:false,limitsSel:{},seriesDates:[],seriesDows:[],seriesInterval:'weekly',seriesEditScope:null}; let deferredPrompt=null; let tableCardCtx=null;
+let S, ui={view:'plan',date:today(),filter:'all',planFilter:'all',floorRoom:'',firstScroll:true,statDays:30,floorTime:null,floorTimeEnd:null,floorMode:'einfach',floorEdit:false,floorZoom:null,floorPan:{x:0,y:0},floorFs:false,menuOpen:false,payQ:'',tabliniMat:'holz',helpQ:'',helpArt:null,notesTab:'day',mailTab:'mail',setupCat:'restaurant',setupQ:'',resTab:'belegung',listSort:'time',resDlgTab:'res',msgChan:'mail',sperreFrom:'',sperreTo:'',tplEdit:'',selTable:'',printTab:'liste',printProfile:'default',printOrient:'landscape',printFlagsColor:false,printPerTable:false,printAltTables:false,printSel:null,_hashNav:false,dashPrevMode:'tag',dashPrevMetric:'status',dashPrevDate:'',dashRangeFrom:'',dashRangeTo:'',dashZeitraumTab:'herkunft',limitsTab:'regular',limitsAllSlots:false,limitsSel:{},seriesDates:[],seriesDows:[],seriesInterval:'weekly',seriesEditScope:null,seriesOrigDate:null}; let deferredPrompt=null; let tableCardCtx=null;
 /* Hash routes so drawer destinations are real pages (not ephemeral UI state). */
 const VIEW_TO_HASH={dash:'dashboard',plan:'reservierungen',list:'liste',floor:'tischplan',cal:'kalender',guests:'kontakte',notes:'notizen',payment:'payment',tablini:'tablini',mails:'nachrichten',setup:'einstellungen',online:'online',help:'hilfe',stats:'statistik'};
 const HASH_TO_VIEW={dashboard:'dash',dash:'dash',reservierungen:'plan',reservations:'plan',plan:'plan',belegungsplan:'plan',liste:'list',list:'list',tischplan:'floor',floor:'floor',grundriss:'floor',kalender:'cal',cal:'cal',kontakte:'guests',guests:'guests',contacts:'guests',notizen:'notes',notes:'notes',payment:'payment',zahlungen:'payment',tablini:'tablini',aufsteller:'tablini',nachrichten:'mails',mails:'mails',emails:'mails',einstellungen:'setup',setup:'setup',settings:'setup',online:'online',hilfe:'help',help:'help',statistik:'stats',stats:'stats',keine:'plan'};
@@ -1807,6 +1807,9 @@ async function dbLoad(){
     reservations:res.map(r=>({...r,start_time:hm(r.start_time),end_time:hm(r.end_time),flags:r.flags||[],table_ids:tb[r.id]||[]})),
     defaults:{show_from:hm(vr.show_from),standard_duration:m2t(vr.standard_duration_min)},
     online:{name:vr.name,public_url:vr.public_url,max_pax:vr.online_max_pax,lead_minutes:vr.online_lead_minutes,slot_step:vr.online_slot_step,days_ahead:vr.online_days_ahead,cancel_hours:vr.online_cancel_hours,limit_per_hour:vr.online_limit_per_hour||0,open_from:vr.online_open_from||'',
+      lock_from:vr.online_lock_from||'',
+      week_limits:(vr.online_limits&&vr.online_limits.week_limits)||{},
+      specific_limits:(vr.online_limits&&vr.online_limits.specific_limits)||[],
       times:times.map(t=>({id:t.id,name:t.name,from:hm(t.from_time),to:hm(t.to_time),days:t.days||[1,2,3,4,5,6,7]}))},
     locks:locks.map(l=>({id:l.id,date:l.date,from:hm(l.from_time),to:hm(l.to_time)})),
     notes:notes.map(n=>({id:n.id,date:n.date,text:n.text})),
@@ -1821,6 +1824,8 @@ function flat(st){
   const v=VENUE.id, o=st.online, T={venues:{},venue_times:{},rooms:{},tables:{},flags:{},contacts:{},reservations:{},online_locks:{},day_notes:{},table_combos:{},rt:{}};
   T.venues[v]={name:o.name,public_url:o.public_url||'',show_from:st.defaults.show_from,standard_duration_min:t2m(st.defaults.standard_duration),
     online_max_pax:o.max_pax,online_lead_minutes:o.lead_minutes,online_slot_step:o.slot_step,online_days_ahead:o.days_ahead,online_cancel_hours:o.cancel_hours,online_limit_per_hour:o.limit_per_hour||0,online_open_from:o.open_from||null,
+    online_lock_from:o.lock_from||null,
+    online_limits:{week_limits:o.week_limits||{},specific_limits:o.specific_limits||[]},
     mail_confirm:!!st.mailcfg.confirm,mail_cancel:!!st.mailcfg.cancel,mail_signature:st.mailcfg.signature||''};
   o.times.forEach((t,i)=>{T.venue_times[t.id]={id:t.id,venue_id:v,name:t.name,from_time:t.from,to_time:t.to,days:t.days||[1,2,3,4,5,6,7],sort:i};});
   st.rooms.forEach((r,i)=>{
@@ -2955,8 +2960,9 @@ function dashStats(date){
 function dashPrevSlots(date){
   const rs=dayRes(date).filter(r=>r.type==='reservation');
   const slots=[];
-  for(let m=12*60;m<=23*60+45;m+=15) slots.push({m,t:m2t(m),pending:0,arrived:0,late:0,walk:0,online:0,lokal:0,count:0});
-  const idx=m=>Math.max(0,Math.min(slots.length-1,Math.floor((m-12*60)/15)));
+  const gridStart=typeof limGridStartMin==='function'?limGridStartMin():12*60;
+  for(let m=gridStart;m<=23*60+45;m+=15) slots.push({m,t:m2t(m),pending:0,arrived:0,late:0,walk:0,online:0,lokal:0,count:0});
+  const idx=m=>Math.max(0,Math.min(slots.length-1,Math.floor((m-gridStart)/15)));
   for(const r of rs){
     const i=idx(t2m(r.start_time));
     const n=r.num_people||0;
@@ -4039,15 +4045,40 @@ function ensureLimits(){
   o.lock_from=o.lock_from||'';
   return o;
 }
+function limGridStartMin(){
+  const times=(S&&S.online&&S.online.times)||[];
+  let m=11*60;
+  try{ if(typeof FROM==='function'&&S&&S.defaults) m=FROM(); }catch(e){}
+  for(const t of times){ if(t&&t.from) m=Math.min(m,t2m(t.from)); }
+  return Math.max(0, Math.floor(m/15)*15);
+}
 function limHours(all){
-  const out=[];
-  if(all){ for(let m=12*60;m<=23*60+45;m+=15) out.push(m2t(m)); }
-  else{ for(let h=12;h<=23;h++) out.push(pad(h)+':00'); }
+  const out=[], start=limGridStartMin(), end=23*60+(all?45:0);
+  if(all){ for(let m=start;m<=end;m+=15) out.push(m2t(m)); }
+  else{
+    const h0=Math.floor(start/60);
+    for(let h=h0;h<=23;h++) out.push(pad(h)+':00');
+  }
   return out;
 }
 function limCell(dow,tm){
   const o=ensureLimits();
   return o.week_limits[limKey(dow,tm)]||null;
+}
+function limLookupCell(dow,min){
+  /* Prefer non-:00 exact 15-min key when present; else hour key. Return {cell, key, gran:'15'|'60'} */
+  const tmExact=m2t(min), tmHour=pad(Math.floor(min/60))+':00';
+  const exact=limCell(dow,tmExact), hour=limCell(dow,tmHour);
+  if(exact&&tmExact!==tmHour) return {cell:exact,key:limKey(dow,tmExact),gran:'15'};
+  if(exact&&tmExact===tmHour){
+    /* Stored on HH:00 — treat as hourly bucket unless all-slots mode also has only this key */
+    return {cell:exact,key:limKey(dow,tmHour),gran:'60'};
+  }
+  if(hour) return {cell:hour,key:limKey(dow,tmHour),gran:'60'};
+  return null;
+}
+function limPresentAt(date,atMin){
+  return S.reservations.filter(r=>r.type==='reservation'&&r.date===date&&t2m(r.start_time)<=atMin&&t2m(r.end_time)>atMin).reduce((n,r)=>n+r.num_people,0);
 }
 function limSetCells(keys,arrive,present){
   const o=ensureLimits();
@@ -4058,45 +4089,68 @@ function limSetCells(keys,arrive,present){
   }
 }
 function limSelectedKeys(){ return Object.keys(ui.limitsSel||{}).filter(k=>ui.limitsSel[k]); }
-function limSlotOk(date,startMin,pax){
+function limSlotOk(date,startMin,pax,endMin){
   const o=ensureLimits();
-  /* Reservierungssperre ab Uhrzeit for today */
+  const dur=endMin!=null?Math.max(endMin-startMin,15):(typeof DUR==='function'?DUR():120);
+  const end=startMin+dur;
+  /* Reservierungssperre: once current time reaches lock_from, no NEW online bookings for today */
   if(date===today()&&o.lock_from){
-    if(startMin>=t2m(o.lock_from)) return false;
+    if(nowMin()>=t2m(o.lock_from)) return false;
   }
-  /* Specific limits override week matrix for that date/time */
+  const wd=((new Date(date+'T12:00:00').getDay()+6)%7)+1;
   const specs=(o.specific_limits||[]).filter(s=>s.date===date);
+
+  /* Walk every 15-min tick the booking occupies for Anwesend; start tick for Eintreffend */
+  const checkArrivePresent=(arriveLim, presentLim, arriveFrom, arriveTo)=>{
+    if(arriveLim){
+      const used=S.reservations.filter(r=>r.type==='reservation'&&r.date===date&&t2m(r.start_time)>=arriveFrom&&t2m(r.start_time)<arriveTo).reduce((n,r)=>n+r.num_people,0);
+      if(used+pax>arriveLim) return false;
+    }
+    if(presentLim){
+      for(let m=startMin;m<end;m+=15){
+        if(limPresentAt(date,m)+pax>presentLim) return false;
+      }
+    }
+    return true;
+  };
+
+  /* Specific times: apply for any overlapping tick; specific overrides week for covered range */
+  let hitSpecific=false;
   for(const sp of specs){
     for(const row of (sp.rows||[])){
       const a=t2m(row.from), b=t2m(row.to);
-      if(startMin>=a&&startMin<b){
+      /* overlap with booking window */
+      if(startMin<b&&end>a){
+        hitSpecific=true;
         const arrive=row.arrive||0, present=row.present||0;
-        if(arrive){
-          const used=S.reservations.filter(r=>r.type==='reservation'&&r.date===date&&t2m(r.start_time)>=a&&t2m(r.start_time)<b).reduce((n,r)=>n+r.num_people,0);
-          if(used+pax>arrive) return false;
+        if(startMin>=a&&startMin<b){
+          if(!checkArrivePresent(arrive,0,a,b)) return false; /* arrive only at start if start in row */
         }
         if(present){
-          const used=S.reservations.filter(r=>r.type==='reservation'&&r.date===date&&t2m(r.start_time)<=startMin&&t2m(r.end_time)>startMin).reduce((n,r)=>n+r.num_people,0);
-          if(used+pax>present) return false;
+          for(let m=Math.max(startMin,a);m<Math.min(end,b);m+=15){
+            if(limPresentAt(date,m)+pax>present) return false;
+          }
         }
-        return true; /* specific rule applied */
       }
     }
   }
-  const wd=((new Date(date+'T12:00:00').getDay()+6)%7)+1;
-  /* Prefer exact 15-min key, else hour bucket */
-  const tmExact=m2t(startMin), tmHour=pad(Math.floor(startMin/60))+':00';
-  const cell=limCell(wd,tmExact)||limCell(wd,tmHour);
-  if(cell){
+  if(hitSpecific) return true;
+
+  const looked=limLookupCell(wd,startMin);
+  if(looked&&looked.cell){
+    const cell=looked.cell;
     if(cell.arrive){
-      const bucketStart=cell===limCell(wd,tmExact)?startMin:Math.floor(startMin/60)*60;
-      const bucketEnd=cell===limCell(wd,tmExact)?startMin+15:bucketStart+60;
+      const bucketStart=looked.gran==='15'?startMin:Math.floor(startMin/60)*60;
+      const bucketEnd=looked.gran==='15'?startMin+15:bucketStart+60;
       const used=S.reservations.filter(r=>r.type==='reservation'&&r.date===date&&t2m(r.start_time)>=bucketStart&&t2m(r.start_time)<bucketEnd).reduce((n,r)=>n+r.num_people,0);
       if(used+pax>cell.arrive) return false;
     }
     if(cell.present){
-      const used=S.reservations.filter(r=>r.type==='reservation'&&r.date===date&&t2m(r.start_time)<=startMin&&t2m(r.end_time)>startMin).reduce((n,r)=>n+r.num_people,0);
-      if(used+pax>cell.present) return false;
+      for(let m=startMin;m<end;m+=15){
+        const L=limLookupCell(wd,m);
+        const pl=(L&&L.cell&&L.cell.present)||cell.present;
+        if(pl&&limPresentAt(date,m)+pax>pl) return false;
+      }
     }
     return true;
   }
@@ -4692,7 +4746,7 @@ function onlineSlots(date,pax,roomId){
       const e=Math.min(m+dur,LAST_END);
       const ok=e>m && date>=today() && (!o.open_from||date>=o.open_from) && !(date===today()&&m<n+o.lead_minutes)
         && !S.locks.some(l=>l.date===date&&m>=t2m(l.from)&&m<=t2m(l.to))
-        && limSlotOk(date,m,pax)
+        && limSlotOk(date,m,pax,e)
         && autoAssign(date,m,e,pax,null,roomId).length>0;
       items.push({m,ok});
     }
@@ -4814,6 +4868,7 @@ function openRes(id,preset={}){
   pickSel=r?[...r.table_ids]:(preset.table?[preset.table]:[]);
   $('#f-err').textContent=''; $('#d-cancel').hidden=true;
   ui.seriesDates=[]; ui.seriesDows=[]; ui.seriesInterval='weekly'; ui.seriesEditScope=null;
+  ui.seriesOrigDate=r?r.date:null;
   const serBox=$('#d-series');
   if(serBox) serBox.hidden=false; /* Serie tab always usable: create or edit days */
   if(r&&r.series_id) syncSeriesFromExisting(r);
@@ -4828,7 +4883,7 @@ function openRes(id,preset={}){
   const ser=r&&r.series_id?seriesOf(r):[], fut=r?ser.filter(x=>x.date>=r.date&&x.type!=='canceled').length:0;
   $('#f-seriesinfo').hidden=!ser.length;
   if(ser.length) $('#f-seriesinfo').textContent=`↻ Teil einer Serie (${SERIES_INT_LABEL[r.series_rule]||RULE[r.series_rule]?.[1]||r.series_rule||''}) · Termin ${ser.indexOf(r)+1} von ${ser.length}. Speichern fragt, ob alle Termine geändert werden.`;
-  $('#f-allseries').checked=false; $('#l-allseries').hidden=!fut; $('#l-allseries span').textContent=`Gesamte Serie stornieren (${fut} Termin${fut===1?'':'e'})`;
+  $('#f-allseries').checked=false; $('#l-allseries').hidden=!fut; $('#l-allseries span').textContent=`auch die ${fut} folgenden Termine der Serie stornieren`;
   const st=$('#d-state'); st.hidden=!r;
   if(r){
     const s=stateOf(r); let b='';
@@ -5050,8 +5105,10 @@ async function saveRes(){
   if(linked&&cname(linked).toLowerCase()!==name.toLowerCase()) r.contact_id=null;
   ensureContact(r);
   let made=0, waiting=0, updated=0;
+  const origDate=ui.seriesOrigDate||null;
   if(!isNew&&r.series_id&&scope==='all'){
-    const others=seriesOf(r).filter(x=>x.id!==r.id&&x.type!=='canceled');
+    /* Only this and following, not yet arrived/done */
+    const others=seriesOf(r).filter(x=>x.id!==r.id&&x.type!=='canceled'&&x.date>=date&&(x.status_guest||'not_started')==='not_started');
     for(const x of others){
       Object.assign(x,{
         guest_name:payload.guest_name,phone:payload.phone,email:payload.email,
@@ -5061,10 +5118,13 @@ async function saveRes(){
         is_inquiry:payload.is_inquiry,table_fixed:payload.table_fixed,function_id:payload.function_id,
         flags:[...payload.flags],
       });
-      /* keep each date; re-check tables */
       let ids=payload.table_ids.length&&!payload.table_ids.some(id=>busy(id,x.date,s,e,x.id))?[...payload.table_ids]:autoAssign(x.date,s,e,p,x.id);
       x.table_ids=ids; x.type=ids.length?'reservation':'waiting_list';
       if(!ids.length){ x.status_guest='not_started'; waiting++; }
+      persistResModes(x);
+      const xLinked=x.contact_id&&S.contacts.find(c=>c.id===x.contact_id);
+      if(xLinked&&cname(xLinked).toLowerCase()!==payload.guest_name.toLowerCase()) x.contact_id=null;
+      ensureContact(x);
       updated++;
     }
   }
@@ -5076,7 +5136,8 @@ async function saveRes(){
     const rest=selDates.filter(d=>d!==date);
     for(const d of rest){
       let ids=pickSel.length&&!pickSel.some(id=>busy(id,d,s,e))?[...pickSel]:autoAssign(d,s,e,p);
-      S.reservations.push({...r,id:uid(),date:d,flags:[...r.flags],table_ids:ids,type:ids.length?'reservation':'waiting_list',series_id:sid,series_rule:r.series_rule,status_guest:'not_started',cancel_reason:''});
+      const copy={...r,id:uid(),date:d,flags:[...r.flags],table_ids:ids,type:ids.length?'reservation':'waiting_list',series_id:sid,series_rule:r.series_rule,status_guest:'not_started',cancel_reason:''};
+      S.reservations.push(copy); persistResModes(copy); ensureContact(copy);
       made++; if(!ids.length) waiting++;
     }
   }else if(isNew){
@@ -5086,24 +5147,33 @@ async function saveRes(){
       r.series_id=uid(); r.series_rule=rule;
       for(const d of seriesDates(date,rule,$('#f-until').value).slice(1)){
         let ids=pickSel.length&&!pickSel.some(id=>busy(id,d,s,e))?[...pickSel]:autoAssign(d,s,e,p);
-        S.reservations.push({...r,id:uid(),date:d,flags:[...r.flags],table_ids:ids,type:ids.length?'reservation':'waiting_list'});
+        const copy={...r,id:uid(),date:d,flags:[...r.flags],table_ids:ids,type:ids.length?'reservation':'waiting_list'};
+        S.reservations.push(copy); persistResModes(copy);
         made++; if(!ids.length) waiting++;
       }
     }
   }else if(r.series_id&&selDates.length){
-    /* existing series: add/remove days from calendar selection */
-    const ser=seriesOf(r), byDate=Object.fromEntries(ser.map(x=>[x.date,x]));
+    /* existing series: add/remove days; map moved occurrence origDate → new date */
+    const ser=seriesOf(r);
+    const byDate=Object.fromEntries(ser.map(x=>[x.date,x]));
     const want=new Set(selDates);
-    want.add(date);
+    if(origDate&&origDate!==date){
+      want.delete(origDate); /* do not recreate old date after move */
+      want.add(date);
+    }else{
+      want.add(date);
+    }
     for(const x of ser){
-      if(!want.has(x.date)&&x.id!==r.id&&x.type!=='canceled'){
+      if(x.id===r.id) continue;
+      if(!want.has(x.date)&&x.type!=='canceled'){
         x.type='canceled'; x.cancel_reason='other_reason'; x.table_ids=[];
       }
     }
     for(const d of want){
-      if(byDate[d]) continue;
+      if(byDate[d]||d===date) continue; /* date already is r */
       let ids=pickSel.length&&!pickSel.some(id=>busy(id,d,s,e))?[...pickSel]:autoAssign(d,s,e,p);
-      S.reservations.push({...r,id:uid(),date:d,flags:[...r.flags],table_ids:ids,type:ids.length?'reservation':'waiting_list',status_guest:'not_started',cancel_reason:''});
+      const copy={...r,id:uid(),date:d,flags:[...r.flags],table_ids:ids,type:ids.length?'reservation':'waiting_list',status_guest:'not_started',cancel_reason:''};
+      S.reservations.push(copy); persistResModes(copy); ensureContact(copy);
       made++; if(!ids.length) waiting++;
     }
   }
@@ -5798,7 +5868,16 @@ $('#f-start').addEventListener('change',e=>{
 });
 for(const i of ['#f-date','#f-end','#f-people']) $(i).addEventListener('change',renderPicker);
 for(const i of ['#f-date','#f-repeat','#f-until','#f-series-from','#f-series-until','#f-series-interval']) $(i)?.addEventListener('change',()=>{
-  if(i==='#f-date'&&$('#f-series-from')&&!$('#d-series')?.hidden){ /* keep series from in sync when empty selection */ }
+  if(i==='#f-date'){
+    const d=$('#f-date')?.value;
+    /* New booking / no dates picked yet: re-anchor series builder on the reservation date */
+    if(d&&!curId&&!(ui.seriesDates||[]).length){
+      const f=$('#f-series-from'), u=$('#f-series-until');
+      if(f) f.value=d;
+      if(u&&(!u.value||u.value<d)) u.value=addDays(d,28);
+      ui.seriesDows=[((new Date(d+'T12:00:00').getDay()+6)%7)+1];
+    }
+  }
   seriesHint();
 });
 $('#f-tables').addEventListener('change',()=>{pickSel=[...document.querySelectorAll('#f-tables input:checked')].map(i=>i.value); renderPicker();});
