@@ -4136,24 +4136,21 @@ function limSlotOk(date,startMin,pax,endMin){
   }
   if(hitSpecific) return true;
 
+  /* Eintreffend: start-slot cell only */
   const looked=limLookupCell(wd,startMin);
-  if(looked&&looked.cell){
-    const cell=looked.cell;
-    if(cell.arrive){
-      const bucketStart=looked.gran==='15'?startMin:Math.floor(startMin/60)*60;
-      const bucketEnd=looked.gran==='15'?startMin+15:bucketStart+60;
-      const used=S.reservations.filter(r=>r.type==='reservation'&&r.date===date&&t2m(r.start_time)>=bucketStart&&t2m(r.start_time)<bucketEnd).reduce((n,r)=>n+r.num_people,0);
-      if(used+pax>cell.arrive) return false;
-    }
-    if(cell.present){
-      for(let m=startMin;m<end;m+=15){
-        const L=limLookupCell(wd,m);
-        const pl=(L&&L.cell&&L.cell.present)||cell.present;
-        if(pl&&limPresentAt(date,m)+pax>pl) return false;
-      }
-    }
-    return true;
+  if(looked&&looked.cell&&looked.cell.arrive){
+    const bucketStart=looked.gran==='15'?startMin:Math.floor(startMin/60)*60;
+    const bucketEnd=looked.gran==='15'?startMin+15:bucketStart+60;
+    const used=S.reservations.filter(r=>r.type==='reservation'&&r.date===date&&t2m(r.start_time)>=bucketStart&&t2m(r.start_time)<bucketEnd).reduce((n,r)=>n+r.num_people,0);
+    if(used+pax>looked.cell.arrive) return false;
   }
+  /* Anwesend: every 15-min tick the booking covers, using that tick's present limit */
+  for(let m=startMin;m<end;m+=15){
+    const L=limLookupCell(wd,m);
+    const pl=L&&L.cell?L.cell.present:0;
+    if(pl&&limPresentAt(date,m)+pax>pl) return false;
+  }
+  if(looked&&looked.cell) return true;
   /* Fallback: legacy limit_per_hour */
   const lim=o.limit_per_hour||0;
   if(lim){
