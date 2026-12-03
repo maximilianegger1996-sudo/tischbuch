@@ -1804,8 +1804,9 @@ async function dbLoad(){
   /* true once supabase/online-limits-matrix.sql is applied */
   window.__limitsCols=Object.prototype.hasOwnProperty.call(vr,'online_limits')||Object.prototype.hasOwnProperty.call(vr,'online_lock_from');
   const limRaw=(vr.online_limits&&typeof vr.online_limits==='object')?vr.online_limits:{};
-  /* SQL default {} has no migrated flag; after any staff save we write migrated:true (incl. intentional clears) */
-  window.__limitsMigrated=!!limRaw.migrated;
+  /* SQL default {} is untagged. migrated:true (or non-empty limits) means seed must not run again. */
+  const hasDbLim=!!(Object.keys(limRaw.week_limits||{}).length||(limRaw.specific_limits||[]).length||vr.online_lock_from);
+  window.__limitsMigrated=!!limRaw.migrated||hasDbLim;
   S={v:1,
     rooms:rooms.map(r=>({id:r.id,name:r.name,is_outside:r.is_outside,tables:tables.filter(t=>t.room_id===r.id).map(t=>({id:t.id,name:t.name,min_capacity:t.min_capacity,max_capacity:t.max_capacity,x:t.x,y:t.y}))})),
     flags:flags.map(f=>({id:f.id,label:f.label,color:f.color})),
@@ -1833,8 +1834,10 @@ function flat(st){
   /* Only when migration applied — otherwise live sync would fail on unknown columns */
   if(window.__limitsCols){
     T.venues[v].online_lock_from=o.lock_from||null;
-    /* deep copy so in-place limSetCells/spsave diffs against shadow; migrated marks intentional DB state */
-    T.venues[v].online_limits=JSON.parse(JSON.stringify({week_limits:o.week_limits||{},specific_limits:o.specific_limits||[],migrated:true}));
+    /* deep copy for shadow diffs; stamp migrated only after this device seeded or edited limits */
+    const limPayload={week_limits:o.week_limits||{},specific_limits:o.specific_limits||[]};
+    if(window.__limitsMigrated) limPayload.migrated=true;
+    T.venues[v].online_limits=JSON.parse(JSON.stringify(limPayload));
   }
   o.times.forEach((t,i)=>{T.venue_times[t.id]={id:t.id,venue_id:v,name:t.name,from_time:t.from,to_time:t.to,days:t.days||[1,2,3,4,5,6,7],sort:i};});
   st.rooms.forEach((r,i)=>{
@@ -2387,7 +2390,8 @@ function ensureWfDefaults(){
 function persistOnlineLimits(){
   const o=ensureLimits();
   const patch={week_limits:o.week_limits||{},specific_limits:o.specific_limits||[],lock_from:o.lock_from||''};
-  if(window.__limitsCols){ patch.limits_migrated=true; window.__limitsMigrated=true; }
+  /* Editing limits arms migrated so flat stamps DB; wf limits_migrated only after DB confirms via dbLoad */
+  if(window.__limitsCols) window.__limitsMigrated=true;
   saveWf(patch);
 }
 function applyWfToState(){
@@ -2397,7 +2401,7 @@ function applyWfToState(){
   S.smtpcfg=smtpCfg();
   S.paycfg=payCfg();
   S.payments??=[];
-  /* Limits: pre-migration mirror wf; after columns exist, DB wins (incl. empty clears). One-time seed when columns just appeared. */
+  /* Limits: pre-migration mirror wf; after columns exist, DB wins. One-time seed stays armed until DB shows migrated/non-empty. */
   if(S.online){
     const hasWf=!!(Object.keys(m.week_limits||{}).length||(m.specific_limits||[]).length||m.lock_from);
     const emptyDb=!Object.keys(S.online.week_limits||{}).length&&!(S.online.specific_limits||[]).length&&!S.online.lock_from;
@@ -2409,13 +2413,12 @@ function applyWfToState(){
       if(m.week_limits&&typeof m.week_limits==='object') S.online.week_limits={...m.week_limits};
       if(Array.isArray(m.specific_limits)) S.online.specific_limits=m.specific_limits.slice();
       if(m.lock_from!=null) S.online.lock_from=m.lock_from||'';
+      /* Arm flat() to stamp migrated on write; do NOT set wf limits_migrated until dbLoad sees it */
       window.__limitsMigrated=true;
-      saveWf({limits_migrated:true,week_limits:S.online.week_limits||{},specific_limits:S.online.specific_limits||[],lock_from:S.online.lock_from||''});
-      save(); /* write seeded limits into new venue columns */
-    }else{
-      /* columns exist and no one-time seed needed — trust DB; remember locally */
-      if(!m.limits_migrated) saveWf({limits_migrated:true});
-      if(window.__limitsMigrated||!emptyDb) window.__limitsMigrated=true;
+      save();
+    }else if(window.__limitsMigrated&&!m.limits_migrated){
+      /* DB already authoritative (non-empty or migrated:true) — remember locally so we never re-seed */
+      saveWf({limits_migrated:true});
     }
   }
   for(const r of S.reservations||[]) if(r.card_guarantee) ensurePaymentFields(r);
