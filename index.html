@@ -2413,12 +2413,24 @@ function applyWfToState(){
       if(m.week_limits&&typeof m.week_limits==='object') S.online.week_limits={...m.week_limits};
       if(Array.isArray(m.specific_limits)) S.online.specific_limits=m.specific_limits.slice();
       if(m.lock_from!=null) S.online.lock_from=m.lock_from||'';
-      /* Arm flat() to stamp migrated on write; do NOT set wf limits_migrated until dbLoad sees it */
-      window.__limitsMigrated=true;
-      save();
+      /* Arm write + cap retries so a failing venues UPDATE cannot loop via dbSync catch */
+      const attempts=window.__limitsSeedAttempts|0, MAX=3;
+      if(attempts<MAX){
+        window.__limitsSeedAttempts=attempts+1;
+        window.__limitsMigrated=true; /* stamp migrated on this write only */
+        save();
+      }else if(!window.__limitsSeedTimer){
+        /* keep in-memory caps for the panel; retry a fresh burst after backoff */
+        window.__limitsSeedTimer=setTimeout(()=>{
+          window.__limitsSeedTimer=null; window.__limitsSeedAttempts=0;
+          try{ applyWfToState(); }catch(e){}
+        },60000);
+      }
     }else if(window.__limitsMigrated&&!m.limits_migrated){
       /* DB already authoritative (non-empty or migrated:true) — remember locally so we never re-seed */
       saveWf({limits_migrated:true});
+      window.__limitsSeedAttempts=0;
+      if(window.__limitsSeedTimer){ clearTimeout(window.__limitsSeedTimer); window.__limitsSeedTimer=null; }
     }
   }
   for(const r of S.reservations||[]) if(r.card_guarantee) ensurePaymentFields(r);
