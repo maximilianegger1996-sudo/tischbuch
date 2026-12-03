@@ -1885,7 +1885,7 @@ async function dbSync(){
     if(lost.length){
       pendingMails=[];
       toast(`Tisch inzwischen anderweitig vergeben: ${lost.join(', ')} steht jetzt auf der Warteliste.`);
-      await dbLoad(); render();
+      await dbLoad(); applyWfToState(); render();
     }
     if(pendingMails.length){
       const list=pendingMails; pendingMails=[];
@@ -1897,7 +1897,7 @@ async function dbSync(){
   }catch(e){
     console.error(e); pendingMails=[];
     toast(e.code==='23P01'?'Dieser Tisch wurde inzwischen anderweitig vergeben. Die Ansicht wurde aktualisiert.':'Speichern fehlgeschlagen: '+(e.message||e)+' Die Ansicht wurde neu geladen.');
-    try{await dbLoad(); render();}catch(e2){console.error(e2);}
+    try{await dbLoad(); applyWfToState(); render();}catch(e2){console.error(e2);}
   }finally{syncBusy--;}
 }
 /* Änderungen anderer Geräte übernehmen */
@@ -2392,14 +2392,11 @@ function applyWfToState(){
   S.smtpcfg=smtpCfg();
   S.paycfg=payCfg();
   S.payments??=[];
-  /* Restore limits from staff wf when DB columns not yet migrated / empty */
-  if(S.online){
-    const empty=!Object.keys(S.online.week_limits||{}).length&&!(S.online.specific_limits||[]).length&&!S.online.lock_from;
-    if(empty||!window.__limitsCols){
-      if(m.week_limits&&typeof m.week_limits==='object') S.online.week_limits={...m.week_limits};
-      if(Array.isArray(m.specific_limits)) S.online.specific_limits=m.specific_limits.slice();
-      if(m.lock_from!=null) S.online.lock_from=m.lock_from||'';
-    }
+  /* Restore limits from staff wf only before migration; DB (incl. empty) is authoritative once columns exist */
+  if(S.online&&!window.__limitsCols){
+    if(m.week_limits&&typeof m.week_limits==='object') S.online.week_limits={...m.week_limits};
+    if(Array.isArray(m.specific_limits)) S.online.specific_limits=m.specific_limits.slice();
+    if(m.lock_from!=null) S.online.lock_from=m.lock_from||'';
   }
   for(const r of S.reservations||[]) if(r.card_guarantee) ensurePaymentFields(r);
   for(const r of S.reservations||[]){
@@ -5336,7 +5333,8 @@ document.addEventListener('click',async ev=>{
   }
   else if(a==='spdel'){
     if(!await ask('Spezifische Sperrzeit löschen?','Löschen')) return;
-    ensureLimits(); S.online.specific_limits=S.online.specific_limits.filter(x=>x.id!==id); save(); renderSetup();
+    ensureLimits(); S.online.specific_limits=S.online.specific_limits.filter(x=>x.id!==id);
+    persistOnlineLimits(); save(); renderSetup();
   }
   else if(a==='spaddrow'){ $('#sp-rows').insertAdjacentHTML('beforeend', spRowHtml({})); }
   else if(a==='spremoverow'){ el.closest('.sp-row')?.remove(); }
