@@ -65,7 +65,11 @@ for (const needle of [
   'id="printdlg"',
   'openTableCard',
   'walkInAtTable',
-  'Druckfunktionen',
+  'Liste drucken',
+  'Tischkärtchen',
+  'renderPrintDlg',
+  'buildCardsPrintHtml',
+  'keine Reservierung auf diesem Tisch.',
   'viewport-fit=cover',
   'manifest.webmanifest',
 ]) {

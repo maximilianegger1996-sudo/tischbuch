@@ -960,20 +960,45 @@ body:not(.guest):not(.hub) #tabledlg .dh .link,
 #tabledlg .db{padding:12px 16px 8px;background:#2a2e36}
 body:not(.guest):not(.hub) #tabledlg .df,
 #tabledlg .df{display:flex;flex-direction:column;gap:10px;padding:8px 16px 16px;background:#2a2e36;border-top:1px solid #3a404c;position:static}
-#tabledlg .status-line{margin:0 0 12px;color:#c5c8ce;font-size:14px;line-height:1.4}
+#tabledlg .status-line{margin:0 0 10px;color:#c5c8ce;font-size:14px;line-height:1.4}
+#tabledlg .tb-res-list{display:grid;gap:6px;margin:0 0 12px}
+#tabledlg .tb-res-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;width:100%;text-align:left;min-height:44px;padding:10px 12px;border-radius:8px;border:1px solid #4a5160;background:#1f2228;color:#e8eaed;font-weight:500}
+#tabledlg .tb-res-row:hover,#tabledlg .tb-res-row:focus-visible{border-color:#1faa6e}
+#tabledlg .tb-res-row .t{font-variant-numeric:tabular-nums;color:#aeb4bc;min-width:3.2em}
+#tabledlg .tb-res-row b{font-weight:700}
+#tabledlg .tb-res-row em{font-style:italic;color:#aeb4bc;font-weight:500}
 #tabledlg .walk-label{margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#aeb4bc;font-weight:600}
 #tabledlg .walk-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:4px}
 #tabledlg .walk-grid button{min-height:48px;border-radius:8px;border:1px solid #4a5160;background:#1f2228;color:#5b9cff;font-size:18px;font-weight:700}
 #tabledlg .walk-grid button:hover,#tabledlg .walk-grid button:focus-visible{border-color:#1faa6e;color:#fff}
-#tabledlg .primary{background:#1faa6e;border-color:#1faa6e;color:#fff;min-height:48px;font-weight:700;width:100%}
-#tabledlg .print-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#tabledlg .print-row button{min-height:44px;background:#1f2228;border-color:#4a5160;color:#e8eaed}
-#tabledlg .res-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
-#tabledlg .res-actions button{min-height:44px}
-#printdlg{border:0;padding:0;width:min(400px,calc(100vw - 24px));border-radius:14px;background:var(--panel);color:var(--ink)}
-#printdlg .dh{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
-#printdlg .db{padding:12px 16px 18px;display:grid;gap:8px}
-#printdlg .db button{min-height:48px;text-align:left;padding:12px 14px}
+#tabledlg .primary{background:#1faa6e;border-color:#1faa6e;color:#fff;min-height:48px;font-weight:700;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.15;padding:10px 12px}
+#tabledlg .primary small{color:rgba(255,255,255,.9);font-size:12px;font-weight:600}
+#printdlg{border:0;padding:0;width:min(440px,calc(100vw - 20px));max-height:min(92vh,720px);border-radius:12px;background:var(--panel);color:var(--ink);overflow:hidden}
+#printdlg::backdrop{background:rgba(0,0,0,.45)}
+body:not(.guest):not(.hub) #printdlg .dh,
+#printdlg .dh{padding:14px 16px;border-bottom:0;display:flex;justify-content:space-between;align-items:center;background:var(--accent);color:var(--accent-ink,#fff);border-radius:0}
+body:not(.guest):not(.hub) #printdlg .dh h2,
+#printdlg .dh h2{margin:0;font-size:17px;font-weight:600;color:inherit!important;font-family:var(--sans);text-transform:none;letter-spacing:0}
+body:not(.guest):not(.hub) #printdlg .dh .link,
+#printdlg .dh .link{color:inherit!important}
+#printdlg .print-tabs{display:flex;gap:0;background:var(--soft);border-bottom:1px solid var(--line)}
+#printdlg .print-tabs button{flex:1;min-height:44px;border:0;border-radius:0;background:transparent;color:var(--muted);font-weight:600}
+#printdlg .print-tabs button.on{background:var(--panel);color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent)}
+#printdlg .db{padding:14px 16px 10px;display:grid;gap:12px;max-height:min(70vh,560px);overflow:auto}
+#printdlg .print-meta{font-size:13px;color:var(--muted);margin:0}
+#printdlg .print-field{display:grid;gap:6px}
+#printdlg .print-field > span{font-size:13px;font-weight:600}
+#printdlg .print-cols{font-size:12px;color:var(--muted);line-height:1.35}
+#printdlg .print-check{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.35}
+#printdlg .print-check input{margin-top:2px}
+#printdlg .print-check small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+#printdlg .print-res-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#printdlg .print-res-list{display:grid;gap:6px}
+#printdlg .print-res-item{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--panel)}
+#printdlg .print-res-item b{display:block}
+#printdlg .print-res-item small{color:var(--muted)}
+#printdlg .df{display:flex;justify-content:space-between;gap:10px;padding:12px 16px 16px;border-top:1px solid var(--line);background:var(--soft)}
+#printdlg .df .primary{min-width:140px}
 #pwa-install{display:none;position:fixed;left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:95;background:#1f2228;color:#fff;border:1px solid #3a404c;border-radius:12px;padding:12px 14px;box-shadow:0 10px 28px rgba(0,0,0,.35);gap:10px;align-items:center}
 #pwa-install.on{display:flex}
 #pwa-install button{min-height:44px}
@@ -1498,28 +1523,24 @@ body:not(.guest):not(.hub) .kpis{gap:8px}
   <div class="dh"><div><h2 id="tb-title">Tisch</h2><small id="tb-sub"></small></div><button type="button" class="link" data-act="close" aria-label="Schließen" style="color:#fff">✕</button></div>
   <div class="db">
     <p class="status-line" id="tb-status"></p>
-    <div id="tb-res-actions" class="res-actions" hidden></div>
+    <div id="tb-res-list" class="tb-res-list" hidden></div>
     <div id="tb-walk-wrap">
       <p class="walk-label">Walk-in</p>
       <div class="walk-grid" id="tb-walk"></div>
     </div>
   </div>
   <div class="df">
-    <button type="button" class="primary" id="tb-new" data-act="tablenew">neue Reservierung</button>
-    <div class="print-row">
-      <button type="button" data-act="tableprintcard">Tischkarte</button>
-      <button type="button" data-act="printmenu">Drucken…</button>
-    </div>
+    <button type="button" class="primary" id="tb-new" data-act="tablenew">neue Reservierung<small id="tb-new-sub"></small></button>
   </div>
 </dialog>
-<dialog id="printdlg" aria-label="Druckfunktionen">
-  <div class="dh"><h2 style="margin:0;font-size:18px">Druckfunktionen</h2><button type="button" class="link" data-act="close" aria-label="Schließen">✕</button></div>
-  <div class="db">
-    <button type="button" data-act="print">🖨 Tagesliste drucken</button>
-    <button type="button" data-act="cards">▤ Tischkarten (Tag)</button>
-    <button type="button" data-act="printfloor">▦ Tischplan-Ansicht</button>
-    <button type="button" data-act="close">Schließen</button>
+<dialog id="printdlg" aria-label="Liste drucken">
+  <div class="dh"><h2 style="margin:0;font-size:17px">Liste drucken</h2><button type="button" class="link" data-act="close" aria-label="Schließen">✕</button></div>
+  <div class="print-tabs" role="tablist" aria-label="Druckart">
+    <button type="button" role="tab" data-act="printtab" data-v="liste" class="on" id="print-tab-liste">Liste</button>
+    <button type="button" role="tab" data-act="printtab" data-v="cards" id="print-tab-cards">Tischkärtchen</button>
   </div>
+  <div class="db" id="printdlg-body"></div>
+  <div class="df" id="printdlg-foot"></div>
 </dialog>
 <div id="pwa-install" role="dialog" aria-live="polite">
   <div style="flex:1;min-width:0"><b>Tischbuch installieren</b><div style="font-size:13px;opacity:.85">Als App auf dem Homescreen</div></div>
@@ -1548,7 +1569,7 @@ const today=()=>iso(new Date());
 const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
-let S, ui={view:'plan',date:today(),filter:'all',planFilter:'all',floorRoom:'',firstScroll:true,statDays:30,floorTime:null,floorTimeEnd:null,floorMode:'einfach',floorEdit:false,floorZoom:null,floorPan:{x:0,y:0},floorFs:false,menuOpen:false,payQ:'',tabliniMat:'holz',helpQ:'',helpArt:null,notesTab:'day',mailTab:'mail',setupCat:'restaurant',setupQ:'',resTab:'belegung',listSort:'time',resDlgTab:'res',msgChan:'mail',sperreFrom:'',sperreTo:'',tplEdit:'',selTable:'',_hashNav:false}; let deferredPrompt=null; let tableCardCtx=null;
+let S, ui={view:'plan',date:today(),filter:'all',planFilter:'all',floorRoom:'',firstScroll:true,statDays:30,floorTime:null,floorTimeEnd:null,floorMode:'einfach',floorEdit:false,floorZoom:null,floorPan:{x:0,y:0},floorFs:false,menuOpen:false,payQ:'',tabliniMat:'holz',helpQ:'',helpArt:null,notesTab:'day',mailTab:'mail',setupCat:'restaurant',setupQ:'',resTab:'belegung',listSort:'time',resDlgTab:'res',msgChan:'mail',sperreFrom:'',sperreTo:'',tplEdit:'',selTable:'',printTab:'liste',printProfile:'default',printOrient:'landscape',printFlagsColor:false,printPerTable:false,printAltTables:false,printSel:null,_hashNav:false}; let deferredPrompt=null; let tableCardCtx=null;
 /* Hash routes so drawer destinations are real pages (not ephemeral UI state). */
 const VIEW_TO_HASH={dash:'dashboard',plan:'reservierungen',list:'liste',floor:'tischplan',cal:'kalender',guests:'kontakte',notes:'notizen',payment:'payment',tablini:'tablini',mails:'nachrichten',setup:'einstellungen',online:'online',help:'hilfe',stats:'statistik'};
 const HASH_TO_VIEW={dashboard:'dash',dash:'dash',reservierungen:'plan',reservations:'plan',plan:'plan',belegungsplan:'plan',liste:'list',list:'list',tischplan:'floor',floor:'floor',grundriss:'floor',kalender:'cal',cal:'cal',kontakte:'guests',guests:'guests',contacts:'guests',notizen:'notes',notes:'notes',payment:'payment',zahlungen:'payment',tablini:'tablini',aufsteller:'tablini',nachrichten:'mails',mails:'mails',emails:'mails',einstellungen:'setup',setup:'setup',settings:'setup',online:'online',hilfe:'help',help:'help',statistik:'stats',stats:'stats',keine:'plan'};
@@ -2562,7 +2583,7 @@ const HELP_BODY={
   'setup-mail':'Bestätigung aus Textvorlagen; Postausgang + SMTP/Resend-Stub. SMS-Gateway fehlt weiterhin.',
   'tablini-order':'Tablini-Aufsteller kommen von tablini.at. In Tischbuch: Material wählen und Bestelllink öffnen. Geräte-Sync fehlt ohne Hardware-Anbindung.',
   'basic-note':'Notizen zum Tag im Menü Notizen oder in der Tagesplan-Sidebar. Seriennotizen: wiederkehrender Text ab Startdatum.',
-  'basic-print':'Liste → Drucken / Tischkarten. Browser-Druckdialog.',
+  'basic-print':'Liste → Drucken öffnet „Liste drucken“ (Tabs Liste / Tischkärtchen). CSV und Browser-Druckdialog.',
   'basic-changelog':'Tischbuch folgt Tablex-Parity schrittweise; siehe Projekt-Docs im Agent Store.',
   'support-mail':'Bei Fragen zu Tischbuch: info@luerzer.at. Tablex-Produkt-Support bleibt support@tablex.at / +43 720 883 600.',
   'support-remote':'Remote-Desktop-Support wie bei Tablex benötigt ein externes Tool (z. B. TeamViewer) und ist hier nicht eingebaut.',
@@ -3093,20 +3114,232 @@ function renderCal(){
     <div class="calgrid head">${['Mo','Di','Mi','Do','Fr','Sa','So'].map(x=>`<div>${x}</div>`).join('')}</div><div class="calgrid">${cells}</div>
     <div class="legend"><span>Balken = Auslastung gemessen an ${seats} Plätzen</span><span>„online zu“ = kein Buchungsfenster oder ganztägige Sperre</span><span>Klick auf einen Tag öffnet den Tagesplan.</span></div>`;
 }
-/* Tischkarten für den gewählten Tag (zum Ausdrucken) */
+/* ---------- Liste drucken / Tischkärtchen (Tablex parity) ---------- */
+const PRINT_PROFILES={
+  default:{label:'Default',cols:['Start','Ende','Tische','Name','E-Mail','Telefon','Personen','Räume','Kombinierter Kommentar'],orient:true,flags:true},
+  bon:{label:'Bon',cols:['Start','Ende','Name','Personen','Tische'],orient:false,flags:false}
+};
+function dayPrintRes(){
+  return dayRes().filter(r=>r.type==='reservation').sort((a,b)=>a.start_time.localeCompare(b.start_time)||a.guest_name.localeCompare(b.guest_name,'de'));
+}
+function printStatusLabel(r){
+  const st=stateOf(r);
+  const raw=st==='arrived'?'Offen':(LABEL[st]||st);
+  return raw?raw.charAt(0).toUpperCase()+raw.slice(1):'';
+}
+function roomNamesOf(r){
+  const names=[...new Set((r.table_ids||[]).map(id=>roomOf(id)?.name).filter(Boolean))];
+  return names.join(', ');
+}
+function flagSummary(r){
+  const flags=r.flags||[];
+  if(!flags.length) return '';
+  return flags.map(f=>{
+    const meta=(S.flags||[]).find(x=>x.id===f||x.key===f||x.name===f);
+    return meta?.name||f;
+  }).join(', ');
+}
+function openPrintFrame(html){
+  let frame=$('#print-frame');
+  if(!frame){
+    frame=document.createElement('iframe');
+    frame.id='print-frame';
+    frame.title='Druckvorschau';
+    frame.setAttribute('aria-hidden','true');
+    Object.assign(frame.style,{position:'fixed',right:'0',bottom:'0',width:'0',height:'0',border:'0',opacity:'0',pointerEvents:'none'});
+    document.body.appendChild(frame);
+  }
+  const doc=frame.contentDocument;
+  doc.open(); doc.write(html); doc.close();
+  const run=()=>{ try{ frame.contentWindow.focus(); frame.contentWindow.print(); }catch(_){ window.print(); } };
+  if(frame.contentDocument.readyState==='complete') setTimeout(run,50);
+  else frame.onload=()=>setTimeout(run,50);
+}
+function buildListePrintHtml(rs, profile, orient, flagsColor){
+  const prof=PRINT_PROFILES[profile]||PRINT_PROFILES.default;
+  const cols=prof.cols;
+  const landscape=orient!=='portrait'&&prof.orient!==false;
+  const head=`${esc(S.online.name)} — Reservierungen für ${esc(longDate(ui.date))}`;
+  const printed=new Date().toLocaleString('de-AT');
+  const rows=rs.map(r=>{
+    const map={
+      'Start':r.start_time,'Ende':r.end_time,'Tische':tableNames(r)||'–','Name':`<b>${esc(r.guest_name)}</b>`,
+      'E-Mail':esc(r.email||''),'Telefon':esc(r.phone||''),'Personen':String(r.num_people),
+      'Räume':esc(roomNamesOf(r)||'–'),'Kombinierter Kommentar':esc([r.note,flagSummary(r)].filter(Boolean).join(' · ')||'')
+    };
+    return `<tr>${cols.map(c=>`<td>${map[c]??''}</td>`).join('')}</tr>`;
+  }).join('');
+  const pax=rs.reduce((n,r)=>n+r.num_people,0);
+  const flagBits=flagsColor?rs.flatMap(r=>(r.flags||[]).map(f=>{
+    const meta=(S.flags||[]).find(x=>x.id===f||x.key===f||x.name===f);
+    const name=meta?.name||f, col=meta?.color||'#666';
+    return `<span style="color:${esc(col)};margin-right:8px">${esc(name)}</span>`;
+  })):[];
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(S.online.name)} · Liste</title>
+<style>
+@page{size:A4 ${landscape?'landscape':'portrait'};margin:10mm}
+body{font:11pt/1.35 Arial,sans-serif;color:#111;margin:0}
+h1{font-size:14pt;margin:0 0 4px} .meta{font-size:9pt;color:#444;margin:0 0 10px}
+table{width:100%;border-collapse:collapse} th,td{border-bottom:1px solid #ccc;padding:4px 6px;text-align:left;vertical-align:top;font-size:10pt}
+th{font-size:9pt;text-transform:uppercase;letter-spacing:.04em;color:#333}
+tfoot td{border:0;padding-top:10px;font-size:10pt}
+</style></head><body>
+<h1>${head}</h1>
+<p class="meta">Gedruckt: ${esc(printed)} · Profil ${esc(prof.label)}</p>
+<table><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead>
+<tbody>${rows||`<tr><td colspan="${cols.length}">Keine Reservierungen</td></tr>`}</tbody>
+<tfoot><tr><td colspan="${cols.length}">Gesamt: ${rs.length} Reservierungen, ${pax} Personen${flagBits.length?' · '+flagBits.join(''):''}</td></tr></tfoot>
+</table></body></html>`;
+}
+function expandCardTargets(rs, perTable, altTables){
+  const out=[];
+  for(const r of rs){
+    let ids=[...(r.table_ids||[])];
+    if(!altTables&&r.alt_table_ids) ids=ids.filter(id=>!(r.alt_table_ids||[]).includes(id));
+    if(altTables&&Array.isArray(r.alt_table_ids)) ids=[...new Set([...ids,...r.alt_table_ids])];
+    if(!ids.length){ out.push({r,tableLabel:'–'}); continue; }
+    if(perTable) for(const id of ids) out.push({r,tableLabel:tableById(id)?.name||id});
+    else out.push({r,tableLabel:ids.map(id=>tableById(id)?.name||id).join(', ')});
+  }
+  return out;
+}
+function buildCardsPrintHtml(items){
+  const pages=[];
+  for(let i=0;i<items.length;i+=4){
+    const slice=items.slice(i,i+4);
+    while(slice.length<4) slice.push(null);
+    pages.push(`<div class="page">${slice.map(it=>{
+      if(!it) return '<div class="card"></div>';
+      const {r,tableLabel}=it;
+      return `<div class="card">
+        <div class="el name">${esc(r.guest_name)}</div>
+        <div class="el time">${esc(r.start_time)} – ${esc(r.end_time)}</div>
+        <div class="el paxn">${r.num_people}</div>
+        <div class="el paxl">Personen</div>
+        <div class="el tbl">${esc(tableLabel)}</div>
+      </div>`;
+    }).join('')}</div>`);
+  }
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Tischkärtchen</title>
+<style>
+@page{size:auto;margin:5mm}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif}
+.page{display:grid;grid-template-columns:repeat(2,105mm);grid-template-rows:repeat(2,148mm);page-break-after:always}
+.page:last-child{page-break-after:auto}
+.card{position:relative;width:105mm;height:148mm;overflow:hidden}
+.el{position:absolute;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.name{left:2mm;top:15mm;width:103mm;text-align:center;font-family:Arial;font-size:24pt}
+.time{left:0;top:29mm;width:105mm;text-align:center;color:#050505;font-family:Arial;font-size:18pt}
+.paxn{left:35mm;top:45mm;width:13mm;text-align:left;font-family:"Roboto Condensed",Arial Narrow,sans-serif;font-size:16pt}
+.paxl{left:49mm;top:45mm;width:56mm;text-align:left;font-family:"Roboto Condensed",Arial Narrow,sans-serif;font-size:16pt}
+.tbl{left:0;top:64mm;width:105mm;text-align:center;font-family:Verdana,sans-serif;font-size:22pt}
+</style></head><body>${pages.join('')||'<div class="page"><div class="card"></div><div class="card"></div><div class="card"></div><div class="card"></div></div>'}</body></html>`;
+}
+/* legacy helpers kept for floor / body.print paths */
 function printCards(filterFn){
-  let rs=dayRes().filter(r=>r.type==='reservation'&&!r.is_walkin).sort((a,b)=>a.start_time.localeCompare(b.start_time));
+  let rs=dayPrintRes().filter(r=>!r.is_walkin);
   if(typeof filterFn==='function') rs=rs.filter(filterFn);
   if(!rs.length){toast('An diesem Tag gibt es keine Reservierungen für Tischkarten.'); return;}
-  $('#cards').innerHTML=rs.map(r=>`<div class="tcard"><small>${esc(S.online.name)}</small><em>Reserviert</em><b>${esc(r.guest_name)}</b><span>${r.start_time} Uhr · ${r.num_people} ${r.num_people===1?'Person':'Personen'}</span><small>${esc(tableNames(r))} · ${esc(shortDate(r.date))}</small></div>`).join('');
-  document.body.classList.add('pcards'); window.print();
+  openPrintFrame(buildCardsPrintHtml(expandCardTargets(rs,false,false)));
 }
 function printFloorView(){
   document.body.classList.add('printfloor');
   window.print();
 }
 window.addEventListener('afterprint',()=>{ document.body.classList.remove('pcards','printfloor'); });
-function openPrintMenu(){ $('#printdlg')?.showModal(); }
+function selectedPrintRes(){
+  const all=dayPrintRes();
+  if(!ui.printSel) return all;
+  const set=new Set(ui.printSel);
+  return all.filter(r=>set.has(r.id));
+}
+function syncPrintSelDefaults(){
+  const all=dayPrintRes();
+  if(!Array.isArray(ui.printSel)) ui.printSel=all.map(r=>r.id);
+  else{
+    const alive=new Set(all.map(r=>r.id));
+    ui.printSel=ui.printSel.filter(id=>alive.has(id));
+    for(const r of all) if(!ui.printSel.includes(r.id)&&!ui._printSelTouched) ui.printSel.push(r.id);
+  }
+}
+function renderPrintDlg(){
+  const dlg=$('#printdlg'), body=$('#printdlg-body'), foot=$('#printdlg-foot');
+  if(!dlg||!body||!foot) return;
+  const tab=ui.printTab==='cards'?'cards':'liste';
+  ui.printTab=tab;
+  $('#print-tab-liste')?.classList.toggle('on',tab==='liste');
+  $('#print-tab-cards')?.classList.toggle('on',tab==='cards');
+  const all=dayPrintRes();
+  const pax=all.reduce((n,r)=>n+r.num_people,0);
+  syncPrintSelDefaults();
+  if(tab==='liste'){
+    const profKey=ui.printProfile==='bon'?'bon':'default';
+    const prof=PRINT_PROFILES[profKey];
+    ui.printProfile=profKey;
+    body.innerHTML=`<p class="print-meta">${esc(longDate(ui.date))} / ${all.length} Reservierungen, ${pax} Personen</p>
+      <label class="print-field"><span>Profil wählen:</span>
+        <select id="print-profile"><option value="default"${profKey==='default'?' selected':''}>Default</option><option value="bon"${profKey==='bon'?' selected':''}>Bon</option></select>
+      </label>
+      <div class="print-cols">Spalten: ${esc(prof.cols.join(', '))}</div>
+      ${prof.orient?`<label class="print-field"><span>Ausrichtung:</span>
+        <select id="print-orient"><option value="landscape"${ui.printOrient!=='portrait'?' selected':''}>Querformat</option><option value="portrait"${ui.printOrient==='portrait'?' selected':''}>Hochformat</option></select>
+      </label>`:''}
+      ${prof.flags?`<label class="print-check"><input type="checkbox" id="print-flags"${ui.printFlagsColor?' checked':''}><span>Flags in Farbe<small>Färbt die Flag-Zusammenfassung in der Fußzeile des Ausdrucks in den Flag-Farben</small></span></label>`:''}`;
+    foot.innerHTML=`<button type="button" data-act="printcsv">CSV</button><button type="button" class="primary" data-act="printexec">Drucken</button>`;
+  }else{
+    const sel=selectedPrintRes();
+    const nCards=expandCardTargets(sel,!!ui.printPerTable,!!ui.printAltTables).length;
+    body.innerHTML=`<p class="print-meta">${all.length} Reservierungen → ${nCards} Kärtchen</p>
+      <label class="print-check"><input type="checkbox" id="print-per-table"${ui.printPerTable?' checked':''}><span>Pro Tisch ein Kärtchen (bei mehreren Tischen)</span></label>
+      <label class="print-check"><input type="checkbox" id="print-alt"${ui.printAltTables?' checked':''}><span>Auch für Alternativtische drucken</span></label>
+      <div class="print-res-head"><span>Reservierungen:</span><button type="button" data-act="printselall">${(ui.printSel||[]).length===all.length?'Alle abwählen':'Alle auswählen'}</button></div>
+      <div class="print-res-list">${all.map(r=>`<label class="print-res-item"><input type="checkbox" data-act="printsel" data-id="${r.id}"${(ui.printSel||[]).includes(r.id)?' checked':''}><span><b>${esc(r.guest_name)}</b><small>${r.start_time} · ${r.num_people} Personen</small></span></label>`).join('')||'<p class="print-meta">Keine Reservierungen an diesem Tag.</p>'}</div>`;
+    foot.innerHTML=`<span></span><button type="button" class="primary" data-act="printexec"${nCards?'':' disabled'}>Drucken (${nCards})</button>`;
+  }
+  const bind=()=>{
+    $('#print-profile')?.addEventListener('change',e=>{ui.printProfile=e.target.value; renderPrintDlg();});
+    $('#print-orient')?.addEventListener('change',e=>{ui.printOrient=e.target.value;});
+    $('#print-flags')?.addEventListener('change',e=>{ui.printFlagsColor=!!e.target.checked;});
+    $('#print-per-table')?.addEventListener('change',e=>{ui.printPerTable=!!e.target.checked; renderPrintDlg();});
+    $('#print-alt')?.addEventListener('change',e=>{ui.printAltTables=!!e.target.checked; renderPrintDlg();});
+  };
+  bind();
+}
+function openPrintMenu(tab){
+  if(tab==='liste'||tab==='cards') ui.printTab=tab;
+  ui.printSel=null; ui._printSelTouched=false;
+  renderPrintDlg();
+  $('#printdlg')?.showModal();
+}
+function exportReservationsCsv(){
+  const rs=dayPrintRes();
+  const prof=PRINT_PROFILES[ui.printProfile==='bon'?'bon':'default'];
+  const q=v=>'"'+String(v??'').replace(/"/g,'""').replace(/^([=+\-@])/,"'$1")+'"';
+  const rows=[prof.cols];
+  for(const r of rs){
+    const map={
+      'Start':r.start_time,'Ende':r.end_time,'Tische':tableNames(r)||'','Name':r.guest_name,
+      'E-Mail':r.email||'','Telefon':r.phone||'','Personen':r.num_people,
+      'Räume':roomNamesOf(r),'Kombinierter Kommentar':[r.note,flagSummary(r)].filter(Boolean).join(' · ')
+    };
+    rows.push(prof.cols.map(c=>map[c]??''));
+  }
+  const blob=new Blob(['\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`Reservierungen_${ui.date}.csv`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  toast(`CSV · ${rs.length} Reservierungen`);
+}
+function execPrintDlg(){
+  if(ui.printTab==='cards'){
+    const sel=selectedPrintRes();
+    const items=expandCardTargets(sel,!!ui.printPerTable,!!ui.printAltTables);
+    if(!items.length){toast('Keine Kärtchen ausgewählt.'); return;}
+    openPrintFrame(buildCardsPrintHtml(items));
+  }else{
+    openPrintFrame(buildListePrintHtml(dayPrintRes(), ui.printProfile, ui.printOrient, !!ui.printFlagsColor));
+  }
+  $('#printdlg')?.close();
+}
 function floorMode(){ return ui.floorMode==='2d'||ui.floorMode==='3d'||ui.floorMode==='einfach'?ui.floorMode:'einfach'; }
 function floorRangeEnd(){
   const start=floorMin();
@@ -3139,10 +3372,9 @@ function renderFloorChrome(){
       <button type="button" data-act="floormode" data-v="3d" class="${mode==='3d'?'on':''}">3D</button>
     </div>
     <div class="floor-tools-icons">
-      <button type="button" data-act="floorzoom" data-n="0" title="Passend">◎</button>
-      <button type="button" data-act="flooredit" class="${ui.floorEdit?'primary':''}" title="Tische anordnen">${ui.floorEdit?'🔒':'🔓'}</button>
+      <button type="button" data-act="floorzoom" data-n="0" title="Klick zoomt in Raum / Passend">◎</button>
+      <button type="button" data-act="flooredit" class="${ui.floorEdit?'primary':''}" title="Ansicht fixieren (kein Schwenken/Drehen/Zoom)">${ui.floorEdit?'🔒':'🔓'}</button>
       <button type="button" data-act="opendesign" title="Design">🎨</button>
-      <button type="button" data-act="printmenu" title="Druckfunktionen">🖨</button>
       <button type="button" data-act="floorfs" title="Vollbild">${ui.floorFs?'⛶':'▢'}</button>
     </div>
   </div>`;
@@ -3151,42 +3383,56 @@ function openTableCard(opts={}){
   const dlg=$('#tabledlg'); if(!dlg) return;
   const t=opts.tableId?tableById(opts.tableId):(opts.resId?tableById((resById(opts.resId)?.table_ids||[])[0]):null);
   const tableId=t?.id||opts.tableId||'';
-  const m=floorMin();
-  let cur=null, next=null;
-  if(opts.resId) cur=resById(opts.resId);
+  const m=floorMin(), winEnd=floorRangeEnd();
+  let mine=[], curList=[];
   if(t){
-    const mine=dayRes().filter(r=>r.type==='reservation'&&r.table_ids.includes(t.id));
-    cur=cur||mine.find(r=>t2m(r.start_time)<=m&&t2m(r.end_time)>m)||null;
-    next=mine.filter(r=>t2m(r.start_time)>m).sort((a,b)=>a.start_time.localeCompare(b.start_time))[0]||null;
+    mine=dayRes().filter(r=>r.type==='reservation'&&r.table_ids.includes(t.id))
+      .sort((a,b)=>a.start_time.localeCompare(b.start_time));
+    curList=mine.filter(r=>t2m(r.start_time)<winEnd&&t2m(r.end_time)>m);
+    if(opts.resId){
+      const hit=mine.find(r=>r.id===opts.resId);
+      if(hit&&!curList.some(r=>r.id===hit.id)) curList=[hit,...curList];
+    }
   }
-  tableCardCtx={tableId, resId:cur?.id||'', start:m2t(m)};
+  const activeNow=mine.filter(r=>t2m(r.start_time)<=m&&t2m(r.end_time)>m);
+  const primary=activeNow[0]||curList[0]||null;
+  let newStart=m;
+  if(activeNow.length){
+    newStart=Math.max(...activeNow.map(r=>t2m(r.end_time)));
+  }
+  newStart=clamp(newStart, FROM(), LAST_END-15);
+  /* Free-now gap: show „frei bis“ next booking. Currently seated: only „ab <end>“. */
+  const nextGap=mine.filter(r=>t2m(r.start_time)>m).sort((a,b)=>a.start_time.localeCompare(b.start_time))[0]||null;
+  const freeUntil=(!activeNow.length&&nextGap)?nextGap.start_time:null;
+  tableCardCtx={tableId, resId:primary?.id||'', start:m2t(newStart)};
   ui.selTable=tableId;
   document.querySelectorAll('#v-floor .ftab.selected').forEach(n=>n.classList.remove('selected'));
-  const sel=tableId?document.querySelector(`#v-floor .ftab[data-table="${tableId}"], #v-floor .ftab[data-id="${cur?.id||''}"]`):null;
+  const sel=tableId?document.querySelector(`#v-floor .ftab[data-table="${tableId}"], #v-floor .ftab[data-id="${primary?.id||''}"]`):null;
   if(sel) sel.classList.add('selected');
   const room=t?roomOf(t.id):null;
   const seats=t?`${t.max_capacity} Pl.`:'';
   $('#tb-title').textContent=t?`${t.name}`:'Tisch';
   $('#tb-sub').textContent=[seats, room?.name].filter(Boolean).join(' · ');
-  const walkWrap=$('#tb-walk-wrap'), resAct=$('#tb-res-actions'), status=$('#tb-status'), neu=$('#tb-new');
-  if(cur){
-    status.textContent=`${cur.guest_name} · ${cur.num_people} Pers. · ${cur.start_time}–${cur.end_time} · ${LABEL[stateOf(cur)]||''}`;
-    walkWrap.hidden=true;
-    resAct.hidden=false;
-    resAct.innerHTML=`<button type="button" class="primary" data-act="open" data-id="${cur.id}">Öffnen</button>
-      <button type="button" data-act="quickst" data-id="${cur.id}" data-s="arrived">Check-in</button>
-      <button type="button" data-act="quickst" data-id="${cur.id}" data-s="done">Check-out</button>
-      <button type="button" data-act="tablemove">Verschieben</button>`;
-    neu.textContent=`Reservierung bearbeiten`;
-    neu.dataset.act='open'; neu.dataset.id=cur.id;
+  const walkWrap=$('#tb-walk-wrap'), resList=$('#tb-res-list'), status=$('#tb-status'), neu=$('#tb-new'), neuSub=$('#tb-new-sub');
+  if(curList.length){
+    status.hidden=true; status.textContent='';
+    resList.hidden=false;
+    resList.innerHTML=curList.map(r=>{
+      const st=printStatusLabel(r);
+      return `<button type="button" class="tb-res-row" data-act="open" data-id="${r.id}"><span class="t">${esc(r.start_time)}</span><b>${esc(r.guest_name)}</b><span>${r.num_people} P. · <em>${esc(st)}</em></span></button>`;
+    }).join('');
   }else{
-    status.textContent=next?`keine Reservierung auf diesem Tisch. Nächste: ${next.guest_name} ab ${next.start_time}.`:'keine Reservierung auf diesem Tisch.';
-    walkWrap.hidden=false; resAct.hidden=true; resAct.innerHTML='';
-    const max=t?clamp(t.max_capacity,1,12):8;
-    $('#tb-walk').innerHTML=Array.from({length:max},(_,i)=>i+1).map(n=>`<button type="button" data-act="tablewalk" data-n="${n}">${n}</button>`).join('');
-    neu.textContent=`neue Reservierung ab ${m2t(m)}`;
-    neu.dataset.act='tablenew'; delete neu.dataset.id;
+    status.hidden=false;
+    status.textContent='keine Reservierung auf diesem Tisch.';
+    resList.hidden=true; resList.innerHTML='';
   }
+  /* Tablex: Walk-in 1…capacity always visible on the card */
+  walkWrap.hidden=false;
+  const max=t?clamp(t.max_capacity,1,12):8;
+  $('#tb-walk').innerHTML=Array.from({length:max},(_,i)=>i+1).map(n=>`<button type="button" data-act="tablewalk" data-n="${n}" aria-label="Walk-in mit ${n} Personen">${n}</button>`).join('');
+  neu.dataset.act='tablenew'; delete neu.dataset.id;
+  const sub=freeUntil?`ab ${m2t(newStart)} · frei bis ${freeUntil}`:`ab ${m2t(newStart)}`;
+  neu.innerHTML=`neue Reservierung<small id="tb-new-sub">${esc(sub)}</small>`;
   dlg.showModal();
 }
 function walkInAtTable(tableId, people){
@@ -3277,7 +3523,7 @@ function renderList(){
       ${F.filter(([v])=>!primary.has(v)).map(([v,l])=>`<button data-act="filter" data-v="${v}" class="chip-more ${ui.filter===v?'on':''}">${l}</button>`).join('')}
       <button type="button" data-act="listsort" data-v="time" class="chip-more ${ui.listSort!=='created'?'on':''}">Tageszeit</button>
       <button type="button" data-act="listsort" data-v="created" class="chip-more ${ui.listSort==='created'?'on':''}">Zuletzt erstellt</button>
-      <input type="search" id="r-search" value="${esc(ui.search||'')}" placeholder="Suche in allen Tagen" aria-label="Reservierungen suchen"><button data-act="print" title="Drucken">🖨</button></div>
+      <input type="search" id="r-search" value="${esc(ui.search||'')}" placeholder="Suche in allen Tagen" aria-label="Reservierungen suchen"><button data-act="printmenu" title="Drucken">🖨</button></div>
     ${term?`<p class="hint" style="margin:0 0 8px">${rs.length} Treffer für „${esc(ui.search)}“ in allen geladenen Tagen. Suchfeld leeren, um wieder den Tag zu sehen.</p>`:''}
     <div class="tablewrap"><table><thead><tr><th>Zeit</th><th>Gast</th><th>Pers.</th><th>Tisch</th><th>Status</th><th>Bemerkung</th></tr></thead><tbody>${body}</tbody></table></div>`;
   $('#v-list').querySelectorAll('tr.rowlink[data-resid]').forEach(tr=>bindResDrag(tr, tr.dataset.resid));
@@ -4469,14 +4715,25 @@ document.addEventListener('click',async ev=>{
   else if(a==='floortime'){ ui.floorTime=+el.dataset.m; if(ui.floorTimeEnd!=null&&ui.floorTimeEnd<=ui.floorTime) ui.floorTimeEnd=ui.floorTime+15; render(); }
   else if(a==='tablenew'){ const ctx=tableCardCtx||{}; $('#tabledlg')?.close(); openRes(null,{table:ctx.tableId,start:ctx.start||m2t(floorMin())}); }
   else if(a==='tablewalk'){ const ctx=tableCardCtx||{}; if(ctx.tableId) walkInAtTable(ctx.tableId, +el.dataset.n); }
-  else if(a==='tableprintcard'){
-    const ctx=tableCardCtx||{}; $('#tabledlg')?.close();
-    if(ctx.resId) printCards(r=>r.id===ctx.resId);
-    else if(ctx.tableId) printCards(r=>r.table_ids.includes(ctx.tableId));
-    else printCards();
-  }
   else if(a==='tablemove'){ toast('Reservierung aus der Liste oder Karte auf einen Ziel-Tisch ziehen.'); }
-  else if(a==='printmenu'){ $('#tabledlg')?.close(); openPrintMenu(); }
+  else if(a==='printmenu'){ $('#tabledlg')?.close(); openPrintMenu(el.dataset.v||ui.printTab||'liste'); }
+  else if(a==='printtab'){ ui.printTab=el.dataset.v||'liste'; renderPrintDlg(); }
+  else if(a==='printselall'){
+    const all=dayPrintRes();
+    ui._printSelTouched=true;
+    ui.printSel=(ui.printSel||[]).length===all.length?[]:all.map(r=>r.id);
+    renderPrintDlg();
+  }
+  else if(a==='printsel'){
+    ui._printSelTouched=true;
+    const id=el.dataset.id, on=el.checked;
+    const set=new Set(ui.printSel||[]);
+    if(on) set.add(id); else set.delete(id);
+    ui.printSel=[...set];
+    renderPrintDlg();
+  }
+  else if(a==='printcsv'){ exportReservationsCsv(); }
+  else if(a==='printexec'){ execPrintDlg(); }
   else if(a==='printfloor'){ $('#printdlg')?.close(); printFloorView(); }
   else if(a==='floorfs'){
     ui.floorFs=!ui.floorFs;
