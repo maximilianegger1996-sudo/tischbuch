@@ -1833,11 +1833,15 @@ function flat(st){
     mail_confirm:!!st.mailcfg.confirm,mail_cancel:!!st.mailcfg.cancel,mail_signature:st.mailcfg.signature||''};
   /* Only when migration applied — otherwise live sync would fail on unknown columns */
   if(window.__limitsCols){
-    T.venues[v].online_lock_from=o.lock_from||null;
-    /* deep copy for shadow diffs; stamp migrated only after this device seeded or edited limits */
-    const limPayload={week_limits:o.week_limits||{},specific_limits:o.specific_limits||[]};
-    if(window.__limitsMigrated) limPayload.migrated=true;
-    T.venues[v].online_limits=JSON.parse(JSON.stringify(limPayload));
+    /* Until seed/edit arms __limitsMigrated, echo shadow/DB limits so display-only wf copies do not block other saves */
+    if(window.__limitsMigrated){
+      T.venues[v].online_lock_from=o.lock_from||null;
+      T.venues[v].online_limits=JSON.parse(JSON.stringify({week_limits:o.week_limits||{},specific_limits:o.specific_limits||[],migrated:true}));
+    }else{
+      const prev=shadow&&shadow.venues&&shadow.venues[v];
+      T.venues[v].online_lock_from=prev&&('online_lock_from' in prev)?prev.online_lock_from:(o.lock_from||null);
+      T.venues[v].online_limits=JSON.parse(JSON.stringify((prev&&prev.online_limits)||{week_limits:{},specific_limits:[]}));
+    }
   }
   o.times.forEach((t,i)=>{T.venue_times[t.id]={id:t.id,venue_id:v,name:t.name,from_time:t.from,to_time:t.to,days:t.days||[1,2,3,4,5,6,7],sort:i};});
   st.rooms.forEach((r,i)=>{
@@ -2389,8 +2393,22 @@ function ensureWfDefaults(){
 }
 function persistOnlineLimits(){
   const o=ensureLimits();
+  /* Pending seed: ensure edits start from wf so one cell cannot wipe the only pre-migration copy */
+  if(window.__limitsCols&&!window.__limitsMigrated){
+    const m=loadWf();
+    const empty=!Object.keys(o.week_limits||{}).length&&!(o.specific_limits||[]).length&&!o.lock_from;
+    if(empty){
+      if(m.week_limits&&typeof m.week_limits==='object') o.week_limits={...m.week_limits};
+      if(Array.isArray(m.specific_limits)) o.specific_limits=m.specific_limits.slice();
+      if(m.lock_from) o.lock_from=m.lock_from;
+    }else{
+      o.week_limits={...(m.week_limits||{}),...(o.week_limits||{})};
+      if(!(o.specific_limits||[]).length&&Array.isArray(m.specific_limits)) o.specific_limits=m.specific_limits.slice();
+      if(!o.lock_from&&m.lock_from) o.lock_from=m.lock_from;
+    }
+  }
   const patch={week_limits:o.week_limits||{},specific_limits:o.specific_limits||[],lock_from:o.lock_from||''};
-  /* Editing limits arms migrated so flat stamps DB; wf limits_migrated only after DB confirms via dbLoad */
+  /* Editing limits arms migrated so flat writes S; wf limits_migrated only after DB confirms via dbLoad */
   if(window.__limitsCols) window.__limitsMigrated=true;
   saveWf(patch);
 }
@@ -2410,17 +2428,16 @@ function applyWfToState(){
       if(Array.isArray(m.specific_limits)) S.online.specific_limits=m.specific_limits.slice();
       if(m.lock_from!=null) S.online.lock_from=m.lock_from||'';
     }else if(!window.__limitsMigrated&&!m.limits_migrated&&emptyDb&&hasWf){
-      /* Copy wf→S only when we will write; otherwise leftover venues diffs block all later saves */
+      /* Always mirror wf into S for the Limits panel / limSlotOk; flat() only writes when armed */
+      if(m.week_limits&&typeof m.week_limits==='object') S.online.week_limits={...m.week_limits};
+      if(Array.isArray(m.specific_limits)) S.online.specific_limits=m.specific_limits.slice();
+      if(m.lock_from!=null) S.online.lock_from=m.lock_from||'';
       const attempts=window.__limitsSeedAttempts|0, MAX=3;
       if(attempts<MAX){
-        if(m.week_limits&&typeof m.week_limits==='object') S.online.week_limits={...m.week_limits};
-        if(Array.isArray(m.specific_limits)) S.online.specific_limits=m.specific_limits.slice();
-        if(m.lock_from!=null) S.online.lock_from=m.lock_from||'';
         window.__limitsSeedAttempts=attempts+1;
-        window.__limitsMigrated=true; /* stamp migrated on this write only */
+        window.__limitsMigrated=true; /* arm flat() to write seeded limits */
         save();
       }else if(!window.__limitsSeedTimer){
-        /* leave S.online matching DB (empty); retry a fresh seed burst after backoff */
         window.__limitsSeedTimer=setTimeout(()=>{
           window.__limitsSeedTimer=null; window.__limitsSeedAttempts=0;
           try{ applyWfToState(); }catch(e){}
