@@ -1801,6 +1801,8 @@ async function dbLoad(){
   ]);
   const tb={}; for(const x of rt) (tb[x.reservation_id]??=[]).push(x.table_id);
   VENUE=vr;
+  /* true once supabase/online-limits-matrix.sql is applied */
+  window.__limitsCols=Object.prototype.hasOwnProperty.call(vr,'online_limits')||Object.prototype.hasOwnProperty.call(vr,'online_lock_from');
   S={v:1,
     rooms:rooms.map(r=>({id:r.id,name:r.name,is_outside:r.is_outside,tables:tables.filter(t=>t.room_id===r.id).map(t=>({id:t.id,name:t.name,min_capacity:t.min_capacity,max_capacity:t.max_capacity,x:t.x,y:t.y}))})),
     flags:flags.map(f=>({id:f.id,label:f.label,color:f.color})),
@@ -1824,9 +1826,12 @@ function flat(st){
   const v=VENUE.id, o=st.online, T={venues:{},venue_times:{},rooms:{},tables:{},flags:{},contacts:{},reservations:{},online_locks:{},day_notes:{},table_combos:{},rt:{}};
   T.venues[v]={name:o.name,public_url:o.public_url||'',show_from:st.defaults.show_from,standard_duration_min:t2m(st.defaults.standard_duration),
     online_max_pax:o.max_pax,online_lead_minutes:o.lead_minutes,online_slot_step:o.slot_step,online_days_ahead:o.days_ahead,online_cancel_hours:o.cancel_hours,online_limit_per_hour:o.limit_per_hour||0,online_open_from:o.open_from||null,
-    online_lock_from:o.lock_from||null,
-    online_limits:{week_limits:o.week_limits||{},specific_limits:o.specific_limits||[]},
     mail_confirm:!!st.mailcfg.confirm,mail_cancel:!!st.mailcfg.cancel,mail_signature:st.mailcfg.signature||''};
+  /* Only when migration applied — otherwise live sync would fail on unknown columns */
+  if(window.__limitsCols){
+    T.venues[v].online_lock_from=o.lock_from||null;
+    T.venues[v].online_limits={week_limits:o.week_limits||{},specific_limits:o.specific_limits||[]};
+  }
   o.times.forEach((t,i)=>{T.venue_times[t.id]={id:t.id,venue_id:v,name:t.name,from_time:t.from,to_time:t.to,days:t.days||[1,2,3,4,5,6,7],sort:i};});
   st.rooms.forEach((r,i)=>{
     T.rooms[r.id]={id:r.id,venue_id:v,name:r.name,is_outside:!!r.is_outside,sort:i};
@@ -2365,7 +2370,7 @@ function loadWf(){ try{return JSON.parse(localStorage.getItem(wfKey())||'{}')}ca
 function saveWf(patch){ const m={...loadWf(),...patch}; try{localStorage.setItem(wfKey(),JSON.stringify(m))}catch(e){} return m; }
 function ensureWfDefaults(){
   const m=loadWf();
-  m.seenOnline??=[]; m.seenCancel??=[]; m.inquiry??={}; m.fixed??={}; m.functions??={}; m.events??=[{id:'ev1',name:'Geburtstagsmenü'},{id:'ev2',name:'Firmenfeier'}];
+  m.seenOnline??=[]; m.seenCancel??=[]; m.inquiry??={}; m.fixed??={}; m.functions??={}; m.week_limits??={}; m.specific_limits??=[]; m.lock_from??=''; m.events??=[{id:'ev1',name:'Geburtstagsmenü'},{id:'ev2',name:'Firmenfeier'}];
   m.templates??=[
     {id:'t1',kind:'confirm',chan:'mail',label:'Bestätigung',subject:'Ihre Reservierung bei {{name}}',body:'Guten Tag {{guest}},\n\nvielen Dank für Ihre Reservierung am {{date}} um {{time}} Uhr für {{people}} Personen.\n\nHerzliche Grüße\n{{name}}'},
     {id:'t2',kind:'cancel',chan:'mail',label:'Stornierung',subject:'Stornierung Ihrer Reservierung bei {{name}}',body:'Guten Tag {{guest}},\n\nIhre Reservierung am {{date}} um {{time}} Uhr wurde storniert.\n\nHerzliche Grüße\n{{name}}'},
@@ -2375,6 +2380,10 @@ function ensureWfDefaults(){
   ];
   saveWf(m); return m;
 }
+function persistOnlineLimits(){
+  const o=ensureLimits();
+  saveWf({week_limits:o.week_limits||{},specific_limits:o.specific_limits||[],lock_from:o.lock_from||''});
+}
 function applyWfToState(){
   const m=ensureWfDefaults();
   S.events=m.events||S.events||[];
@@ -2382,6 +2391,15 @@ function applyWfToState(){
   S.smtpcfg=smtpCfg();
   S.paycfg=payCfg();
   S.payments??=[];
+  /* Restore limits from staff wf when DB columns not yet migrated / empty */
+  if(S.online){
+    const empty=!Object.keys(S.online.week_limits||{}).length&&!(S.online.specific_limits||[]).length&&!S.online.lock_from;
+    if(empty||!window.__limitsCols){
+      if(m.week_limits&&typeof m.week_limits==='object') S.online.week_limits={...m.week_limits};
+      if(Array.isArray(m.specific_limits)) S.online.specific_limits=m.specific_limits.slice();
+      if(m.lock_from!=null) S.online.lock_from=m.lock_from||'';
+    }
+  }
   for(const r of S.reservations||[]) if(r.card_guarantee) ensurePaymentFields(r);
   for(const r of S.reservations||[]){
     if(m.inquiry[r.id]!=null) r.is_inquiry=!!m.inquiry[r.id];
@@ -5308,10 +5326,10 @@ document.addEventListener('click',async ev=>{
   else if(a==='limitapply'){
     const keys=limSelectedKeys(); if(!keys.length){ $('#limitdlg').close(); return; }
     limSetCells(keys, $('#lim-arrive').value, $('#lim-present').value);
-    ui.limitsSel={}; save(); $('#limitdlg').close(); renderSetup(); toast('Limits übernommen.');
+    ui.limitsSel={}; persistOnlineLimits(); save(); $('#limitdlg').close(); renderSetup(); toast('Limits übernommen.');
   }
   else if(a==='limlocksave'){
-    ensureLimits(); S.online.lock_from=$('#lim-lock')?.value||''; save(); toast('Reservierungssperre gespeichert.');
+    ensureLimits(); S.online.lock_from=$('#lim-lock')?.value||''; persistOnlineLimits(); save(); toast('Reservierungssperre gespeichert.');
   }
   else if(a==='spnew'){
     ui._spEdit=null; $('#sp-date').value=ui.date||today();
@@ -5344,7 +5362,7 @@ document.addEventListener('click',async ev=>{
     const list=S.online.specific_limits;
     if(ui._spEdit){ const sp=list.find(x=>x.id===ui._spEdit); if(sp){ sp.date=date; sp.rows=rows; } }
     else list.push({id:uid(),date,rows});
-    save(); $('#specificdlg').close(); renderSetup(); toast('Spezifische Zeiten gespeichert.');
+    persistOnlineLimits(); save(); $('#specificdlg').close(); renderSetup(); toast('Spezifische Zeiten gespeichert.');
   }
   else if(a==='seriesdow'){
     const d=+el.dataset.d; const set=new Set(ui.seriesDows||[]);
