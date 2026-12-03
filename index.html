@@ -1803,6 +1803,9 @@ async function dbLoad(){
   VENUE=vr;
   /* true once supabase/online-limits-matrix.sql is applied */
   window.__limitsCols=Object.prototype.hasOwnProperty.call(vr,'online_limits')||Object.prototype.hasOwnProperty.call(vr,'online_lock_from');
+  const limRaw=(vr.online_limits&&typeof vr.online_limits==='object')?vr.online_limits:{};
+  /* SQL default {} has no migrated flag; after any staff save we write migrated:true (incl. intentional clears) */
+  window.__limitsMigrated=!!limRaw.migrated;
   S={v:1,
     rooms:rooms.map(r=>({id:r.id,name:r.name,is_outside:r.is_outside,tables:tables.filter(t=>t.room_id===r.id).map(t=>({id:t.id,name:t.name,min_capacity:t.min_capacity,max_capacity:t.max_capacity,x:t.x,y:t.y}))})),
     flags:flags.map(f=>({id:f.id,label:f.label,color:f.color})),
@@ -1810,8 +1813,8 @@ async function dbLoad(){
     defaults:{show_from:hm(vr.show_from),standard_duration:m2t(vr.standard_duration_min)},
     online:{name:vr.name,public_url:vr.public_url,max_pax:vr.online_max_pax,lead_minutes:vr.online_lead_minutes,slot_step:vr.online_slot_step,days_ahead:vr.online_days_ahead,cancel_hours:vr.online_cancel_hours,limit_per_hour:vr.online_limit_per_hour||0,open_from:vr.online_open_from||'',
       lock_from:vr.online_lock_from||'',
-      week_limits:(vr.online_limits&&vr.online_limits.week_limits)||{},
-      specific_limits:(vr.online_limits&&vr.online_limits.specific_limits)||[],
+      week_limits:limRaw.week_limits||{},
+      specific_limits:limRaw.specific_limits||[],
       times:times.map(t=>({id:t.id,name:t.name,from:hm(t.from_time),to:hm(t.to_time),days:t.days||[1,2,3,4,5,6,7]}))},
     locks:locks.map(l=>({id:l.id,date:l.date,from:hm(l.from_time),to:hm(l.to_time)})),
     notes:notes.map(n=>({id:n.id,date:n.date,text:n.text})),
@@ -1830,8 +1833,8 @@ function flat(st){
   /* Only when migration applied — otherwise live sync would fail on unknown columns */
   if(window.__limitsCols){
     T.venues[v].online_lock_from=o.lock_from||null;
-    /* deep copy so in-place limSetCells/spsave diffs against shadow */
-    T.venues[v].online_limits=JSON.parse(JSON.stringify({week_limits:o.week_limits||{},specific_limits:o.specific_limits||[]}));
+    /* deep copy so in-place limSetCells/spsave diffs against shadow; migrated marks intentional DB state */
+    T.venues[v].online_limits=JSON.parse(JSON.stringify({week_limits:o.week_limits||{},specific_limits:o.specific_limits||[],migrated:true}));
   }
   o.times.forEach((t,i)=>{T.venue_times[t.id]={id:t.id,venue_id:v,name:t.name,from_time:t.from,to_time:t.to,days:t.days||[1,2,3,4,5,6,7],sort:i};});
   st.rooms.forEach((r,i)=>{
@@ -2383,7 +2386,9 @@ function ensureWfDefaults(){
 }
 function persistOnlineLimits(){
   const o=ensureLimits();
-  saveWf({week_limits:o.week_limits||{},specific_limits:o.specific_limits||[],lock_from:o.lock_from||''});
+  const patch={week_limits:o.week_limits||{},specific_limits:o.specific_limits||[],lock_from:o.lock_from||''};
+  if(window.__limitsCols){ patch.limits_migrated=true; window.__limitsMigrated=true; }
+  saveWf(patch);
 }
 function applyWfToState(){
   const m=ensureWfDefaults();
@@ -2392,11 +2397,26 @@ function applyWfToState(){
   S.smtpcfg=smtpCfg();
   S.paycfg=payCfg();
   S.payments??=[];
-  /* Restore limits from staff wf only before migration; DB (incl. empty) is authoritative once columns exist */
-  if(S.online&&!window.__limitsCols){
-    if(m.week_limits&&typeof m.week_limits==='object') S.online.week_limits={...m.week_limits};
-    if(Array.isArray(m.specific_limits)) S.online.specific_limits=m.specific_limits.slice();
-    if(m.lock_from!=null) S.online.lock_from=m.lock_from||'';
+  /* Limits: pre-migration mirror wf; after columns exist, DB wins (incl. empty clears). One-time seed when columns just appeared. */
+  if(S.online){
+    const hasWf=!!(Object.keys(m.week_limits||{}).length||(m.specific_limits||[]).length||m.lock_from);
+    const emptyDb=!Object.keys(S.online.week_limits||{}).length&&!(S.online.specific_limits||[]).length&&!S.online.lock_from;
+    if(!window.__limitsCols){
+      if(m.week_limits&&typeof m.week_limits==='object') S.online.week_limits={...m.week_limits};
+      if(Array.isArray(m.specific_limits)) S.online.specific_limits=m.specific_limits.slice();
+      if(m.lock_from!=null) S.online.lock_from=m.lock_from||'';
+    }else if(!window.__limitsMigrated&&!m.limits_migrated&&emptyDb&&hasWf){
+      if(m.week_limits&&typeof m.week_limits==='object') S.online.week_limits={...m.week_limits};
+      if(Array.isArray(m.specific_limits)) S.online.specific_limits=m.specific_limits.slice();
+      if(m.lock_from!=null) S.online.lock_from=m.lock_from||'';
+      window.__limitsMigrated=true;
+      saveWf({limits_migrated:true,week_limits:S.online.week_limits||{},specific_limits:S.online.specific_limits||[],lock_from:S.online.lock_from||''});
+      save(); /* write seeded limits into new venue columns */
+    }else{
+      /* columns exist and no one-time seed needed — trust DB; remember locally */
+      if(!m.limits_migrated) saveWf({limits_migrated:true});
+      if(window.__limitsMigrated||!emptyDb) window.__limitsMigrated=true;
+    }
   }
   for(const r of S.reservations||[]) if(r.card_guarantee) ensurePaymentFields(r);
   for(const r of S.reservations||[]){
