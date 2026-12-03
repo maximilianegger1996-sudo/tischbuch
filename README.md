@@ -70,18 +70,26 @@ Weitere Kanäle (ohne iframe): `quelle=google`, `quelle=facebook`, `quelle=insta
 - **Embed:** zusätzlich `&embed=1` (ohne Hero/Footer)
 - **Demo offline:** `?demo=1&betrieb=<slug>` (Beispieldaten im Browser)
 
-## E-Mail-Warteschlange (Smoke)
+## E-Mail-Bestätigung (Smoke)
 
-Die App **verschickt noch keine E-Mails**. Bestätigungen und Stornos werden nur in die Tabelle `mails` geschrieben und unter Personal → **E-Mails** angezeigt (`staff_queue_mail` beim Sync).
+Bestätigungen werden aus **Textvorlagen** (Einstellungen → Texte) gebaut, in den Postausgang geschrieben und per **SMTP/Resend-Stub** zugestellt (Demo: Status „Gesendet“; `fail@…` erzwingt Fehler).
 
-Kurztest je Haus:
+Kurztest (`?demo=1&betrieb=steinbock`):
 
-1. Personal anmelden, Haus wählen; unter Online-Buchung Bestätigung/Storno aktiv lassen.
-2. Gastbuchung mit gültiger E-Mail → Tab **E-Mails**: Eintrag „Bestätigung“.
-3. Storno → Eintrag „Storno“.
-4. Buchung ohne E-Mail → kein Eintrag.
+1. Personal → Einstellungen → Texte: Vorlage „Bestätigung“ prüfen; Absender/Provider wählbar.
+2. Neue Reservierung mit E-Mail → Nachrichten: Bestätigung „Gesendet“ (Demo).
+3. Storno → Storno-Mail; „Gast nicht erschienen“ ohne Storno-Mail.
+4. Online-Inbox → **Bestätigen** löst ggf. Bestätigungsmail aus.
 
-Echter SMTP-/Provider-Versand ist **nach** Go-Live (Queue bleibt die Quelle).
+**Live-Versand** braucht `RESEND_API_KEY` (oder SMTP) und erreichbares Supabase — siehe Projekt-Doc TR-21 (DNS).
+
+## No-Show / Kartengarantie (Stripe-Stub)
+
+Einstellungen → **Payment**: Kaution €, Hold, „No-Show belasten“, optional Stripe Publishable Key.
+
+1. Reservierung mit „Kreditkarte als Sicherheit“ → Hold (Stub PaymentIntent).
+2. **No-Show belasten** oder Storno-Grund „Gast nicht erschienen“ + Checkbox → Belastung + optional No-Show-Mail.
+3. Zahlungen-Liste + Journal zeigen Holds/Charges. Ohne Keys: reine Demo; mit Keys: weiterhin Stub bis Edge Function + TR-21.
 
 ## CI
 
