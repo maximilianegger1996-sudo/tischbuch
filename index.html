@@ -836,6 +836,44 @@ body:not(.guest):not(.hub) #v-dash .tot-row{border-bottom-color:var(--sa-line);c
 body:not(.guest):not(.hub) #v-dash .tot-row b{color:var(--accent)}
 body:not(.guest):not(.hub) #v-dash .tot-row em{color:var(--sa-muted)}
 body:not(.guest):not(.hub) #v-dash .tot-note{color:var(--sa-muted)}
+body:not(.guest):not(.hub) #v-dash .dash-vorschau{background:var(--sa-surface);border:0;border-radius:var(--sa-radius);box-shadow:var(--sa-shadow);padding:14px;margin-bottom:12px}
+body:not(.guest):not(.hub) #v-dash .vp-toolbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:12px}
+body:not(.guest):not(.hub) #v-dash .vp-seg{display:inline-flex;gap:0;border:1px solid var(--sa-line);border-radius:8px;overflow:hidden;background:var(--sa-surface-2)}
+body:not(.guest):not(.hub) #v-dash .vp-seg button{border:0;background:transparent;padding:7px 12px;font:inherit;font-size:13px;color:var(--sa-muted);cursor:pointer;min-height:34px}
+body:not(.guest):not(.hub) #v-dash .vp-seg button.on{background:#fff;color:var(--sa-ink);font-weight:650;box-shadow:inset 0 -2px 0 var(--accent)}
+body:not(.guest):not(.hub) #v-dash .vp-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--sa-muted);margin:8px 0}
+body:not(.guest):not(.hub) #v-dash .vp-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+body:not(.guest):not(.hub) #v-dash .vp-chart-wrap{overflow-x:auto;border:1px solid var(--sa-line);border-radius:8px;background:#fff;padding:8px 4px 4px}
+body:not(.guest):not(.hub) #v-dash .vp-chart-wrap svg{display:block;min-width:640px;width:100%;height:180px}
+body:not(.guest):not(.hub) #v-dash .vp-foot{margin-top:8px;font-size:12px;color:var(--sa-muted);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+body:not(.guest):not(.hub) #v-dash .vp-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:8px 0}
+body:not(.guest):not(.hub) #v-dash .vp-controls .f{margin:0;min-width:120px}
+body:not(.guest):not(.hub) .limits-tabs{display:flex;gap:0;border-bottom:1px solid var(--sa-line);margin:0 0 14px}
+body:not(.guest):not(.hub) .limits-tabs button{border:0;background:transparent;padding:10px 14px;font:inherit;font-size:13px;color:var(--sa-muted);cursor:pointer;border-bottom:2px solid transparent}
+body:not(.guest):not(.hub) .limits-tabs button.on{color:var(--sa-ink);font-weight:650;border-bottom-color:var(--accent)}
+body:not(.guest):not(.hub) .lim-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+body:not(.guest):not(.hub) .lim-grid-wrap{overflow:auto;border:1px solid var(--sa-line);border-radius:8px;background:#fff}
+body:not(.guest):not(.hub) .lim-grid{border-collapse:collapse;width:100%;min-width:520px;font-size:12px}
+body:not(.guest):not(.hub) .lim-grid th,body:not(.guest):not(.hub) .lim-grid td{border:1px solid var(--sa-line);padding:0;text-align:center;height:28px;min-width:56px}
+body:not(.guest):not(.hub) .lim-grid th{background:var(--sa-surface-2);color:var(--sa-muted);font-weight:600;position:sticky;top:0;z-index:1}
+body:not(.guest):not(.hub) .lim-grid th.time{left:0;z-index:2;min-width:52px}
+body:not(.guest):not(.hub) .lim-grid td.time{background:var(--sa-surface-2);color:var(--sa-muted);font-variant-numeric:tabular-nums;position:sticky;left:0;z-index:1;padding:0 6px;text-align:right}
+body:not(.guest):not(.hub) .lim-grid td.cell{cursor:pointer;user-select:none;font-variant-numeric:tabular-nums;font-size:11px;color:var(--sa-ink)}
+body:not(.guest):not(.hub) .lim-grid td.cell:hover{outline:2px solid color-mix(in srgb,var(--accent) 45%, transparent);outline-offset:-2px}
+body:not(.guest):not(.hub) .lim-grid td.cell.sel{background:color-mix(in srgb,var(--accent) 22%, #dbeafe)}
+body:not(.guest):not(.hub) .lim-grid td.cell.has{background:#f6f6f7}
+body:not(.guest):not(.hub) .lim-grid td.cell.has.sel{background:color-mix(in srgb,var(--accent) 28%, #dbeafe)}
+body:not(.guest):not(.hub) .serie-builder .wdays{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+body:not(.guest):not(.hub) .serie-builder .wdays label{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--sa-line);border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer;background:#fff}
+body:not(.guest):not(.hub) .serie-builder .wdays label.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%, #fff);font-weight:650}
+body:not(.guest):not(.hub) .serie-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:10px}
+body:not(.guest):not(.hub) .serie-cal .hd{font-size:11px;color:var(--sa-muted);text-align:center;padding:4px 0}
+body:not(.guest):not(.hub) .serie-cal button{border:1px solid var(--sa-line);background:#fff;border-radius:8px;min-height:36px;font:inherit;font-size:12px;cursor:pointer;color:var(--sa-ink)}
+body:not(.guest):not(.hub) .serie-cal button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink,#fff);font-weight:650}
+body:not(.guest):not(.hub) .serie-cal button:disabled{opacity:.35;cursor:default}
+body:not(.guest):not(.hub) .serie-count{margin-top:8px;font-size:13px;color:var(--sa-muted)}
+body:not(.guest):not(.hub) #b-save .serie-badge{display:inline-block;margin-left:6px;background:#fff;color:var(--accent);border-radius:999px;padding:0 7px;font-size:12px;font-weight:700;min-width:1.4em;text-align:center}
+
 body:not(.guest):not(.hub) section h3,body:not(.guest):not(.hub) aside h3{
   font-family:var(--sans);letter-spacing:0;text-transform:none;color:var(--sa-ink);font-size:13px;font-weight:650;
 }
@@ -1364,12 +1402,34 @@ body:not(.guest):not(.hub) .kpis{gap:8px}
       <p class="hint">Kontakt wird beim Speichern der Gästekartei zugeordnet. Unter Gäste können Sperren und Verlauf gepflegt werden.</p>
       </div>
       <div id="tab-serie" hidden>
-      <div id="d-series">
+      <div id="d-series" class="serie-builder">
         <div class="grid2">
-          <label class="f">Wiederholen<select id="f-repeat"><option value="none">Einmalig</option><option value="daily">Täglich</option><option value="weekly">Wöchentlich</option><option value="biweekly">Alle 2 Wochen</option></select></label>
-          <label class="f" id="l-until">Wiederholen bis<input type="date" id="f-until"></label>
+          <label class="f">Zeitraum von<input type="date" id="f-series-from"></label>
+          <label class="f">bis<input type="date" id="f-series-until"></label>
         </div>
-        <div class="hint" id="f-serieshint"></div>
+        <div class="wdays" id="f-series-dows" role="group" aria-label="Wochentage"></div>
+        <div class="grid2" style="align-items:end">
+          <label class="f">Intervall<select id="f-series-interval">
+            <option value="weekly">Jede Woche</option>
+            <option value="biweekly">Jede 2. Woche</option>
+            <option value="triweekly">Jede 3. Woche</option>
+            <option value="quadweekly">Jede 4. Woche</option>
+            <option value="nth1">1. im Monat</option>
+            <option value="nth2">2. im Monat</option>
+            <option value="nth3">3. im Monat</option>
+            <option value="nth4">4. im Monat</option>
+            <option value="nthlast">Letzter im Monat</option>
+            <option value="bimonthly">Jeden 2. Monat</option>
+            <option value="trimonthly">Jeden 3. Monat</option>
+            <option value="daily">Täglich</option>
+          </select></label>
+          <button type="button" data-act="seriesapply" title="Muster anwenden">✓ Muster anwenden</button>
+        </div>
+        <div class="serie-cal" id="f-series-cal" aria-label="Termine der Serie"></div>
+        <div class="serie-count" id="f-serieshint"></div>
+        <!-- legacy hooks kept for compatibility -->
+        <input type="hidden" id="f-repeat" value="none">
+        <input type="hidden" id="f-until" value="">
       </div>
       <div class="hint" id="f-seriesinfo" hidden></div>
       </div>
@@ -1471,6 +1531,34 @@ body:not(.guest):not(.hub) .kpis{gap:8px}
   <div class="db"><div id="c-text"></div></div>
   <div class="df"><button type="button" id="c-no">Abbrechen</button><button type="button" class="primary" id="c-yes">Ja</button></div>
 </dialog>
+<dialog id="limitdlg" aria-label="Limits setzen">
+  <div class="dh"><h2 id="lim-title">Alle Slots setzen</h2><button type="button" class="link" data-act="close" aria-label="Schließen">✕</button></div>
+  <div class="db">
+    <p class="hint" style="margin-top:0">0 bedeutet keine Begrenzung – die Regel wird für diesen Zeitraum übersprungen.</p>
+    <div class="grid2">
+      <label class="f">Limit (PAX eintreffend)<input type="number" id="lim-arrive" min="0" max="999" placeholder="0"></label>
+      <label class="f">Limit (PAX anwesend)<input type="number" id="lim-present" min="0" max="999" placeholder="0"></label>
+    </div>
+  </div>
+  <div class="df"><button type="button" data-act="close">Abbrechen</button><button type="button" class="primary" data-act="limitapply">Übernehmen</button></div>
+</dialog>
+<dialog id="specificdlg" aria-label="Spezifische Zeiten">
+  <div class="dh"><h2>Spezifische Zeiten</h2><button type="button" class="link" data-act="close" aria-label="Schließen">✕</button></div>
+  <div class="db">
+    <label class="f">Datum<input type="date" id="sp-date"></label>
+    <div id="sp-rows" style="display:grid;gap:8px;margin-top:10px"></div>
+    <button type="button" data-act="spaddrow" style="margin-top:8px">+ Zeile</button>
+  </div>
+  <div class="df"><button type="button" data-act="close">Abbrechen</button><button type="button" class="primary" data-act="spsave">Speichern</button></div>
+</dialog>
+<dialog id="serieschoicedlg" aria-label="Serienreservierung bearbeiten">
+  <div class="dh"><h2>Serienreservierung bearbeiten</h2><button type="button" class="link" data-act="serieschoice-cancel" aria-label="Schließen">✕</button></div>
+  <div class="db"><p id="sc-text" style="margin:0">Sollen die Änderungen nur für diesen Termin oder für alle Termine der Serie übernommen werden?</p></div>
+  <div class="df">
+    <button type="button" id="sc-one" data-act="serieschoice-one">Nur diesen Termin</button>
+    <button type="button" class="primary" id="sc-all" data-act="serieschoice-all">Alle Termine ändern</button>
+  </div>
+</dialog>
 <dialog id="designdlg">
   <div class="dh"><h2>Design</h2><button type="button" class="link" data-act="close" aria-label="Schließen" style="color:#fff">✕</button></div>
   <div class="db" id="design-body"></div>
@@ -1569,7 +1657,7 @@ const today=()=>iso(new Date());
 const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
-let S, ui={view:'plan',date:today(),filter:'all',planFilter:'all',floorRoom:'',firstScroll:true,statDays:30,floorTime:null,floorTimeEnd:null,floorMode:'einfach',floorEdit:false,floorZoom:null,floorPan:{x:0,y:0},floorFs:false,menuOpen:false,payQ:'',tabliniMat:'holz',helpQ:'',helpArt:null,notesTab:'day',mailTab:'mail',setupCat:'restaurant',setupQ:'',resTab:'belegung',listSort:'time',resDlgTab:'res',msgChan:'mail',sperreFrom:'',sperreTo:'',tplEdit:'',selTable:'',printTab:'liste',printProfile:'default',printOrient:'landscape',printFlagsColor:false,printPerTable:false,printAltTables:false,printSel:null,_hashNav:false}; let deferredPrompt=null; let tableCardCtx=null;
+let S, ui={view:'plan',date:today(),filter:'all',planFilter:'all',floorRoom:'',firstScroll:true,statDays:30,floorTime:null,floorTimeEnd:null,floorMode:'einfach',floorEdit:false,floorZoom:null,floorPan:{x:0,y:0},floorFs:false,menuOpen:false,payQ:'',tabliniMat:'holz',helpQ:'',helpArt:null,notesTab:'day',mailTab:'mail',setupCat:'restaurant',setupQ:'',resTab:'belegung',listSort:'time',resDlgTab:'res',msgChan:'mail',sperreFrom:'',sperreTo:'',tplEdit:'',selTable:'',printTab:'liste',printProfile:'default',printOrient:'landscape',printFlagsColor:false,printPerTable:false,printAltTables:false,printSel:null,_hashNav:false,dashPrevMode:'tag',dashPrevMetric:'status',dashPrevDate:'',dashRangeFrom:'',dashRangeTo:'',dashZeitraumTab:'herkunft',limitsTab:'regular',limitsAllSlots:false,limitsSel:{},seriesDates:[],seriesDows:[],seriesInterval:'weekly',seriesEditScope:null}; let deferredPrompt=null; let tableCardCtx=null;
 /* Hash routes so drawer destinations are real pages (not ephemeral UI state). */
 const VIEW_TO_HASH={dash:'dashboard',plan:'reservierungen',list:'liste',floor:'tischplan',cal:'kalender',guests:'kontakte',notes:'notizen',payment:'payment',tablini:'tablini',mails:'nachrichten',setup:'einstellungen',online:'online',help:'hilfe',stats:'statistik'};
 const HASH_TO_VIEW={dashboard:'dash',dash:'dash',reservierungen:'plan',reservations:'plan',plan:'plan',belegungsplan:'plan',liste:'list',list:'list',tischplan:'floor',floor:'floor',grundriss:'floor',kalender:'cal',cal:'cal',kontakte:'guests',guests:'guests',contacts:'guests',notizen:'notes',notes:'notes',payment:'payment',zahlungen:'payment',tablini:'tablini',aufsteller:'tablini',nachrichten:'mails',mails:'mails',emails:'mails',einstellungen:'setup',setup:'setup',settings:'setup',online:'online',hilfe:'help',help:'help',statistik:'stats',stats:'stats',keine:'plan'};
@@ -1949,7 +2037,7 @@ async function ensureVenueBodyFonts(){
 }
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{ if(curBrand) applyBrand(curBrand.b,curBrand.name,curBrand.slug); });
 const onlineDefaults=()=>({name:VENUE_META.name,public_url:'',max_pax:8,lead_minutes:60,slot_step:30,days_ahead:60,cancel_hours:2,
-  limit_per_hour:0,open_from:'',times:[{id:'zt1',name:'Mittag',from:'11:30',to:'14:00',days:[1,2,3,4,5,6,7]},{id:'zt2',name:'Abend',from:'17:30',to:'21:00',days:[1,2,3,4,5,6,7]}]});
+  limit_per_hour:0,open_from:'',lock_from:'',week_limits:{},specific_limits:[],times:[{id:'zt1',name:'Mittag',from:'11:30',to:'14:00',days:[1,2,3,4,5,6,7]},{id:'zt2',name:'Abend',from:'17:30',to:'21:00',days:[1,2,3,4,5,6,7]}]});
 /* ---------- E-Mails: Textvorlagen → Postausgang → SMTP/Resend-Stub ---------- */
 const mailDefaults=()=>({confirm:true,cancel:true,signature:'Herzliche Grüße\nIhr Team'});
 const smtpDefaults=()=>({provider:'stub',from_email:'reservierung@example.com',from_name:'',resend_key:'',smtp_host:'',smtp_port:'587',smtp_user:'',note:'Demo: Versand wird lokal als gesendet markiert. Live braucht RESEND_API_KEY oder SMTP + erreichbares Supabase.'});
@@ -2193,7 +2281,7 @@ function seed(){
   return d;
 }
 function load(){
-  try{const raw=localStorage.getItem(KEY); if(raw){const d=JSON.parse(raw); if(d&&d.v===1){d.online??=onlineDefaults(); d.online.cancel_hours??=2; d.online.public_url??=''; if(d.online.name==='Restaurant Beispiel') d.online.name='LÜ – Burger & Grill'; d.mails??=[]; d.mailcfg??=mailDefaults(); d.locks??=[]; d.notes??=[]; d.series_notes??=[]; d.combos??=[]; d.paycfg??={min_people:6,enabled:true,deposit_eur:50,charge_on_noshow:true,hold_enabled:true,stripe_pk:'',stripe_mode:'stub'}; d.smtpcfg??={...smtpDefaults()}; d.payments??=[]; d.tablini??=[]; d.events??=[]; d.templates??=[]; d.online.limit_per_hour??=0; d.online.open_from??=''; d.online.times.forEach((t,i)=>{t.days??=[1,2,3,4,5,6,7]; t.id??='zt'+i;}); addCodes(d); if(!d.contacts){d.contacts=[]; for(const r of d.reservations) ensureContact(r,d);} for(const m of d.mails){m.delivery??= 'queued'; m.channel??='mail';} return d;}}}catch(e){}
+  try{const raw=localStorage.getItem(KEY); if(raw){const d=JSON.parse(raw); if(d&&d.v===1){d.online??=onlineDefaults(); d.online.cancel_hours??=2; d.online.public_url??=''; if(d.online.name==='Restaurant Beispiel') d.online.name='LÜ – Burger & Grill'; d.mails??=[]; d.mailcfg??=mailDefaults(); d.locks??=[]; d.notes??=[]; d.series_notes??=[]; d.combos??=[]; d.paycfg??={min_people:6,enabled:true,deposit_eur:50,charge_on_noshow:true,hold_enabled:true,stripe_pk:'',stripe_mode:'stub'}; d.smtpcfg??={...smtpDefaults()}; d.payments??=[]; d.tablini??=[]; d.events??=[]; d.templates??=[]; d.online.limit_per_hour??=0; d.online.open_from??=''; d.online.lock_from??= ''; d.online.week_limits??= {}; d.online.specific_limits??= []; d.online.times.forEach((t,i)=>{t.days??=[1,2,3,4,5,6,7]; t.id??='zt'+i;}); addCodes(d); if(!d.contacts){d.contacts=[]; for(const r of d.reservations) ensureContact(r,d);} for(const m of d.mails){m.delivery??= 'queued'; m.channel??='mail';} return d;}}}catch(e){}
   return seed();
 }
 function save(){
@@ -2335,6 +2423,7 @@ function setResDlgTab(tab){
     const pane=$('#tab-'+t); if(pane) pane.hidden=ui.resDlgTab!==t;
   }
   document.querySelectorAll('#d-tabs [data-act=restab]').forEach(b=>b.classList.toggle('on',b.dataset.v===ui.resDlgTab));
+  if(ui.resDlgTab==='serie') seriesHint();
 }
 function syncModeChips(){
   const a=$('#chip-anfrage'), f=$('#chip-fix');
@@ -2563,18 +2652,18 @@ const HELP_CATS=[
     {id:'support-mail',t:'Support kontaktieren'},{id:'support-remote',t:'Remote Support'}]},
 ];
 const HELP_BODY={
-  'dash-overview':'Das Dashboard zeigt Auslastung (Plätze/Tische), Gäste gesamt / anstehend / gegangen, Storno- und Wartelisten-Chips sowie den Gäste-Mix (Walk-In, Online, Lokal). Vergleichswerte beziehen sich auf denselben Wochentag im Vorjahr.',
+  'dash-overview':'Dashboard Heute: Auslastung, Mix, Chips. Vorschau: Tag/Zeitraum mit Status (15-Min-Chart Ausstehend/Gekommen/Zu spät), Herkunft und Reservierungen — wie Tablex, Shopify-Admin-Look.',
   'res-new':'Über „+ Reservierung“ oder Klick in den Tagesplan/Grundriss. Pflicht: Name, Datum, Zeit, Personen. Tisch optional — ohne Tisch landet der Eintrag auf der Warteliste.',
   'res-fields':'Name, Telefon, E-Mail, Datum, Von/Bis, Personen, Kindersitze, Kennzeichen, Tische, Bemerkung, Serie, Kartengarantie-Checkbox. Verlauf im Dialog unter „Verlauf“.',
   'res-dialog':'Status setzen (erwartet / anwesend / gegangen), Storno mit Grund, Auto-Zuweisen, Kombi speichern, Tische trennen.',
-  'res-series':'Wiederholen: täglich / wöchentlich / alle 2 Wochen bis Enddatum. Serien-Storno kann alle Termine betreffen.',
+  'res-series':'Serie-Tab: Zeitraum, Wochentage, Intervall, Kalender. Speichern bei bestehenden Serien fragt „Nur diesen Termin“ oder „Alle Termine ändern“. Serien-Storno kann alle Termine betreffen.',
   'res-walkin':'Walk-in platziert Gäste sofort (Status anwesend). Optional Name, Dauer, Bemerkung; ohne freien Tisch → Warteliste.',
   'list-filter':'Liste und Tagesplan: Alle · Erwartet · Anwesend · Ohne Tisch. Globale Suche im Header springt zur Liste.',
   'floor-overview':'Grundriss wie Tablex 2D. Raum-Chips, Zoom/Pan, Zeitregler. Pucks bei belegten Tischen.',
   'floor-assign':'Klick auf freien Tisch öffnet neue Reservierung mit diesem Tisch; belegter Tisch öffnet die bestehende.',
   'floor-design':'Design-Button im Grundriss: Raumnamen, Mehrtisch-Badge, Nummer über dem Tisch, Sitzpunkte, Tablini-Status (visuell), Statusfarbe, Stühle, Low-End-Modus.',
   'online-times':'Unter Online-Buchung: Zeitslots je Wochentag, Standarddauer, Öffnung ab Datum.',
-  'online-limits':'Limit pro Stunde und Online-Sperren (ganztägig oder Zeitfenster) steuern die Verfügbarkeit.',
+  'online-limits':'Limits: Wochen-Heatmap (Eintreffend/Anwesend je Slot), Reservierungssperre ab Uhrzeit, Spezifische Zeiten. Online-Sperren weiterhin über Header Sperre.',
   'online-social':'Fertige Links mit quelle=instagram|facebook|google unter Online-Buchung — Website-Einbau bleibt manuell.',
   'online-embed':'iframe-Snippets pro Haus im README. Kein Cutover der öffentlichen Tablex-Website ohne ausdrückliche Freigabe.',
   'setup-rooms':'Räume & Tische: Kapazitäten, Außen-Flag, feste Kombinationen, Kennzeichen.',
@@ -2863,17 +2952,163 @@ function dashStats(date){
     walk:sum(walk),online:sum(online),lokal:sum(lokal),seats,tables,usedSeats:Math.min(usedSeats,seats),usedTables,
     resCount:rs.length};
 }
+function dashPrevSlots(date){
+  const rs=dayRes(date).filter(r=>r.type==='reservation');
+  const slots=[];
+  for(let m=12*60;m<=23*60+45;m+=15) slots.push({m,t:m2t(m),pending:0,arrived:0,late:0,walk:0,online:0,lokal:0,count:0});
+  const idx=m=>Math.max(0,Math.min(slots.length-1,Math.floor((m-12*60)/15)));
+  for(const r of rs){
+    const i=idx(t2m(r.start_time));
+    const n=r.num_people||0;
+    slots[i].count++;
+    const st=stateOf(r);
+    if(st==='late') slots[i].late+=n;
+    else if(r.status_guest==='arrived'||r.status_guest==='done') slots[i].arrived+=n;
+    else slots[i].pending+=n;
+    if(r.is_walkin) slots[i].walk+=n;
+    else if(r.is_online_reservation) slots[i].online+=n;
+    else slots[i].lokal+=n;
+  }
+  return slots;
+}
+function vpStatusChart(slots){
+  const W=720,H=160,L=28,R=8,T=10,B=22;
+  const max=Math.max(...slots.map(s=>s.pending+s.arrived+s.late),1);
+  const band=(W-L-R)/slots.length, bw=Math.max(1,band-1);
+  let g='';
+  for(let v=0;v<=max;v+=Math.max(1,Math.ceil(max/3))){
+    const y=T+(H-T-B)*(1-v/max);
+    g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="#e3e3e3"/><text x="${L-4}" y="${y+3}" text-anchor="end" fill="#8c9196" font-size="9">${v}</text>`;
+  }
+  slots.forEach((s,i)=>{
+    const x=L+band*i+(band-bw)/2, base=T+H-T-B;
+    let y=base;
+    const stack=[['#2ecc71',s.pending],['#9aa0a6',s.arrived],['#e67e22',s.late]];
+    for(const [col,val] of stack){
+      if(!val) continue;
+      const h=val/max*(H-T-B);
+      y-=h; g+=`<rect x="${x}" y="${y}" width="${bw}" height="${h}" fill="${col}"/>`;
+    }
+    if(i%4===0) g+=`<text x="${x+bw/2}" y="${H-4}" text-anchor="middle" fill="#8c9196" font-size="9">${s.t}</text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Status Vorschau">${g}</svg>`;
+}
+function vpHerkunftChart(slots){
+  const active=slots.filter(s=>s.walk+s.online+s.lokal>0);
+  const data=active.length?active:slots.filter((_,i)=>i%4===0).slice(0,8);
+  const W=720,H=160,L=28,R=8,T=10,B=22;
+  const max=Math.max(...data.map(s=>s.walk+s.online+s.lokal),1);
+  const band=(W-L-R)/Math.max(data.length,1), bw=Math.min(28,Math.max(4,band-6));
+  let g='';
+  data.forEach((s,i)=>{
+    const x=L+band*i+(band-bw)/2, base=T+H-T-B;
+    let y=base;
+    for(const [col,val] of [['#9aa0a6',s.walk],['#4f8cff',s.online],['#2ecc71',s.lokal]]){
+      if(!val) continue; const h=val/max*(H-T-B); y-=h; g+=`<rect x="${x}" y="${y}" width="${bw}" height="${h}" fill="${col}"/>`;
+    }
+    g+=`<text x="${x+bw/2}" y="${H-4}" text-anchor="middle" fill="#8c9196" font-size="10">${s.t}</text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Herkunft Vorschau">${g}</svg>`;
+}
+function vpResChart(slots){
+  const active=slots.filter(s=>s.count>0);
+  const data=active.length?active:[{t:'—',count:0}];
+  const W=720,H=160,L=28,R=8,T=10,B=22;
+  const max=Math.max(...data.map(s=>s.count),1);
+  const band=(W-L-R)/data.length, bw=Math.min(28,Math.max(4,band-6));
+  let g='';
+  data.forEach((s,i)=>{
+    const x=L+band*i+(band-bw)/2, h=s.count/max*(H-T-B), y=T+H-T-B-h;
+    g+=`<rect x="${x}" y="${y}" width="${bw}" height="${h}" fill="var(--accent,#2c6ecb)"/><text x="${x+bw/2}" y="${H-4}" text-anchor="middle" fill="#8c9196" font-size="10">${s.t}</text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Reservierungen Vorschau">${g}</svg>`;
+}
+function dashZeitraumStats(from,to){
+  const all=S.reservations.filter(r=>r.date>=from&&r.date<=to&&r.type!=='waiting_list');
+  const real=all.filter(r=>r.type==='reservation');
+  const sum=a=>a.reduce((n,r)=>n+r.num_people,0);
+  const walk=sum(real.filter(r=>r.is_walkin)), online=sum(real.filter(r=>r.is_online_reservation&&!r.is_walkin)), lokal=sum(real.filter(r=>!r.is_walkin&&!r.is_online_reservation));
+  const canc=all.filter(r=>r.type==='canceled').length;
+  const noshow=all.filter(r=>r.type==='canceled'&&r.cancel_reason==='guest_did_not_arrive').length;
+  const days=Math.max(1,Math.round((new Date(to+'T12:00:00')-new Date(from+'T12:00:00'))/86400000)+1);
+  const WD=['Mo','Di','Mi','Do','Fr','Sa','So'], wi=d=>(new Date(d+'T12:00:00').getDay()+6)%7;
+  const byWd=Array(7).fill(0); real.forEach(r=>byWd[wi(r.date)]+=r.num_people);
+  const G=[['1–2',1,2],['3–4',3,4],['5–6',5,6],['7+',7,99]];
+  const sizes=G.map(([l,a,b])=>({l,v:real.filter(r=>r.num_people>=a&&r.num_people<=b).length}));
+  const hours={}; real.forEach(r=>{const h=r.start_time.slice(0,2); hours[h]=(hours[h]||0)+r.num_people;});
+  const peak=Object.entries(hours).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([h,v])=>({l:h+':00',v}));
+  return {real,guests:sum(real),walk,online,lokal,canc,noshow,days,byWd,sizes,peak,resCount:real.length};
+}
 function renderDashboard(){
   const d=new Date(ui.date+'T12:00:00');
   const isToday=ui.date===today();
   const st=dashStats(ui.date);
-  const prevDate=addDays(ui.date,-365);
+  const prevDate=addDays(ui.date,-7);
   const prev=dashStats(prevDate);
   const pct=(a,b)=>b?Math.round(a/b*100):0;
   const seatPct=pct(st.usedSeats,st.seats), tabPct=pct(st.usedTables,st.tables);
   const mixTotal=st.walk+st.online+st.lokal||1;
   const w1=Math.round(st.walk/mixTotal*100), w2=w1+Math.round(st.online/mixTotal*100);
   const chip=(n,label,on)=>`<div class="dash-chip${on?' on':''}">${n} ${label}</div>`;
+  const mode=ui.dashPrevMode||'tag', metric=ui.dashPrevMetric||'status';
+  const prevDateVal=ui.dashPrevDate||ui.date;
+  const slots=dashPrevSlots(mode==='tag'?(metric==='herkunft'?prevDateVal:ui.date):ui.date);
+  const totalGuests=slots.reduce((n,s)=>n+s.pending+s.arrived+s.late,0);
+  let chart='', legend='', controls='';
+  if(mode==='tag'){
+    if(metric==='status'){
+      chart=vpStatusChart(slots);
+      legend=`<div class="vp-legend"><span><i style="background:#2ecc71"></i>Ausstehend</span><span><i style="background:#9aa0a6"></i>Gekommen</span><span><i style="background:#e67e22"></i>Zu spät</span></div>`;
+    }else if(metric==='herkunft'){
+      chart=vpHerkunftChart(slots);
+      legend=`<div class="vp-legend"><span><i style="background:#9aa0a6"></i>Walk-In</span><span><i style="background:#4f8cff"></i>Online</span><span><i style="background:#2ecc71"></i>Lokal</span></div>`;
+      controls=`<div class="vp-controls">
+        <label class="f">Tag<input type="date" id="vp-date" value="${esc(prevDateVal)}"></label>
+        <div><small style="display:block;margin-bottom:4px;color:var(--sa-muted)">Schnellauswahl</small>
+        <div class="vp-seg" role="group" aria-label="Schnellauswahl">
+          <button type="button" data-act="vpquick" data-v="0">Heute</button>
+          <button type="button" data-act="vpquick" data-v="1">Morgen</button>
+          <button type="button" data-act="vpquick" data-v="2">Übermorgen</button>
+        </div></div>
+        <div><small style="display:block;margin-bottom:4px;color:var(--sa-muted)">Vergleichen</small>
+        <div class="vp-seg" role="group" aria-label="Vergleichen">
+          <button type="button" data-act="vpcompare" data-v="7">Vorwoche</button>
+          <button type="button" data-act="vpcompare" data-v="30">Vormonat</button>
+          <button type="button" data-act="vpcompare" data-v="365">Vorjahr</button>
+        </div></div>
+      </div>`;
+    }else{
+      chart=vpResChart(slots);
+      legend=`<div class="vp-legend"><span><i style="background:var(--accent)"></i>Reservierungen</span></div>`;
+    }
+  }else{
+    const from=ui.dashRangeFrom||ui.date, to=ui.dashRangeTo||addDays(ui.date,30);
+    const zs=dashZeitraumStats(from,to);
+    const ztab=ui.dashZeitraumTab||'herkunft';
+    controls=`<div class="vp-controls">
+      <label class="f">Von<input type="date" id="vp-from" value="${esc(from)}"></label>
+      <label class="f">Bis<input type="date" id="vp-to" value="${esc(to)}"></label>
+      <div class="vp-seg">${[['herkunft','Herkunft'],['wochentage','Wochentage'],['storno','Stornierungen'],['noshow','No-Shows'],['size','Gruppengröße'],['peak','Peak-Zeiten'],['mix','Verteilung']].map(([v,l])=>`<button type="button" data-act="vpztab" data-v="${v}" class="${ztab===v?'on':''}">${l}</button>`).join('')}</div>
+    </div>`;
+    if(ztab==='herkunft'||ztab==='mix'){
+      const rows=[{l:'Walk-In',v:zs.walk,c:'#9aa0a6'},{l:'Online',v:zs.online,c:'#4f8cff'},{l:'Lokal',v:zs.lokal,c:'#2ecc71'}];
+      const max=Math.max(...rows.map(r=>r.v),1);
+      chart=`<div style="display:grid;gap:8px;padding:8px">${rows.map(r=>`<div class="hrow"><span>${r.l}</span><span class="ht"><i style="width:${r.v/max*100}%;background:${r.c}"></i></span><span class="hv">${r.v}</span></div>`).join('')}</div>`;
+      legend=`<div class="vp-legend"><span>${zs.resCount} Reservierungen · ${zs.days} Tage · ${fmt(Math.round(zs.guests/zs.days*10)/10)} Ø/Tag</span></div>`;
+    }else if(ztab==='wochentage'){
+      const data=LIM_WD.map((l,i)=>({l,v:zs.byWd[i]}));
+      chart=vbar('','Gäste nach Wochentag',data,{unit:'Gäste'}).replace(/^<div class="chart">/, '<div class="chart" style="box-shadow:none;border:0;padding:0">');
+    }else if(ztab==='storno'){
+      chart=`<div class="kpis" style="padding:8px"><div class="kpi"><b>${zs.canc}</b><span>Stornierungen</span></div><div class="kpi"><b>${pct(zs.canc,zs.resCount+zs.canc)}</b><span>Quote</span></div></div>`;
+    }else if(ztab==='noshow'){
+      chart=`<div class="kpis" style="padding:8px"><div class="kpi"><b>${zs.noshow}</b><span>No-Shows</span></div><div class="kpi"><b>${pct(zs.noshow,zs.resCount+zs.canc)}</b><span>Quote</span></div></div>`;
+    }else if(ztab==='size'){
+      chart=vbar('','Reservierungen nach Gruppengröße',zs.sizes,{unit:'Reservierungen'}).replace(/^<div class="chart">/, '<div class="chart" style="box-shadow:none;border:0;padding:0">');
+    }else if(ztab==='peak'){
+      chart=vbar('','Stoßzeiten (Beginn)',zs.peak.length?zs.peak:[{l:'—',v:0}],{unit:'Gäste'}).replace(/^<div class="chart">/, '<div class="chart" style="box-shadow:none;border:0;padding:0">');
+    }
+  }
+  const delta=(a,b)=>{ if(!b) return ''; const p=Math.round((a-b)/b*100); return p===0?'':`<small style="color:${p<0?'#b98900':'#008060'}">${p<0?'▼':'▲'} ${Math.abs(p)}%</small>`; };
   $('#v-dash').innerHTML=`<h2 class="dash-title">${isToday?'Heute':esc(d.toLocaleDateString('de-AT',{weekday:'long'}))}</h2>
     <p class="dash-sub">${esc(d.toLocaleDateString('de-AT',{weekday:'long',day:'numeric',month:'long'}))}</p>
     <div class="dash-cap">
@@ -2903,11 +3138,32 @@ function renderDashboard(){
       </div>
     </div>
     <div class="dash-totals">
-      <div class="tot-row"><span>Gäste</span><b>${st.guests}</b><em>${prev.guests}</em></div>
-      <div class="tot-row"><span>Reservierungen</span><b>${st.resCount}</b><em>${prev.resCount}</em></div>
+      <div class="tot-row"><span>Gäste</span><b>${st.guests} ${delta(st.guests,prev.guests)}</b><em>${prev.guests}</em></div>
+      <div class="tot-row"><span>Reservierungen</span><b>${st.resCount} ${delta(st.resCount,prev.resCount)}</b><em>${prev.resCount}</em></div>
       <div class="tot-row"><span>Storniert</span><b>${st.canceled}</b><em>${prev.canceled}</em></div>
-      <p class="tot-note">Heute vs Vorjahr (${esc(shortDate(prevDate))})</p>
+      <p class="tot-note">Heute vs Vorwoche (${esc(shortDate(prevDate))})</p>
+    </div>
+    <div class="dash-vorschau">
+      <div class="vp-toolbar">
+        <div class="vp-seg" role="group" aria-label="Vorschau Zeitraum">
+          <button type="button" data-act="vpmode" data-v="tag" class="${mode==='tag'?'on':''}">Tag</button>
+          <button type="button" data-act="vpmode" data-v="zeitraum" class="${mode==='zeitraum'?'on':''}">Zeitraum</button>
+        </div>
+        ${mode==='tag'?`<div class="vp-seg" role="group" aria-label="Vorschau Metrik">
+          <button type="button" data-act="vpmetric" data-v="status" class="${metric==='status'?'on':''}">Status</button>
+          <button type="button" data-act="vpmetric" data-v="herkunft" class="${metric==='herkunft'?'on':''}">Herkunft</button>
+          <button type="button" data-act="vpmetric" data-v="reservierungen" class="${metric==='reservierungen'?'on':''}">Reservierungen</button>
+        </div>`:''}
+      </div>
+      <h3 style="margin:0 0 8px;font-family:var(--sans);text-transform:none;letter-spacing:0;font-size:15px">Vorschau</h3>
+      ${controls}${legend}
+      <div class="vp-chart-wrap">${chart||'<div class="empty">Keine Daten.</div>'}</div>
+      <div class="vp-foot">${mode==='tag'?`<span><b>${totalGuests}</b> Gesamt</span>`:''}</div>
     </div>`;
+  const vd=$('#vp-date'); if(vd) vd.onchange=()=>{ui.dashPrevDate=vd.value||ui.date; renderDashboard();};
+  const vf=$('#vp-from'), vt=$('#vp-to');
+  if(vf) vf.onchange=()=>{ui.dashRangeFrom=vf.value||ui.date; renderDashboard();};
+  if(vt) vt.onchange=()=>{ui.dashRangeTo=vt.value||addDays(ui.date,30); renderDashboard();};
 }
 function openDesign(){
   floorDesign=loadFloorDesign();
@@ -3772,6 +4028,143 @@ function renderFloors(){
   }).join('');
 }
 
+
+/* ---------- Limits matrix (Tablex parity, Shopify Admin shell) ---------- */
+const LIM_WD=['Mo','Di','Mi','Do','Fr','Sa','So'];
+const limKey=(dow,tm)=>`${dow}|${tm}`;
+function ensureLimits(){
+  const o=S.online||(S.online=onlineDefaults());
+  o.week_limits=o.week_limits&&typeof o.week_limits==='object'?o.week_limits:{};
+  o.specific_limits=Array.isArray(o.specific_limits)?o.specific_limits:[];
+  o.lock_from=o.lock_from||'';
+  return o;
+}
+function limHours(all){
+  const out=[];
+  if(all){ for(let m=12*60;m<=23*60+45;m+=15) out.push(m2t(m)); }
+  else{ for(let h=12;h<=23;h++) out.push(pad(h)+':00'); }
+  return out;
+}
+function limCell(dow,tm){
+  const o=ensureLimits();
+  return o.week_limits[limKey(dow,tm)]||null;
+}
+function limSetCells(keys,arrive,present){
+  const o=ensureLimits();
+  const a=Math.max(0,parseInt(arrive,10)||0), p=Math.max(0,parseInt(present,10)||0);
+  for(const k of keys){
+    if(!a&&!p) delete o.week_limits[k];
+    else o.week_limits[k]={arrive:a,present:p};
+  }
+}
+function limSelectedKeys(){ return Object.keys(ui.limitsSel||{}).filter(k=>ui.limitsSel[k]); }
+function limSlotOk(date,startMin,pax){
+  const o=ensureLimits();
+  /* Reservierungssperre ab Uhrzeit for today */
+  if(date===today()&&o.lock_from){
+    if(startMin>=t2m(o.lock_from)) return false;
+  }
+  /* Specific limits override week matrix for that date/time */
+  const specs=(o.specific_limits||[]).filter(s=>s.date===date);
+  for(const sp of specs){
+    for(const row of (sp.rows||[])){
+      const a=t2m(row.from), b=t2m(row.to);
+      if(startMin>=a&&startMin<b){
+        const arrive=row.arrive||0, present=row.present||0;
+        if(arrive){
+          const used=S.reservations.filter(r=>r.type==='reservation'&&r.date===date&&t2m(r.start_time)>=a&&t2m(r.start_time)<b).reduce((n,r)=>n+r.num_people,0);
+          if(used+pax>arrive) return false;
+        }
+        if(present){
+          const used=S.reservations.filter(r=>r.type==='reservation'&&r.date===date&&t2m(r.start_time)<=startMin&&t2m(r.end_time)>startMin).reduce((n,r)=>n+r.num_people,0);
+          if(used+pax>present) return false;
+        }
+        return true; /* specific rule applied */
+      }
+    }
+  }
+  const wd=((new Date(date+'T12:00:00').getDay()+6)%7)+1;
+  /* Prefer exact 15-min key, else hour bucket */
+  const tmExact=m2t(startMin), tmHour=pad(Math.floor(startMin/60))+':00';
+  const cell=limCell(wd,tmExact)||limCell(wd,tmHour);
+  if(cell){
+    if(cell.arrive){
+      const bucketStart=cell===limCell(wd,tmExact)?startMin:Math.floor(startMin/60)*60;
+      const bucketEnd=cell===limCell(wd,tmExact)?startMin+15:bucketStart+60;
+      const used=S.reservations.filter(r=>r.type==='reservation'&&r.date===date&&t2m(r.start_time)>=bucketStart&&t2m(r.start_time)<bucketEnd).reduce((n,r)=>n+r.num_people,0);
+      if(used+pax>cell.arrive) return false;
+    }
+    if(cell.present){
+      const used=S.reservations.filter(r=>r.type==='reservation'&&r.date===date&&t2m(r.start_time)<=startMin&&t2m(r.end_time)>startMin).reduce((n,r)=>n+r.num_people,0);
+      if(used+pax>cell.present) return false;
+    }
+    return true;
+  }
+  /* Fallback: legacy limit_per_hour */
+  const lim=o.limit_per_hour||0;
+  if(lim){
+    const h=Math.floor(startMin/60);
+    const used=S.reservations.filter(r=>r.type==='reservation'&&r.date===date&&Math.floor(t2m(r.start_time)/60)===h).reduce((n,r)=>n+r.num_people,0);
+    if(used+pax>lim) return false;
+  }
+  return true;
+}
+function spRowHtml(row={}){
+  return `<div class="sp-row grid2" style="grid-template-columns:1fr 1fr 1fr 1fr auto;gap:6px;align-items:end">
+    <label class="f">Start<input type="time" step="900" data-f="from" value="${esc(row.from||'')}"></label>
+    <label class="f">Ende<input type="time" step="900" data-f="to" value="${esc(row.to||'')}"></label>
+    <label class="f">Eintreffend<input type="number" min="0" data-f="arrive" value="${row.arrive??''}"></label>
+    <label class="f">Anwesend<input type="number" min="0" data-f="present" value="${row.present??''}"></label>
+    <button type="button" class="link danger" data-act="spremoverow" title="Zeile entfernen">✕</button>
+  </div>`;
+}
+function setupLimitsPanel(){
+  ensureLimits();
+  const o=S.online, tab=ui.limitsTab||'regular', all=!!ui.limitsAllSlots;
+  const hours=limHours(all);
+  const selN=limSelectedKeys().length;
+  const lockOpts=[''].concat([...Array(11)].map((_,i)=>pad(12+i)+':00'));
+  if(tab==='specific'){
+    const list=(o.specific_limits||[]).slice().sort((a,b)=>a.date.localeCompare(b.date));
+    return `<div class="limits-tabs" role="tablist">
+      <button type="button" data-act="limitstab" data-v="regular">Regelmäßige Limits</button>
+      <button type="button" data-act="limitstab" data-v="specific" class="on">Spezifische Zeiten</button>
+    </div>
+    <p class="txbanner">Spezifische Zeiten überschreiben die Wochen-Limits für den gewählten Tag und Zeitraum. 0 = keine Begrenzung.</p>
+    <button type="button" class="primary btn-touch" data-act="spnew">Neue Sperrzeit</button>
+    <div style="margin-top:12px">${list.length?list.map(sp=>`<div class="lock"><span><b>${esc(longDate(sp.date))}</b> · ${(sp.rows||[]).map(r=>`${r.from}–${r.to} (${r.arrive||0}/${r.present||0})`).join(', ')||'—'}</span>
+      <span style="display:flex;gap:6px"><button type="button" class="link" data-act="spedit" data-id="${sp.id}">Bearbeiten</button><button type="button" class="link danger" data-act="spdel" data-id="${sp.id}">✕</button></span></div>`).join(''):'<div class="empty">Keine spezifischen Sperrzeiten definiert.</div>'}</div>`;
+  }
+  const cells=hours.map(tm=>`<tr><td class="time">${tm}</td>${[1,2,3,4,5,6,7].map(dow=>{
+    const k=limKey(dow,tm), cell=limCell(dow,tm), on=!!(ui.limitsSel||{})[k];
+    const label=cell?`${cell.arrive||0} / ${cell.present||0}`:'';
+    return `<td class="cell${cell?' has':''}${on?' sel':''}" data-act="limcell" data-k="${k}" title="${LIM_WD[dow-1]} ${tm}">${label}</td>`;
+  }).join('')}</tr>`).join('');
+  return `<div class="limits-tabs" role="tablist">
+      <button type="button" data-act="limitstab" data-v="regular" class="on">Regelmäßige Limits</button>
+      <button type="button" data-act="limitstab" data-v="specific">Spezifische Zeiten</button>
+    </div>
+    <div class="setup-sec">
+      <div class="srow"><span class="lab">Reservierungssperre / ab Uhrzeit</span>
+        <select id="lim-lock" aria-label="Reservierungssperre">
+          ${lockOpts.map(v=>`<option value="${v}"${(o.lock_from||'')===v?' selected':''}>${v?v:'deaktiviert'}</option>`).join('')}
+        </select>
+        <button type="button" class="primary btn-touch" data-act="limlocksave" title="Sperre speichern">💾</button>
+      </div>
+      <p class="hint">Ab dieser Uhrzeit keine neuen Online-Reservierungen mehr für heute. „deaktiviert“ = ganztägig möglich.</p>
+    </div>
+    <div class="setup-sec"><h3>Wochen-Übersicht</h3>
+      <div class="lim-toolbar">
+        <button type="button" class="primary btn-touch" data-act="limall">Alle Slots setzen</button>
+        <button type="button" class="btn-touch" data-act="limedit" ${selN?'':'disabled'}>Ausgewählte Slots bearbeiten (${selN})</button>
+        <label style="font-size:13px;display:flex;gap:6px;align-items:center;margin-left:auto"><input type="checkbox" id="lim-allslots"${all?' checked':''}> Alle Zeit-Slots anzeigen</label>
+      </div>
+      <div class="lim-grid-wrap"><table class="lim-grid"><thead><tr><th class="time"></th>${LIM_WD.map(d=>`<th>${d}</th>`).join('')}</tr></thead>
+        <tbody>${cells}</tbody></table></div>
+      <p class="hint" style="margin-top:8px">Zellen zeigen <b>Eintreffend / Anwesend</b>. Klick wählt aus; „Alle Slots setzen“ oder „Ausgewählte …“ öffnet den Editor. Legacy: Online-Widget „Gäste pro Stunde“ gilt nur, wenn keine Matrix-Zelle gesetzt ist.</p>
+    </div>`;
+}
+
 const SETUP_CATS=[
   {id:'geraet',label:'Gerät',ico:'🖥'},
   {id:'restaurant',label:'Restaurant',ico:'⌂'},
@@ -3780,6 +4173,7 @@ const SETUP_CATS=[
   {id:'tischplan',label:'Tischplan',ico:'⬚'},
   {id:'flags',label:'Flags',ico:'⚑'},
   {id:'zeiten',label:'Zeiten',ico:'⏱'},
+  {id:'limits',label:'Limits',ico:'🔒'},
   {id:'online',label:'Online-Widget',ico:'☁'},
   {id:'payment',label:'Payment',ico:'💳'},
   {id:'texte',label:'Texte',ico:'✉'},
@@ -3910,6 +4304,7 @@ function setupBody(cat){
     </div>`;
   if(cat==='flags') return setupFlagsPanel();
   if(cat==='zeiten') return setupTimesPanel();
+  if(cat==='limits') return setupLimitsPanel();
   if(cat==='online') return setupOnlinePanel();
   if(cat==='payment'){ const sc=smtpCfg();
     return `<p class="txbanner" style="background:#fff6e8;border-color:#f0d2a0;color:#7a4e08">Stripe-ready Stub (keine echten Charges ohne Keys + Backend). PCI: keine Kartennummern in Tischbuch speichern.</p>
@@ -4004,6 +4399,10 @@ function renderSetup(){
   </div>`;
   const sq=$('#setup-q');
   if(sq) sq.oninput=()=>{ui.setupQ=sq.value; renderSetup();};
+  const las=$('#lim-allslots');
+  if(las) las.onchange=()=>{ui.limitsAllSlots=las.checked; ui.limitsSel={}; renderSetup();};
+  const ll=$('#lim-lock');
+  if(ll) ll.onchange=()=>{ /* saved via limlocksave */ };
 }
 
 /* ---------- Statistik ---------- */
@@ -4287,14 +4686,13 @@ async function guestCancel(){
 }
 function onlineSlots(date,pax,roomId){
   const o=S.online, dur=DUR(), n=nowMin();
-  const wd=((new Date(date+'T12:00:00').getDay()+6)%7)+1, lim=o.limit_per_hour||0;
-  const inHour=h=>S.reservations.filter(r=>r.type==='reservation'&&r.date===date&&Math.floor(t2m(r.start_time)/60)===h).reduce((n,r)=>n+r.num_people,0);
+  const wd=((new Date(date+'T12:00:00').getDay()+6)%7)+1;
   return o.times.filter(t=>(t.days||[1,2,3,4,5,6,7]).includes(wd)).map(t=>{const items=[];
     for(let m=t2m(t.from);m<=t2m(t.to);m+=o.slot_step){
       const e=Math.min(m+dur,LAST_END);
       const ok=e>m && date>=today() && (!o.open_from||date>=o.open_from) && !(date===today()&&m<n+o.lead_minutes)
         && !S.locks.some(l=>l.date===date&&m>=t2m(l.from)&&m<=t2m(l.to))
-        && (!lim||inHour(Math.floor(m/60))+pax<=lim)
+        && limSlotOk(date,m,pax)
         && autoAssign(date,m,e,pax,null,roomId).length>0;
       items.push({m,ok});
     }
@@ -4415,11 +4813,22 @@ function openRes(id,preset={}){
   fillFunctionSelect($('#f-function'), r&&r.function_id||'');
   pickSel=r?[...r.table_ids]:(preset.table?[preset.table]:[]);
   $('#f-err').textContent=''; $('#d-cancel').hidden=true;
-  $('#d-series').hidden=!!r; $('#f-repeat').value='none'; $('#f-until').value=''; seriesHint();
-  const ser=r&&r.series_id?seriesOf(r):[], fut=r?ser.filter(x=>x.date>r.date&&x.type!=='canceled').length:0;
+  ui.seriesDates=[]; ui.seriesDows=[]; ui.seriesInterval='weekly'; ui.seriesEditScope=null;
+  const serBox=$('#d-series');
+  if(serBox) serBox.hidden=false; /* Serie tab always usable: create or edit days */
+  if(r&&r.series_id) syncSeriesFromExisting(r);
+  else{
+    const base=$('#f-date')?.value||ui.date||today();
+    const f=$('#f-series-from'), u=$('#f-series-until'), iv=$('#f-series-interval');
+    if(f) f.value=base; if(u) u.value=addDays(base,28); if(iv) iv.value='weekly';
+    ui.seriesDows=[((new Date(base+'T12:00:00').getDay()+6)%7)+1];
+    ui.seriesDates=[];
+  }
+  seriesHint();
+  const ser=r&&r.series_id?seriesOf(r):[], fut=r?ser.filter(x=>x.date>=r.date&&x.type!=='canceled').length:0;
   $('#f-seriesinfo').hidden=!ser.length;
-  if(ser.length) $('#f-seriesinfo').textContent=`↻ Teil einer Serie (${RULE[r.series_rule]?.[1]||''}) · Termin ${ser.indexOf(r)+1} von ${ser.length} · Änderungen gelten nur für diesen Termin.`;
-  $('#f-allseries').checked=false; $('#l-allseries').hidden=!fut; $('#l-allseries span').textContent=`auch die ${fut} folgenden Termine der Serie stornieren`;
+  if(ser.length) $('#f-seriesinfo').textContent=`↻ Teil einer Serie (${SERIES_INT_LABEL[r.series_rule]||RULE[r.series_rule]?.[1]||r.series_rule||''}) · Termin ${ser.indexOf(r)+1} von ${ser.length}. Speichern fragt, ob alle Termine geändert werden.`;
+  $('#f-allseries').checked=false; $('#l-allseries').hidden=!fut; $('#l-allseries span').textContent=`Gesamte Serie stornieren (${fut} Termin${fut===1?'':'e'})`;
   const st=$('#d-state'); st.hidden=!r;
   if(r){
     const s=stateOf(r); let b='';
@@ -4458,21 +4867,148 @@ function openRes(id,preset={}){
   renderPicker(); guestInfo(false); $('#dlg').showModal(); if(!r){ setResDlgTab('kontakt'); $('#f-name').focus(); }
 }
 function formTimes(){return {date:$('#f-date').value,s:t2m($('#f-start').value),e:t2m($('#f-end').value),p:parseInt($('#f-people').value,10)||0};}
-/* ---------- Serienreservierungen ---------- */
-const RULE={daily:[1,'täglich'],weekly:[7,'wöchentlich'],biweekly:[14,'alle 2 Wochen']}, SERIES_MAX=60;
+/* ---------- Serienreservierungen (Tablex parity) ---------- */
+const RULE={daily:[1,'täglich'],weekly:[7,'wöchentlich'],biweekly:[14,'alle 2 Wochen'],triweekly:[21,'alle 3 Wochen'],quadweekly:[28,'alle 4 Wochen']}, SERIES_MAX=60;
+const SERIES_INT_LABEL={weekly:'Jede Woche',biweekly:'Jede 2. Woche',triweekly:'Jede 3. Woche',quadweekly:'Jede 4. Woche',nth1:'1. im Monat',nth2:'2. im Monat',nth3:'3. im Monat',nth4:'4. im Monat',nthlast:'Letzter im Monat',bimonthly:'Jeden 2. Monat',trimonthly:'Jeden 3. Monat',daily:'Täglich'};
 function seriesDates(date,rule,until){
   const out=[]; if(!RULE[rule]||!date||!until) return out;
   for(let d=date;d<=until&&out.length<SERIES_MAX;d=addDays(d,RULE[rule][0])) out.push(d);
   return out;
 }
+function isoLocal(dt){ return `${dt.getFullYear()}-${pad(dt.getMonth()+1)}-${pad(dt.getDate())}`; }
+function nthWeekdayOfMonth(y,m,dow,nth){ /* dow 0=Sun..6=Sat like Date; m 0-based; nth 1..4 or -1 last */
+  if(nth>0){
+    let d=1, hit=0;
+    while(d<=31){
+      const dt=new Date(y,m,d); if(dt.getMonth()!==m) break;
+      if(dt.getDay()===dow){ hit++; if(hit===nth) return isoLocal(dt); }
+      d++;
+    }
+    return null;
+  }
+  let d=new Date(y,m+1,0).getDate();
+  while(d>=1){ const dt=new Date(y,m,d); if(dt.getDay()===dow) return isoLocal(dt); d--; }
+  return null;
+}
+function buildSeriesPattern(from,until,dows,interval){
+  const out=[], set=new Set(dows||[]);
+  if(!from||!until||until<from) return out;
+  if(interval==='daily'){
+    for(let d=from;d<=until&&out.length<SERIES_MAX;d=addDays(d,1)) out.push(d);
+    return out;
+  }
+  if(interval.startsWith('nth')||interval==='nthlast'){
+    const nth=interval==='nthlast'?-1:parseInt(interval.slice(3),10)||1;
+    let y=+from.slice(0,4), m=+from.slice(5,7)-1;
+    const endY=+until.slice(0,4), endM=+until.slice(5,7)-1;
+    while((y<endY||(y===endY&&m<=endM))&&out.length<SERIES_MAX){
+      for(const wd of [...set].sort()){ /* wd 1=Mo..7=So */
+        const js=(wd%7); /* Mo=1 -> 1, So=7 -> 0 */
+        const iso=nthWeekdayOfMonth(y,m,js,nth);
+        if(iso&&iso>=from&&iso<=until) out.push(iso);
+      }
+      m++; if(m>11){ m=0; y++; }
+    }
+    return [...new Set(out)].sort().slice(0,SERIES_MAX);
+  }
+  if(interval==='bimonthly'||interval==='trimonthly'){
+    const step=interval==='bimonthly'?2:3;
+    const base=new Date(from+'T12:00:00');
+    for(let d=from;d<=until&&out.length<SERIES_MAX;d=addDays(d,1)){
+      const dt=new Date(d+'T12:00:00');
+      const wd=((dt.getDay()+6)%7)+1;
+      if(!set.has(wd)) continue;
+      const months=(dt.getFullYear()-base.getFullYear())*12+(dt.getMonth()-base.getMonth());
+      if(months%step===0) out.push(d);
+    }
+    return out;
+  }
+  const step=RULE[interval]?RULE[interval][0]:7;
+  /* Anchor on first matching weekday from `from` */
+  let first=null;
+  for(let d=from;d<=until;d=addDays(d,1)){
+    const wd=((new Date(d+'T12:00:00').getDay()+6)%7)+1;
+    if(set.has(wd)){ first=d; break; }
+  }
+  if(!first) return out;
+  for(let d=from;d<=until&&out.length<SERIES_MAX;d=addDays(d,1)){
+    const wd=((new Date(d+'T12:00:00').getDay()+6)%7)+1;
+    if(!set.has(wd)) continue;
+    const days=Math.round((new Date(d+'T12:00:00')-new Date(first+'T12:00:00'))/86400000);
+    if(Math.floor(days/7)%(step/7)===0) out.push(d);
+  }
+  return out;
+}
 const seriesOf=r=>S.reservations.filter(x=>x.series_id&&x.series_id===r.series_id).sort((a,b)=>a.date.localeCompare(b.date));
-function seriesHint(){
-  const rule=$('#f-repeat').value, date=$('#f-date').value, u=$('#f-until');
-  $('#l-until').hidden=rule==='none';
-  if(rule==='none'){$('#f-serieshint').textContent=''; return;}
-  u.min=date; if(!u.value||u.value<date) u.value=addDays(date,RULE[rule][0]*4);
-  const ds=seriesDates(date,rule,u.value), more=addDays(ds[ds.length-1],RULE[rule][0])<=u.value;
-  $('#f-serieshint').textContent=`Ergibt ${ds.length} ${ds.length===1?'Termin':'Termine'}, letzter am ${shortDate(ds[ds.length-1])}.`+(more?` Mehr als ${SERIES_MAX} Termine pro Serie sind nicht möglich.`:'')+' Ist der Tisch an einem Termin belegt, wird ein anderer gesucht oder der Termin kommt auf die Warteliste.';
+function askSeriesScope(){
+  return new Promise(res=>{
+    const d=$('#serieschoicedlg'); if(!d) return res('one');
+    const done=v=>{ d.close(); res(v); };
+    const one=$('#sc-one'), all=$('#sc-all'), cancel=d.querySelector('[data-act=serieschoice-cancel]');
+    const wrap=ev=>{ const a=ev.target.closest('[data-act]')?.dataset.act; if(a==='serieschoice-one') done('one'); else if(a==='serieschoice-all') done('all'); else if(a==='serieschoice-cancel') done(null); };
+    d.onclick=wrap; d.oncancel=()=>done(null);
+    d.showModal();
+  });
+}
+function renderSeriesBuilder(){
+  const fromEl=$('#f-series-from'), untilEl=$('#f-series-until'), hint=$('#f-serieshint'), cal=$('#f-series-cal'), dowsEl=$('#f-series-dows');
+  if(!fromEl||!untilEl||!hint||!cal||!dowsEl) return;
+  const from=fromEl.value||$('#f-date')?.value||today();
+  const until=untilEl.value||from;
+  if(!fromEl.value) fromEl.value=from;
+  untilEl.min=from; if(!untilEl.value||untilEl.value<from) untilEl.value=addDays(from,28);
+  ui.seriesInterval=$('#f-series-interval')?.value||ui.seriesInterval||'weekly';
+  if(!ui.seriesDows||!ui.seriesDows.length){
+    const wd=((new Date(($('#f-date')?.value||from)+'T12:00:00').getDay()+6)%7)+1;
+    ui.seriesDows=[wd];
+  }
+  dowsEl.innerHTML=LIM_WD.map((lab,i)=>{
+    const d=i+1, on=(ui.seriesDows||[]).includes(d);
+    return `<label class="${on?'on':''}"><input type="checkbox" data-act="seriesdow" data-d="${d}"${on?' checked':''}> ${lab}</label>`;
+  }).join('');
+  const dates=new Set(ui.seriesDates||[]);
+  /* calendar spanning from..until by weeks */
+  const start=new Date(from+'T12:00:00');
+  const startDow=(start.getDay()+6)%7; /* 0=Mo */
+  const gridStart=addDays(from,-startDow);
+  const end=untilEl.value;
+  const days=[];
+  for(let d=gridStart;d<=addDays(end,6)&&days.length<70;d=addDays(d,1)) days.push(d);
+  cal.innerHTML=LIM_WD.map(l=>`<div class="hd">${l}</div>`).join('')+days.map(d=>{
+    const inRange=d>=from&&d<=end;
+    const on=dates.has(d);
+    return `<button type="button" data-act="seriestoggle" data-d="${d}"${inRange?'':' disabled'} class="${on?'on':''}" title="${esc(shortDate(d))}">${+d.slice(8)}</button>`;
+  }).join('');
+  const n=dates.size;
+  hint.textContent=n?`${n} Termin${n===1?'':'e'} ausgewählt.`+(n>=SERIES_MAX?` Maximum ${SERIES_MAX}.`:'')+' Belegte Tische → anderer Tisch oder Warteliste.':'Bitte Zeitraum wählen und Muster anwenden oder Tage anklicken.';
+  const badge=$('#b-save .serie-badge');
+  if(badge) badge.remove();
+  if(n>0&&!$('#d-series')?.hidden){
+    const b=document.createElement('span'); b.className='serie-badge'; b.textContent=String(n);
+    $('#b-save')?.appendChild(b);
+  }
+  /* keep legacy hidden fields in sync */
+  const rep=$('#f-repeat'), unt=$('#f-until');
+  if(rep) rep.value=n?'weekly':'none';
+  if(unt) unt.value=end;
+}
+function seriesHint(){ renderSeriesBuilder(); }
+function applySeriesPattern(){
+  const from=$('#f-series-from')?.value||$('#f-date')?.value;
+  const until=$('#f-series-until')?.value;
+  const interval=$('#f-series-interval')?.value||'weekly';
+  ui.seriesInterval=interval;
+  ui.seriesDates=buildSeriesPattern(from,until,ui.seriesDows||[],interval);
+  renderSeriesBuilder();
+}
+function syncSeriesFromExisting(r){
+  const ser=seriesOf(r);
+  ui.seriesDates=ser.map(x=>x.date);
+  ui.seriesDows=[...new Set(ser.map(x=>((new Date(x.date+'T12:00:00').getDay()+6)%7)+1))];
+  ui.seriesInterval=r.series_rule||'weekly';
+  const from=ser[0]?.date||r.date, until=ser.at(-1)?.date||r.date;
+  const f=$('#f-series-from'), u=$('#f-series-until'), iv=$('#f-series-interval');
+  if(f) f.value=from; if(u) u.value=until; if(iv) iv.value=SERIES_INT_LABEL[ui.seriesInterval]?ui.seriesInterval:'weekly';
 }
 function renderPicker(){
   const {date,s,e,p}=formTimes(), sel=new Set(pickSel);
@@ -4483,7 +5019,7 @@ function renderPicker(){
   const cap=pickSel.reduce((n,id)=>n+(tableById(id)?.max_capacity||0),0);
   $('#f-hint').textContent=!pickSel.length?'Kein Tisch gewählt – die Reservierung kommt auf die Warteliste.':cap<p?`Achtung: Die gewählten Tische haben nur ${cap} Plätze für ${p} Personen.`:`${cap} Plätze gewählt.`;
 }
-function saveRes(){
+async function saveRes(){
   const {date,s,e,p}=formTimes(), name=$('#f-name').value.trim(), err=m=>{$('#f-err').textContent=m; if(m&&!name) setResDlgTab('kontakt');};
   if(!name) return err('Bitte einen Namen eintragen.');
   if(!date) return err('Bitte ein Datum wählen.');
@@ -4491,34 +5027,91 @@ function saveRes(){
   if(e<=s) return err('Das Ende muss nach dem Beginn liegen.');
   if(pickSel.some(id=>busy(id,date,s,e,curId))) return err('Ein gewählter Tisch ist in dieser Zeit schon belegt.');
   let r=curId?resById(curId):null; const isNew=!r, again=!!r&&r.type==='canceled';
+  const payload={guest_name:name,phone:$('#f-phone').value.trim(),email:$('#f-email').value.trim(),
+    start_time:m2t(s),end_time:m2t(e),num_people:p,
+    num_children:clamp(parseInt($('#f-children').value,10)||0,0,p),note:$('#f-note').value.trim(),
+    card_guarantee:!!$('#f-card')?.checked, deposit_eur:payCfg().deposit_eur,
+    is_inquiry:!!$('#f-inquiry')?.checked, table_fixed:!!$('#f-tablefix')?.checked, function_id:$('#f-function')?.value||'',
+    flags:[...document.querySelectorAll('#f-flags input:checked')].map(i=>i.value),table_ids:[...pickSel]};
+  /* Edit-all prompt for existing series members */
+  let scope='one';
+  if(!isNew&&r.series_id){
+    scope=await askSeriesScope();
+    if(scope==null) return; /* cancelled */
+  }
   if(isNew){r={id:uid(),status_guest:'not_started',is_walkin:false,cancel_reason:'',created_at:new Date().toISOString()}; S.reservations.push(r);}
   if(r.type==='canceled'){r.status_guest='not_started'; r.cancel_reason='';}
-  Object.assign(r,{guest_name:name,phone:$('#f-phone').value.trim(),email:$('#f-email').value.trim(),date,start_time:m2t(s),end_time:m2t(e),num_people:p,
-    num_children:clamp(parseInt($('#f-children').value,10)||0,0,p),note:$('#f-note').value.trim(),
-    card_guarantee:!!$('#f-card')?.checked,
-    deposit_eur:payCfg().deposit_eur,
-    is_inquiry:!!$('#f-inquiry')?.checked, table_fixed:!!$('#f-tablefix')?.checked, function_id:$('#f-function')?.value||'',
-    flags:[...document.querySelectorAll('#f-flags input:checked')].map(i=>i.value),table_ids:[...pickSel],type:pickSel.length?'reservation':'waiting_list'});
+  Object.assign(r,{...payload,date,type:pickSel.length?'reservation':'waiting_list'});
   if(r.type==='waiting_list') r.status_guest='not_started';
   ensurePaymentFields(r);
   if(!r.card_guarantee&&(r.payment_status==='none'||!r.payment_status)){ r.payment_intent_id=r.payment_intent_id||''; }
   persistResModes(r);
   const linked=r.contact_id&&S.contacts.find(c=>c.id===r.contact_id);
-  if(linked&&cname(linked).toLowerCase()!==name.toLowerCase()) r.contact_id=null; // Name geändert: neu zuordnen
+  if(linked&&cname(linked).toLowerCase()!==name.toLowerCase()) r.contact_id=null;
   ensureContact(r);
-  const rule=isNew?$('#f-repeat').value:'none'; let made=0, waiting=0;
-  if(rule!=='none'){
-    r.series_id=uid(); r.series_rule=rule;
-    for(const d of seriesDates(date,rule,$('#f-until').value).slice(1)){
+  let made=0, waiting=0, updated=0;
+  if(!isNew&&r.series_id&&scope==='all'){
+    const others=seriesOf(r).filter(x=>x.id!==r.id&&x.type!=='canceled');
+    for(const x of others){
+      Object.assign(x,{
+        guest_name:payload.guest_name,phone:payload.phone,email:payload.email,
+        start_time:payload.start_time,end_time:payload.end_time,num_people:payload.num_people,
+        num_children:payload.num_children,note:payload.note,
+        card_guarantee:payload.card_guarantee,deposit_eur:payload.deposit_eur,
+        is_inquiry:payload.is_inquiry,table_fixed:payload.table_fixed,function_id:payload.function_id,
+        flags:[...payload.flags],
+      });
+      /* keep each date; re-check tables */
+      let ids=payload.table_ids.length&&!payload.table_ids.some(id=>busy(id,x.date,s,e,x.id))?[...payload.table_ids]:autoAssign(x.date,s,e,p,x.id);
+      x.table_ids=ids; x.type=ids.length?'reservation':'waiting_list';
+      if(!ids.length){ x.status_guest='not_started'; waiting++; }
+      updated++;
+    }
+  }
+  /* Create series from selected calendar dates */
+  const selDates=[...(ui.seriesDates||[])].filter(d=>d).sort();
+  if((isNew||!r.series_id)&&selDates.length){
+    const sid=r.series_id||uid();
+    r.series_id=sid; r.series_rule=ui.seriesInterval||'weekly';
+    const rest=selDates.filter(d=>d!==date);
+    for(const d of rest){
       let ids=pickSel.length&&!pickSel.some(id=>busy(id,d,s,e))?[...pickSel]:autoAssign(d,s,e,p);
-      S.reservations.push({...r,id:uid(),date:d,flags:[...r.flags],table_ids:ids,type:ids.length?'reservation':'waiting_list'});
+      S.reservations.push({...r,id:uid(),date:d,flags:[...r.flags],table_ids:ids,type:ids.length?'reservation':'waiting_list',series_id:sid,series_rule:r.series_rule,status_guest:'not_started',cancel_reason:''});
+      made++; if(!ids.length) waiting++;
+    }
+  }else if(isNew){
+    /* legacy fallback via f-repeat if somehow set */
+    const rule=$('#f-repeat')?.value||'none';
+    if(rule!=='none'){
+      r.series_id=uid(); r.series_rule=rule;
+      for(const d of seriesDates(date,rule,$('#f-until').value).slice(1)){
+        let ids=pickSel.length&&!pickSel.some(id=>busy(id,d,s,e))?[...pickSel]:autoAssign(d,s,e,p);
+        S.reservations.push({...r,id:uid(),date:d,flags:[...r.flags],table_ids:ids,type:ids.length?'reservation':'waiting_list'});
+        made++; if(!ids.length) waiting++;
+      }
+    }
+  }else if(r.series_id&&selDates.length){
+    /* existing series: add/remove days from calendar selection */
+    const ser=seriesOf(r), byDate=Object.fromEntries(ser.map(x=>[x.date,x]));
+    const want=new Set(selDates);
+    want.add(date);
+    for(const x of ser){
+      if(!want.has(x.date)&&x.id!==r.id&&x.type!=='canceled'){
+        x.type='canceled'; x.cancel_reason='other_reason'; x.table_ids=[];
+      }
+    }
+    for(const d of want){
+      if(byDate[d]) continue;
+      let ids=pickSel.length&&!pickSel.some(id=>busy(id,d,s,e))?[...pickSel]:autoAssign(d,s,e,p);
+      S.reservations.push({...r,id:uid(),date:d,flags:[...r.flags],table_ids:ids,type:ids.length?'reservation':'waiting_list',status_guest:'not_started',cancel_reason:''});
       made++; if(!ids.length) waiting++;
     }
   }
   const conf=(isNew||again)?[r,...(r.series_id&&isNew?seriesOf(r).filter(x=>x!==r):[])].filter(x=>x.type==='reservation'):[];
   const ml=conf.length&&queueMail('confirm',r,conf)?' Bestätigung liegt im Postausgang.':'';
   save(); $('#dlg').close(); ui.date=date; render();
-  toast((made?`${name}: Serie mit ${made+1} Terminen angelegt${waiting?`, davon ${waiting} auf der Warteliste`:''}.`
+  toast((updated?`${name}: ${updated+1} Termine der Serie aktualisiert${waiting?` (${waiting} Warteliste)`:''}.`
+    :made?`${name}: Serie mit ${made+1} Terminen angelegt${waiting?`, davon ${waiting} auf der Warteliste`:''}.`
     :r.type==='waiting_list'?`${name} steht auf der Warteliste.`:`${name} · ${tableNames(r)} gespeichert.`)+ml);
 }
 function setStatus(s){
@@ -4627,6 +5220,81 @@ document.addEventListener('click',async ev=>{
     else setResDlgTab(v);
   }
   else if(a==='setupcat'){ ui.setupCat=el.dataset.id; ui.setupQ=''; renderSetup(); }
+  else if(a==='limitstab'){ ui.limitsTab=el.dataset.v; ui.limitsSel={}; renderSetup(); }
+  else if(a==='limcell'){
+    ui.limitsSel=ui.limitsSel||{};
+    const k=el.dataset.k; ui.limitsSel[k]=!ui.limitsSel[k];
+    if(!ui.limitsSel[k]) delete ui.limitsSel[k];
+    renderSetup();
+  }
+  else if(a==='limall'){
+    const hours=limHours(!!ui.limitsAllSlots); ui.limitsSel={};
+    for(const tm of hours) for(let dow=1;dow<=7;dow++) ui.limitsSel[limKey(dow,tm)]=true;
+    $('#lim-arrive').value=''; $('#lim-present').value=''; $('#lim-title').textContent='Alle Slots setzen';
+    $('#limitdlg').showModal();
+  }
+  else if(a==='limedit'){
+    if(!limSelectedKeys().length) return;
+    $('#lim-arrive').value=''; $('#lim-present').value=''; $('#lim-title').textContent='Ausgewählte Slots bearbeiten';
+    $('#limitdlg').showModal();
+  }
+  else if(a==='limitapply'){
+    const keys=limSelectedKeys(); if(!keys.length){ $('#limitdlg').close(); return; }
+    limSetCells(keys, $('#lim-arrive').value, $('#lim-present').value);
+    ui.limitsSel={}; save(); $('#limitdlg').close(); renderSetup(); toast('Limits übernommen.');
+  }
+  else if(a==='limlocksave'){
+    ensureLimits(); S.online.lock_from=$('#lim-lock')?.value||''; save(); toast('Reservierungssperre gespeichert.');
+  }
+  else if(a==='spnew'){
+    ui._spEdit=null; $('#sp-date').value=ui.date||today();
+    $('#sp-rows').innerHTML=spRowHtml({from:'',to:'',arrive:'',present:''});
+    $('#specificdlg').showModal();
+  }
+  else if(a==='spedit'){
+    const sp=(ensureLimits().specific_limits||[]).find(x=>x.id===id); if(!sp) return;
+    ui._spEdit=sp.id; $('#sp-date').value=sp.date;
+    $('#sp-rows').innerHTML=(sp.rows||[{from:'',to:'',arrive:'',present:''}]).map(spRowHtml).join('')||spRowHtml({});
+    $('#specificdlg').showModal();
+  }
+  else if(a==='spdel'){
+    if(!await ask('Spezifische Sperrzeit löschen?','Löschen')) return;
+    ensureLimits(); S.online.specific_limits=S.online.specific_limits.filter(x=>x.id!==id); save(); renderSetup();
+  }
+  else if(a==='spaddrow'){ $('#sp-rows').insertAdjacentHTML('beforeend', spRowHtml({})); }
+  else if(a==='spremoverow'){ el.closest('.sp-row')?.remove(); }
+  else if(a==='spsave'){
+    ensureLimits();
+    const date=$('#sp-date').value; if(!date) return toast('Bitte Datum wählen.');
+    const rows=[...document.querySelectorAll('#sp-rows .sp-row')].map(row=>{
+      const from=row.querySelector('[data-f=from]')?.value||'';
+      const to=row.querySelector('[data-f=to]')?.value||'';
+      const arrive=parseInt(row.querySelector('[data-f=arrive]')?.value,10)||0;
+      const present=parseInt(row.querySelector('[data-f=present]')?.value,10)||0;
+      return {from,to,arrive,present};
+    }).filter(r=>r.from&&r.to&&r.to>r.from);
+    if(!rows.length) return toast('Mindestens eine gültige Zeile (Start/Ende) nötig.');
+    const list=S.online.specific_limits;
+    if(ui._spEdit){ const sp=list.find(x=>x.id===ui._spEdit); if(sp){ sp.date=date; sp.rows=rows; } }
+    else list.push({id:uid(),date,rows});
+    save(); $('#specificdlg').close(); renderSetup(); toast('Spezifische Zeiten gespeichert.');
+  }
+  else if(a==='seriesdow'){
+    const d=+el.dataset.d; const set=new Set(ui.seriesDows||[]);
+    el.checked?set.add(d):set.delete(d); ui.seriesDows=[...set].sort();
+    el.closest('label')?.classList.toggle('on',el.checked);
+  }
+  else if(a==='seriesapply'){ applySeriesPattern(); }
+  else if(a==='seriestoggle'){
+    const d=el.dataset.d; const set=new Set(ui.seriesDates||[]);
+    set.has(d)?set.delete(d):set.add(d); ui.seriesDates=[...set].sort();
+    renderSeriesBuilder();
+  }
+  else if(a==='vpmode'){ ui.dashPrevMode=el.dataset.v; renderDashboard(); }
+  else if(a==='vpmetric'){ ui.dashPrevMetric=el.dataset.v; renderDashboard(); }
+  else if(a==='vpquick'){ ui.dashPrevDate=addDays(today(),+el.dataset.v); renderDashboard(); }
+  else if(a==='vpcompare'){ ui.dashPrevDate=addDays(ui.dashPrevDate||ui.date,-(+el.dataset.v)); renderDashboard(); }
+  else if(a==='vpztab'){ ui.dashZeitraumTab=el.dataset.v; renderDashboard(); }
   else if(a==='paytoggle'){ const c=payCfg(); c.enabled=!c.enabled; save(); el.classList.toggle('on',c.enabled); el.setAttribute('aria-pressed',c.enabled?'true':'false'); }
   else if(a==='payholdtoggle'){ const c=payCfg(); c.hold_enabled=!c.hold_enabled; save(); el.classList.toggle('on',c.hold_enabled); el.setAttribute('aria-pressed',c.hold_enabled?'true':'false'); }
   else if(a==='paynoshowtoggle'){ const c=payCfg(); c.charge_on_noshow=!c.charge_on_noshow; save(); el.classList.toggle('on',c.charge_on_noshow); el.setAttribute('aria-pressed',c.charge_on_noshow?'true':'false'); }
@@ -5045,7 +5713,7 @@ $('#v-floor').addEventListener('scroll',e=>{
   if(e.target.id!=='floor-vp') return;
   ui.floorPan={x:e.target.scrollLeft,y:e.target.scrollTop};
 },true);
-$('#resform').addEventListener('submit',e=>{e.preventDefault(); saveRes();});
+$('#resform').addEventListener('submit',e=>{e.preventDefault(); saveRes();}); /* saveRes is async */
 document.addEventListener('input',e=>{
   if(e.target.id==='r-search'||e.target.id==='q-search'){
     ui.search=e.target.value;
@@ -5129,7 +5797,10 @@ $('#f-start').addEventListener('change',e=>{
   e.target.dataset.prev=e.target.value; $('#f-end').value=m2t(clamp(s+(dur>0?dur:DUR()),s+15,LAST_END)); renderPicker();
 });
 for(const i of ['#f-date','#f-end','#f-people']) $(i).addEventListener('change',renderPicker);
-for(const i of ['#f-date','#f-repeat','#f-until']) $(i).addEventListener('change',seriesHint);
+for(const i of ['#f-date','#f-repeat','#f-until','#f-series-from','#f-series-until','#f-series-interval']) $(i)?.addEventListener('change',()=>{
+  if(i==='#f-date'&&$('#f-series-from')&&!$('#d-series')?.hidden){ /* keep series from in sync when empty selection */ }
+  seriesHint();
+});
 $('#f-tables').addEventListener('change',()=>{pickSel=[...document.querySelectorAll('#f-tables input:checked')].map(i=>i.value); renderPicker();});
 function applyOnlineFieldChange(el){
   const o=S.online;
