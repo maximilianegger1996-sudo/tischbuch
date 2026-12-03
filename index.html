@@ -1830,7 +1830,8 @@ function flat(st){
   /* Only when migration applied — otherwise live sync would fail on unknown columns */
   if(window.__limitsCols){
     T.venues[v].online_lock_from=o.lock_from||null;
-    T.venues[v].online_limits={week_limits:o.week_limits||{},specific_limits:o.specific_limits||[]};
+    /* deep copy so in-place limSetCells/spsave diffs against shadow */
+    T.venues[v].online_limits=JSON.parse(JSON.stringify({week_limits:o.week_limits||{},specific_limits:o.specific_limits||[]}));
   }
   o.times.forEach((t,i)=>{T.venue_times[t.id]={id:t.id,venue_id:v,name:t.name,from_time:t.from,to_time:t.to,days:t.days||[1,2,3,4,5,6,7],sort:i};});
   st.rooms.forEach((r,i)=>{
@@ -4084,15 +4085,17 @@ function limCell(dow,tm){
   return o.week_limits[limKey(dow,tm)]||null;
 }
 function limLookupCell(dow,min){
-  /* Prefer non-:00 exact 15-min key when present; else hour key. Return {cell, key, gran:'15'|'60'} */
+  /* Prefer exact key; gran from cell.fine or non-:00 → 15, else hour. Never use fine :00 as hour fallback for other quarters. */
   const tmExact=m2t(min), tmHour=pad(Math.floor(min/60))+':00';
-  const exact=limCell(dow,tmExact), hour=limCell(dow,tmHour);
-  if(exact&&tmExact!==tmHour) return {cell:exact,key:limKey(dow,tmExact),gran:'15'};
-  if(exact&&tmExact===tmHour){
-    /* Stored on HH:00 — treat as hourly bucket unless all-slots mode also has only this key */
-    return {cell:exact,key:limKey(dow,tmHour),gran:'60'};
+  const exact=limCell(dow,tmExact);
+  if(exact){
+    const gran=(exact.fine||tmExact!==tmHour)?'15':'60';
+    return {cell:exact,key:limKey(dow,tmExact),gran};
   }
-  if(hour) return {cell:hour,key:limKey(dow,tmHour),gran:'60'};
+  if(tmExact!==tmHour){
+    const hour=limCell(dow,tmHour);
+    if(hour&&!hour.fine) return {cell:hour,key:limKey(dow,tmHour),gran:'60'};
+  }
   return null;
 }
 function limPresentAt(date,atMin){
@@ -4101,9 +4104,10 @@ function limPresentAt(date,atMin){
 function limSetCells(keys,arrive,present){
   const o=ensureLimits();
   const a=Math.max(0,parseInt(arrive,10)||0), p=Math.max(0,parseInt(present,10)||0);
+  const fine=!!ui.limitsAllSlots;
   for(const k of keys){
     if(!a&&!p) delete o.week_limits[k];
-    else o.week_limits[k]={arrive:a,present:p};
+    else o.week_limits[k]=fine?{arrive:a,present:p,fine:true}:{arrive:a,present:p};
   }
 }
 function limSelectedKeys(){ return Object.keys(ui.limitsSel||{}).filter(k=>ui.limitsSel[k]); }
@@ -4118,63 +4122,50 @@ function limSlotOk(date,startMin,pax,endMin){
   const wd=((new Date(date+'T12:00:00').getDay()+6)%7)+1;
   const specs=(o.specific_limits||[]).filter(s=>s.date===date);
 
-  /* Walk every 15-min tick the booking occupies for Anwesend; start tick for Eintreffend */
-  const checkArrivePresent=(arriveLim, presentLim, arriveFrom, arriveTo)=>{
-    if(arriveLim){
-      const used=S.reservations.filter(r=>r.type==='reservation'&&r.date===date&&t2m(r.start_time)>=arriveFrom&&t2m(r.start_time)<arriveTo).reduce((n,r)=>n+r.num_people,0);
-      if(used+pax>arriveLim) return false;
-    }
-    if(presentLim){
-      for(let m=startMin;m<end;m+=15){
-        if(limPresentAt(date,m)+pax>presentLim) return false;
-      }
-    }
-    return true;
-  };
-
-  /* Specific times: apply for any overlapping tick; specific overrides week for covered range */
-  let hitSpecific=false;
-  for(const sp of specs){
-    for(const row of (sp.rows||[])){
+  /* Specific rows: covered ticks use specific limits; uncovered ticks keep weekly */
+  const specificCover=m=>{
+    for(const sp of specs) for(const row of (sp.rows||[])){
       const a=t2m(row.from), b=t2m(row.to);
-      /* overlap with booking window */
-      if(startMin<b&&end>a){
-        hitSpecific=true;
-        const arrive=row.arrive||0, present=row.present||0;
-        if(startMin>=a&&startMin<b){
-          if(!checkArrivePresent(arrive,0,a,b)) return false; /* arrive only at start if start in row */
-        }
-        if(present){
-          for(let m=Math.max(startMin,a);m<Math.min(end,b);m+=15){
-            if(limPresentAt(date,m)+pax>present) return false;
-          }
-        }
+      if(m>=a&&m<b) return row;
+    }
+    return null;
+  };
+  const startRow=specificCover(startMin);
+  if(startRow){
+    const arrive=startRow.arrive||0;
+    if(arrive){
+      const a=t2m(startRow.from), b=t2m(startRow.to);
+      const used=S.reservations.filter(r=>r.type==='reservation'&&r.date===date&&t2m(r.start_time)>=a&&t2m(r.start_time)<b).reduce((n,r)=>n+r.num_people,0);
+      if(used+pax>arrive) return false;
+    }
+  }else{
+    /* Weekly / legacy Eintreffend when start is outside every specific row */
+    const looked=limLookupCell(wd,startMin);
+    if(looked&&looked.cell&&looked.cell.arrive){
+      const bucketStart=looked.gran==='15'?startMin:Math.floor(startMin/60)*60;
+      const bucketEnd=looked.gran==='15'?startMin+15:bucketStart+60;
+      const used=S.reservations.filter(r=>r.type==='reservation'&&r.date===date&&t2m(r.start_time)>=bucketStart&&t2m(r.start_time)<bucketEnd).reduce((n,r)=>n+r.num_people,0);
+      if(used+pax>looked.cell.arrive) return false;
+    }else{
+      const lim=o.limit_per_hour||0;
+      if(lim){
+        const h=Math.floor(startMin/60);
+        const used=S.reservations.filter(r=>r.type==='reservation'&&r.date===date&&Math.floor(t2m(r.start_time)/60)===h).reduce((n,r)=>n+r.num_people,0);
+        if(used+pax>lim) return false;
       }
     }
   }
-  if(hitSpecific) return true;
-
-  /* Eintreffend: start-slot cell only */
-  const looked=limLookupCell(wd,startMin);
-  if(looked&&looked.cell&&looked.cell.arrive){
-    const bucketStart=looked.gran==='15'?startMin:Math.floor(startMin/60)*60;
-    const bucketEnd=looked.gran==='15'?startMin+15:bucketStart+60;
-    const used=S.reservations.filter(r=>r.type==='reservation'&&r.date===date&&t2m(r.start_time)>=bucketStart&&t2m(r.start_time)<bucketEnd).reduce((n,r)=>n+r.num_people,0);
-    if(used+pax>looked.cell.arrive) return false;
-  }
-  /* Anwesend: every 15-min tick the booking covers, using that tick's present limit */
+  /* Anwesend per tick: specific row if any, else weekly cell */
   for(let m=startMin;m<end;m+=15){
-    const L=limLookupCell(wd,m);
-    const pl=L&&L.cell?L.cell.present:0;
-    if(pl&&limPresentAt(date,m)+pax>pl) return false;
-  }
-  if(looked&&looked.cell) return true;
-  /* Fallback: legacy limit_per_hour */
-  const lim=o.limit_per_hour||0;
-  if(lim){
-    const h=Math.floor(startMin/60);
-    const used=S.reservations.filter(r=>r.type==='reservation'&&r.date===date&&Math.floor(t2m(r.start_time)/60)===h).reduce((n,r)=>n+r.num_people,0);
-    if(used+pax>lim) return false;
+    const row=specificCover(m);
+    if(row){
+      const pl=row.present||0;
+      if(pl&&limPresentAt(date,m)+pax>pl) return false;
+    }else{
+      const L=limLookupCell(wd,m);
+      const pl=L&&L.cell?L.cell.present:0;
+      if(pl&&limPresentAt(date,m)+pax>pl) return false;
+    }
   }
   return true;
 }
@@ -5123,7 +5114,8 @@ async function saveRes(){
   const origDate=ui.seriesOrigDate||null;
   if(!isNew&&r.series_id&&scope==='all'){
     /* Only this and following, not yet arrived/done */
-    const others=seriesOf(r).filter(x=>x.id!==r.id&&x.type!=='canceled'&&x.date>=date&&(x.status_guest||'not_started')==='not_started');
+    const fromDate=origDate||date;
+    const others=seriesOf(r).filter(x=>x.id!==r.id&&x.type!=='canceled'&&x.date>=fromDate&&(x.status_guest||'not_started')==='not_started');
     for(const x of others){
       Object.assign(x,{
         guest_name:payload.guest_name,phone:payload.phone,email:payload.email,
